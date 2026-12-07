@@ -645,4 +645,13 @@ addEventListener('resize',()=>{if(innerWidth>760)close()},{passive:true});
  document.addEventListener('keydown',e=>{if(e.key==='Escape'){project.classList.remove('is-open');secret.classList.remove('is-open')}});
 })();
 </script>
+
+<style id="magnaxeon-behance-cta-fix">
+/* El brillo del CTA queda contenido dentro del botón, sin capas flotantes. */
+.behance-copy .cta{position:relative!important;display:inline-flex!important;align-items:center;justify-content:center;isolation:isolate;overflow:hidden;vertical-align:middle;}
+.behance-copy .cta:before,.behance-copy .cta:after{position:absolute;inset:0;pointer-events:none;}
+.behance-copy .cta:before{z-index:0;}
+.behance-copy .cta:after{z-index:-1;}
+.behance-copy .cta{isolation:isolate;}
+</style>
 </body></html>
