@@ -96,7 +96,7 @@ export default {
       try {
         const account = await resolveInstagramAccount(token, env);
         const payload = await graph(`${account.id}/media`, token, {
-          fields: "id,caption,media_type,media_product_type,media_url,thumbnail_url,permalink,timestamp",
+          fields: "id,caption,media_type,media_product_type,media_url,thumbnail_url,permalink,timestamp,children{media_type,media_url,thumbnail_url}",
           limit: "11"
         });
 
