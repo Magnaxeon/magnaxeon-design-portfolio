@@ -97,12 +97,12 @@ export default {
         const account = await resolveInstagramAccount(token, env);
         const payload = await graph(`${account.id}/media`, token, {
           fields: "id,caption,media_type,media_url,thumbnail_url,permalink,timestamp",
-          limit: "13"
+          limit: "11"
         });
 
         return json({
-          // Exclude the 4 newest posts (personal/commentary) and show the next 9.
-          data: Array.isArray(payload.data) ? payload.data.slice(4, 13) : [],
+          // Exclude the 2 newest posts (personal/commentary) and show the next 9.
+          data: Array.isArray(payload.data) ? payload.data.slice(2, 11) : [],
           account: {
             id: account.id,
             username: account.username || null
