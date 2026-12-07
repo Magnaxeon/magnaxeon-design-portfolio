@@ -337,6 +337,48 @@ body:before{animation:scanlineTravel 9s linear infinite,consoleFlicker 13s steps
 @media(max-width:800px){.contactrow>div{width:100%;min-width:0}.contact .whatsapp-cta{width:100%;padding:22px}.wa-label{font-size:19px}.contact .social{gap:14px}}
 @media(prefers-reduced-motion:reduce){.contact .whatsapp-cta,.wa-label span{transition:none}}
 </style>
+
+<style id="magnaxeon-mobile-menu-flow-fix">
+@media(max-width:760px){
+  .top{
+    height:auto!important;min-height:72px!important;
+    display:flex!important;flex-wrap:wrap!important;
+    align-items:center!important;position:relative!important;
+    background:#080808!important;
+  }
+  .top nav{
+    position:static!important;inset:auto!important;
+    display:none!important;flex:0 0 100%!important;
+    width:100%!important;max-width:none!important;
+    margin:0!important;padding:8px 0 2px!important;
+    background:#080808!important;opacity:1!important;
+    border:0!important;border-top:1px solid rgba(255,208,0,.35)!important;
+    box-shadow:none!important;backdrop-filter:none!important;
+    flex-direction:column!important;align-items:stretch!important;
+    gap:0!important;overflow:visible!important;
+  }
+  .top nav.is-open{
+    display:flex!important;
+    animation:menuFlowIn .22s ease-out both;
+  }
+  .top nav a{
+    display:block!important;width:100%!important;
+    padding:15px 12px!important;
+    background:#080808!important;
+    border-bottom:1px solid rgba(255,255,255,.09)!important;
+    color:#d4d4d4!important;
+  }
+  .top nav a:last-child{border-bottom:0!important}
+  .top nav a:hover,.top nav a:focus-visible{
+    background:#15130a!important;color:#ffd000!important;
+  }
+}
+@keyframes menuFlowIn{
+  from{opacity:0;transform:translateY(-7px)}
+  to{opacity:1;transform:translateY(0)}
+}
+@media(prefers-reduced-motion:reduce){.top nav.is-open{animation:none}}
+</style>
 </head><body>
 <header class="wrap top"><a class="brand" href="#" aria-label="Magnaxeon Design Studio"><img class="brand-symbol" src="/assets/logo-magnaxeon.png" alt=""><span>MAGNAXEON<b>®</b><small>DESIGN STUDIO</small></span></a><button class="menu-toggle" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="site-navigation"><span></span><span></span><span></span></button><nav id="site-navigation" aria-label="Navegación principal"><a href="#instagram">Instagram</a><a href="#work">Proyectos</a><a href="#behance">Behance</a><a href="#about">Perfil</a><a href="#contact">Contacto</a></nav></header>
 <main><section class="wrap hero"><div><div class="eyebrow">Brand & Visual Designer · Chile / Worldwide</div><h1>Ideas que<br>merecen verse<br><span>extraordinarias.</span></h1><p class="intro">Diseño identidades, experiencias digitales y comunicación visual para marcas que quieren <strong>destacar con claridad y personalidad.</strong> Estrategia, dirección de arte y ejecución en un mismo lugar.</p><div class="actions"><a class="cta" href="#work">Explorar proyectos ↗</a><a class="under" href="https://www.behance.net/magnaxeon" target="_blank" rel="noreferrer">Ver Behance ↗</a></div></div><div class="visual"><div class="orbit"></div><img class="hero-symbol" src="/assets/logo-magnaxeon.png" alt="Símbolo original de Magnaxeon"><div class="vlabel"><span>Independent creative practice</span><span>Chile · Est. 2014</span></div></div></section>
