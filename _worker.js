@@ -1,13 +1,35 @@
 const GRAPH_VERSION = "v27.0";
 const GRAPH_ORIGIN = "https://graph.facebook.com";
 
+const SECURITY_HEADERS = {
+  "X-Content-Type-Options": "nosniff",
+  "X-Frame-Options": "DENY",
+  "Referrer-Policy": "strict-origin-when-cross-origin",
+  "Permissions-Policy": "camera=(), microphone=(), geolocation=(), payment=()",
+  "Cross-Origin-Opener-Policy": "same-origin",
+  "Strict-Transport-Security": "max-age=15552000",
+  "Content-Security-Policy": "base-uri 'self'; object-src 'none'; frame-ancestors 'none'; upgrade-insecure-requests"
+};
+
+function withSecurityHeaders(response) {
+  const headers = new Headers(response.headers);
+  for (const [name, value] of Object.entries(SECURITY_HEADERS)) {
+    headers.set(name, value);
+  }
+  return new Response(response.body, {
+    status: response.status,
+    statusText: response.statusText,
+    headers
+  });
+}
+
 function json(body, status = 200, extra = {}) {
   return new Response(JSON.stringify(body), {
     status,
     headers: {
       "content-type": "application/json; charset=utf-8",
       "cache-control": "no-store",
-      "x-content-type-options": "nosniff",
+      ...SECURITY_HEADERS,
       ...extra
     }
   });
@@ -113,11 +135,11 @@ export default {
         return json({
           error: "Instagram Graph API request failed.",
           code: error.code || null,
-          details: error.message || "Unknown Meta API error."
+          details: "Unable to retrieve Instagram content. Please try again later."
         }, 502);
       }
     }
 
-    return env.ASSETS.fetch(request);
+    return withSecurityHeaders(await env.ASSETS.fetch(request));
   }
 };
