@@ -203,7 +203,8 @@ a:focus-visible,button:focus-visible{outline:1px solid var(--cyan);outline-offse
 /* Spotlight ambiental: foco difuminado bajo el contenido, sin teñir imágenes ni proyectos. */
 body{isolation:isolate}
 .top,main,.footer{position:relative;z-index:1}
-.inversion-layer{position:fixed;inset:0;z-index:0;pointer-events:none;--cursor-x:50vw;--cursor-y:50vh;background:radial-gradient(circle 260px at var(--cursor-x) var(--cursor-y),rgba(255,208,0,.24) 0%,rgba(255,208,0,.16) 24%,rgba(255,208,0,.075) 48%,rgba(255,208,0,.025) 66%,transparent 78%);filter:blur(34px);opacity:0;transition:opacity .4s ease;will-change:background,opacity}
+.inversion-layer{position:fixed;inset:0;z-index:0;pointer-events:none;--cursor-x:50vw;--cursor-y:50vh;opacity:0;transition:opacity .4s ease;overflow:visible}
+.inversion-layer:before{content:"";position:absolute;left:var(--cursor-x);top:var(--cursor-y);width:560px;height:560px;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,rgba(255,208,0,.22) 0%,rgba(255,208,0,.15) 24%,rgba(255,208,0,.075) 48%,rgba(255,208,0,.025) 66%,transparent 76%);filter:blur(22px);will-change:left,top}
 .inversion-layer.active{opacity:1}
 @media(max-width:800px){.inversion-layer{display:none}}
 .inversion-layer.active{opacity:1}
