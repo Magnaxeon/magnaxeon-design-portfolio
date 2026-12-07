@@ -58,16 +58,10 @@ h1{text-shadow:0 0 35px rgba(255,208,0,.035)}h1 span{color:var(--acid);text-shad
 .contact h2{text-shadow:0 2px 0 rgba(255,255,255,.12)}
 .cta{position:relative;overflow:hidden;transition:transform .25s,box-shadow .25s}.cta:hover{transform:translateY(-3px);box-shadow:0 8px 28px rgba(255,208,0,.18)}
 .reveal{filter:blur(3px)}.reveal.show{filter:none}
-#cursorGlow{position:fixed;z-index:18;pointer-events:none;width:240px;height:240px;border-radius:50%;background:radial-gradient(circle,rgba(255,208,0,.055),rgba(255,255,255,.025) 35%,transparent 70%);transform:translate(-50%,-50%);opacity:0;transition:opacity .3s}
-body:hover #cursorGlow{opacity:1}
 @keyframes magnaPulse{0%,100%{transform:scale(1);filter:drop-shadow(0 0 15px rgba(255,208,0,.22))}50%{transform:scale(1.035);filter:drop-shadow(0 0 30px rgba(255,208,0,.48))}}
-@media(max-width:800px){body{background-size:32px 32px,32px 32px,100% 600px}#cursorGlow{display:none}}
+@media(max-width:800px){body{background-size:32px 32px,32px 32px,100% 600px}}
 @media(prefers-reduced-motion:reduce){.monogram{animation:none}}
 </style>
-<div id="cursorGlow" aria-hidden="true"></div>
-<script>
-(()=>{const glow=document.getElementById('cursorGlow');if(!glow||matchMedia('(prefers-reduced-motion: reduce)').matches)return;let x=innerWidth/2,y=innerHeight/2,tx=x,ty=y;addEventListener('pointermove',e=>{tx=e.clientX;ty=e.clientY},{passive:true});const tick=()=>{x+=(tx-x)*.12;y+=(ty-y)*.12;glow.style.left=x+'px';glow.style.top=y+'px';requestAnimationFrame(tick)};tick()})();
-</script>
 <style id="magnaxeon-logo-instagram-fix">
 .brand{display:flex;align-items:center;gap:10px}.brand-symbol{width:34px;height:34px;object-fit:contain;filter:drop-shadow(0 0 9px rgba(255,208,0,.24))}.brand span{display:flex;align-items:center}.hero-symbol{position:relative;z-index:1;width:min(58%,330px);height:auto;object-fit:contain;filter:drop-shadow(0 0 30px rgba(255,208,0,.34));animation:logoPulse 5s ease-in-out infinite}.insta-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;align-items:start;padding:22px}.insta-grid .instagram-media{margin:0!important;width:100%!important;min-width:0!important;max-width:100%!important;border-radius:4px!important;overflow:hidden}.insta-grid .instagram-media iframe{max-width:100%!important}.insta-panel .insta-bottom{border-top:1px solid #292929}.insta-panel{overflow:visible}.insta-top{background:#0c0e12}.brand small{display:block}@keyframes logoPulse{0%,100%{filter:drop-shadow(0 0 18px rgba(255,208,0,.22))}50%{filter:drop-shadow(0 0 34px rgba(255,208,0,.5))}}
 @media(max-width:900px){.insta-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:600px){.brand-symbol{width:27px;height:27px}.brand{gap:7px}.brand span{font-size:13px}.brand small{display:none}.insta-grid{grid-template-columns:1fr;padding:12px}.hero-symbol{width:52%}}
@@ -210,7 +204,7 @@ body{isolation:isolate}
 .inversion-layer.active{opacity:1}
 /* El foco despierta suavemente el elemento bajo el cursor; no modifica imágenes ni sus colores. */
 .spotlight-active{transition:filter .28s ease,box-shadow .28s ease,border-color .28s ease!important;filter:drop-shadow(0 0 10px rgba(255,208,0,.22))}
-a.spotlight-active,button.spotlight-active,.case.spotlight-active,.tile.spotlight-active,.skill.spotlight-active,.insta-card.spotlight-active{border-color:rgba(255,208,0,.72)!important;box-shadow:0 0 0 1px rgba(255,208,0,.14),0 0 24px rgba(255,208,0,.12)}
+a.spotlight-active,button.spotlight-active,.case.spotlight-active,.tile.spotlight-active,.skill.spotlight-active,.insta-card.spotlight-active{border-color:inherit!important;box-shadow:none!important}
 .hero-symbol.spotlight-active,.visual.spotlight-active{filter:drop-shadow(0 0 18px rgba(255,208,0,.34))}
 /* Contraste: amarillo sobre negro; negro sobre el panel amarillo. */
 body{color:#ffd000}
