@@ -199,28 +199,24 @@ a:focus-visible,button:focus-visible{outline:1px solid var(--cyan);outline-offse
 @media(max-width:600px){.top{height:64px}.insta-grid.native-feed{gap:8px;padding:12px}.insta-card:after{display:none}}
 </style>
 <style id="magnaxeon-synthwave-cursor">
-/* MAGNAXEON — sector de sombra: afecta solo al fondo, nunca al contenido */
+/* MAGNAXEON — cuadrante rectangular desde el centro de la mira */
 .inversion-layer{
   position:fixed;inset:0;z-index:1;pointer-events:none;
   --cursor-x:50vw;--cursor-y:50vh;
-  background:#000;
-  mix-blend-mode:multiply;
-  -webkit-mask-image:conic-gradient(from 0deg at var(--cursor-x) var(--cursor-y),
-    transparent 0deg 35deg,
-    rgba(0,0,0,.12) 42deg,
-    #000 50deg 128deg,
-    rgba(0,0,0,.12) 136deg,
-    transparent 143deg 360deg);
-  mask-image:conic-gradient(from 0deg at var(--cursor-x) var(--cursor-y),
-    transparent 0deg 35deg,
-    rgba(0,0,0,.12) 42deg,
-    #000 50deg 128deg,
-    rgba(0,0,0,.12) 136deg,
-    transparent 143deg 360deg);
-  opacity:0;transition:opacity .38s cubic-bezier(.2,.8,.2,1);
+  background:#ffd000;
+  mix-blend-mode:difference;
+  clip-path:polygon(var(--cursor-x) var(--cursor-y),100% var(--cursor-y),100% 100%,var(--cursor-x) 100%);
+  -webkit-mask-image:
+    linear-gradient(to right,transparent 0,rgba(0,0,0,.22) 10px,#000 30px),
+    linear-gradient(to bottom,transparent 0,rgba(0,0,0,.22) 10px,#000 30px);
+  -webkit-mask-composite:source-in;
+  mask-image:
+    linear-gradient(to right,transparent 0,rgba(0,0,0,.22) 10px,#000 30px),
+    linear-gradient(to bottom,transparent 0,rgba(0,0,0,.22) 10px,#000 30px);
+  mask-composite:intersect;
+  opacity:0;transition:opacity .3s cubic-bezier(.2,.8,.2,1);
 }
 .inversion-layer.active{opacity:1}
-/* El sector queda detrás de toda la interfaz: textos y medios conservan sus colores. */
 main,footer{position:relative;z-index:2}
 .top{z-index:30}
 @media(pointer:fine) and (min-width:801px){
