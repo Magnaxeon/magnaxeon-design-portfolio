@@ -10,6 +10,26 @@
 
 
 
+
+/* Mobile: lightweight card-to-site morph, no particle singularity */
+@keyframes magnaMobileCardMorph{0%{opacity:1;transform:translateY(0) scale(1);filter:blur(0);border-radius:0}45%{opacity:.92;transform:translateY(-5px) scale(1.025);filter:blur(1px)}100%{opacity:0;transform:translateY(-14px) scale(1.075);filter:blur(5px)}}
+@keyframes magnaMobileReveal{0%{opacity:0;transform:translateY(16px) scale(.985)}100%{opacity:1;transform:translateY(0) scale(1)}}
+#magnaxeon-rpg-layer.is-morphing{background:rgba(5,5,5,.97);transition:background .65s ease,opacity .35s ease}
+#magnaxeon-rpg-layer.is-morphing .rpg-business-card{animation:magnaMobileCardMorph .68s cubic-bezier(.22,.72,.2,1) both;pointer-events:none}
+body.magna-mobile-emerging header,body.magna-mobile-emerging main>.hero,body.magna-mobile-emerging main>.ticker,body.magna-mobile-emerging main>.section,body.magna-mobile-emerging footer{animation:magnaMobileReveal .58s cubic-bezier(.2,.7,.2,1) both;animation-delay:var(--mobile-reveal-delay,0ms);will-change:opacity,transform}
+body.magna-mobile-emerging main>.hero{--mobile-reveal-delay:0ms}
+body.magna-mobile-emerging main>.ticker{--mobile-reveal-delay:70ms}
+body.magna-mobile-emerging main>.section:nth-of-type(2){--mobile-reveal-delay:110ms}
+body.magna-mobile-emerging main>.section:nth-of-type(3){--mobile-reveal-delay:160ms}
+body.magna-mobile-emerging main>.section:nth-of-type(4){--mobile-reveal-delay:210ms}
+body.magna-mobile-emerging main>.section:nth-of-type(5){--mobile-reveal-delay:260ms}
+body.magna-mobile-emerging footer{--mobile-reveal-delay:310ms}
+@media(max-width:800px),(pointer:coarse){
+ .rpg-singularity{display:none!important}
+ .rpg-business-card:before{display:none}
+}
+@media(prefers-reduced-motion:reduce){#magnaxeon-rpg-layer.is-morphing .rpg-business-card,body.magna-mobile-emerging header,body.magna-mobile-emerging main>.hero,body.magna-mobile-emerging main>.ticker,body.magna-mobile-emerging main>.section,body.magna-mobile-emerging footer{animation:none!important;opacity:1!important;filter:none!important;transform:none!important}}
+
 /* MAGNAXEON SELF-HACK BOOT SEQUENCE */
 @keyframes magnaHackBoot{0%{opacity:0;transform:perspective(1100px) translateY(34px) scale(.965) rotateX(7deg);filter:blur(12px);clip-path:inset(48% 0 48% 0)}18%{opacity:1;clip-path:inset(0 0 82% 0);filter:blur(2px)}28%{clip-path:inset(0 0 0 0);transform:perspective(1100px) translateY(-3px) scale(1.006) rotateX(0)}34%{transform:translateX(5px)}39%{transform:translateX(-4px)}45%{transform:none;filter:none}100%{opacity:1;transform:none;filter:none;clip-path:inset(0 0 0 0)}}
 @keyframes magnaHackScan{0%{transform:translateY(-110%);opacity:0}12%{opacity:.85}78%{opacity:.55}100%{transform:translateY(115%);opacity:0}}
@@ -652,7 +672,7 @@ addEventListener('resize',()=>{if(innerWidth>760)close()},{passive:true});
  const whatsapp='https://wa.me/56966335809?text='+encodeURIComponent('Hola, vi tu portafolio y me gustaría conversar sobre un proyecto.');
  const hideIntro=()=>{intro.classList.add('is-hidden');intro.setAttribute('aria-hidden','true')};
  const makePixels=()=>{const holder=singularity.querySelector('.rpg-pixels');holder.replaceChildren();const count=190,cx=innerWidth/2,cy=innerHeight/2;for(let i=0;i<count;i++){const p=document.createElement('i');const x=Math.random()*innerWidth,y=Math.random()*innerHeight;p.className='rpg-pixel';p.style.setProperty('--x',x+'px');p.style.setProperty('--y',y+'px');p.style.setProperty('--tx',(cx-x)+'px');p.style.setProperty('--ty',(cy-y)+'px');p.style.setProperty('--sx',(Math.random()-.5)*innerWidth*.28+'px');p.style.setProperty('--sy',(Math.random()-.5)*innerHeight*.28+'px');p.style.setProperty('--p',(2+Math.random()*13)+'px');p.style.setProperty('--d',(1.05+Math.random()*1.05)+'s');p.style.setProperty('--delay',(Math.random()*.72)+'s');holder.append(p)}};
- const enterPortfolio=()=>{if(entering)return;entering=true;clearTimeout(idleTimer);if(reduce){hideIntro();return}makePixels();const centerX=innerWidth/2,centerY=innerHeight/2;const emergence=[document.querySelector('header'),document.querySelector('main>.hero'),document.querySelector('main>.ticker'),...document.querySelectorAll('main>.section'),document.querySelector('footer')].filter(Boolean);emergence.forEach((el,i)=>{const r=el.getBoundingClientRect();el.style.setProperty('--from-x',(centerX-(r.left+r.width/2))+'px');el.style.setProperty('--from-y',(centerY-(r.top+r.height/2))+'px');el.style.setProperty('--emerge-delay',(Math.min(i,7)*85)+'ms')});singularity.classList.add('is-active');singularity.setAttribute('aria-hidden','false');setTimeout(()=>{hideIntro();document.body.classList.add('magna-emerging');singularity.classList.add('is-releasing')},1120);setTimeout(()=>{singularity.classList.remove('is-active','is-releasing');singularity.setAttribute('aria-hidden','true');document.body.classList.remove('magna-emerging');entering=false},2850)};
+ const enterPortfolio=()=>{if(entering)return;entering=true;clearTimeout(idleTimer);if(reduce){hideIntro();return}const mobile=matchMedia('(max-width:800px), (pointer:coarse)').matches;if(mobile){intro.classList.add('is-morphing');setTimeout(()=>{hideIntro();document.body.classList.add('magna-mobile-emerging')},560);setTimeout(()=>{intro.classList.remove('is-morphing');document.body.classList.remove('magna-mobile-emerging');entering=false},1450);return}makePixels();const centerX=innerWidth/2,centerY=innerHeight/2;const emergence=[document.querySelector('header'),document.querySelector('main>.hero'),document.querySelector('main>.ticker'),...document.querySelectorAll('main>.section'),document.querySelector('footer')].filter(Boolean);emergence.forEach((el,i)=>{const r=el.getBoundingClientRect();el.style.setProperty('--from-x',(centerX-(r.left+r.width/2))+'px');el.style.setProperty('--from-y',(centerY-(r.top+r.height/2))+'px');el.style.setProperty('--emerge-delay',(Math.min(i,7)*85)+'ms')});singularity.classList.add('is-active');singularity.setAttribute('aria-hidden','false');setTimeout(()=>{hideIntro();document.body.classList.add('magna-emerging');singularity.classList.add('is-releasing')},1120);setTimeout(()=>{singularity.classList.remove('is-active','is-releasing');singularity.setAttribute('aria-hidden','true');document.body.classList.remove('magna-emerging');entering=false},2850)};
  const activity=()=>{if(entering)return;clearTimeout(idleTimer);if(!intro.classList.contains('is-hidden'))idleTimer=setTimeout(enterPortfolio,120000)};
  ['pointerdown','pointermove','keydown','touchstart','wheel'].forEach(ev=>addEventListener(ev,activity,{passive:true}));
  activity();
