@@ -199,26 +199,29 @@ a:focus-visible,button:focus-visible{outline:1px solid var(--cyan);outline-offse
 @media(max-width:600px){.top{height:64px}.insta-grid.native-feed{gap:8px;padding:12px}.insta-card:after{display:none}}
 </style>
 <style id="magnaxeon-synthwave-cursor">
-/* MAGNAXEON — cuadrante rectangular desde el centro de la mira */
+/* MAGNAXEON — cuadrante rectangular de color, anclado al centro de la mira */
 .inversion-layer{
-  position:fixed;inset:0;z-index:1;pointer-events:none;
+  position:fixed;inset:0;z-index:24;pointer-events:none;
   --cursor-x:50vw;--cursor-y:50vh;
   background:#ffd000;
   mix-blend-mode:difference;
-  clip-path:polygon(var(--cursor-x) var(--cursor-y),100% var(--cursor-y),100% 100%,var(--cursor-x) 100%);
-  -webkit-mask-image:
-    linear-gradient(to right,transparent 0,rgba(0,0,0,.22) 10px,#000 30px),
-    linear-gradient(to bottom,transparent 0,rgba(0,0,0,.22) 10px,#000 30px);
+  clip-path:inset(var(--cursor-y) 0 0 var(--cursor-x));
+  -webkit-clip-path:inset(var(--cursor-y) 0 0 var(--cursor-x));
+  -webkit-mask-image:linear-gradient(to right,transparent 0,#000 22px),linear-gradient(to bottom,transparent 0,#000 22px);
   -webkit-mask-composite:source-in;
-  mask-image:
-    linear-gradient(to right,transparent 0,rgba(0,0,0,.22) 10px,#000 30px),
-    linear-gradient(to bottom,transparent 0,rgba(0,0,0,.22) 10px,#000 30px);
+  mask-image:linear-gradient(to right,transparent 0,#000 22px),linear-gradient(to bottom,transparent 0,#000 22px);
   mask-composite:intersect;
-  opacity:0;transition:opacity .3s cubic-bezier(.2,.8,.2,1);
+  opacity:0;transition:opacity .28s cubic-bezier(.2,.8,.2,1);
 }
 .inversion-layer.active{opacity:1}
-main,footer{position:relative;z-index:2}
+/* Mantener contenido legible y medios intactos por encima del campo de color. */
+body.sector-active :is(h1,h2,h3,h4,p,a,button,span,strong,em,small,li,label,nav,.eyebrow,.tag,.skill,.brand,.social,.contactrow,.footer-meta,.footer-brand,.target-cursor,img,picture,video,canvas,svg){
+  position:relative;z-index:25;
+}
+body.sector-active .target-cursor{z-index:10000!important}
 .top{z-index:30}
+.whatsapp-cta{display:inline-flex;align-items:center;justify-content:center;margin-top:14px;padding:13px 20px;border:1px solid #ffd000;background:#ffd000;color:#080808!important;font-weight:800;letter-spacing:.04em;text-decoration:none;transition:background .22s ease,color .22s ease,box-shadow .22s ease,transform .22s ease}
+.whatsapp-cta:hover{background:#080808;color:#ffd000!important;box-shadow:0 0 24px #ffd00044;transform:translateY(-2px)}
 @media(pointer:fine) and (min-width:801px){
   .target-cursor{z-index:10000!important;width:38px;height:38px;transition:opacity .22s ease,filter .28s ease,transform .28s cubic-bezier(.2,.8,.2,1)}
   .target-cursor:before{border:1px solid #ffd000;box-shadow:0 0 12px #ffd00088,0 0 30px #ffd00033;transition:border-color .24s ease,box-shadow .28s ease}
@@ -265,7 +268,7 @@ body.synth-click .target-cursor:before{animation:synthPulse .5s ease-out}
 <p class="feed-note">La integración de proyectos de Behance se habilitará con los enlaces de cada caso o mediante una conexión API compatible.</p>
 </section>
 <section class="wrap section" id="about"><div class="head"><div><div class="eyebrow">05 / About</div><h2>Diseño con<br>dirección.</h2></div></div><div class="about"><p>Soy diseñador gráfico profesional con más de <strong>7 años de experiencia</strong> desarrollando branding, marketing y comunicación visual. Combino pensamiento estratégico con oficio y atención al detalle para construir marcas consistentes, funcionales y memorables.</p><div class="skills"><span class="skill">Brand identity</span><span class="skill">Art direction</span><span class="skill">Packaging</span><span class="skill">Digital design</span><span class="skill">Marketing design</span><span class="skill">Motion & video</span><span class="skill">Adobe Creative Cloud</span><span class="skill">Figma</span><span class="skill">Canva Pro</span><span class="skill">AI-assisted workflow</span></div></div></section>
-<section class="contact" id="contact"><div class="wrap"><div class="eyebrow">Have a project in mind?</div><h2>Hagamos que<br>se vea increíble.</h2><div class="contactrow"><p>Disponible para proyectos freelance, colaboraciones y oportunidades como Brand & Visual Designer.</p><div><a href="mailto:magnaxeon@gmail.com">Hablemos ↗</a><div class="social"><a href="https://www.behance.net/magnaxeon" target="_blank" rel="noreferrer">Behance ↗</a><a href="https://www.instagram.com/magnaxeondesign/" target="_blank" rel="noreferrer">Instagram ↗</a><a href="https://www.linkedin.com/in/magnaxeon/" target="_blank" rel="noreferrer">LinkedIn ↗</a></div></div></div></div></section></main>
+<section class="contact" id="contact"><div class="wrap"><div class="eyebrow">Have a project in mind?</div><h2>Hagamos que<br>se vea increíble.</h2><div class="contactrow"><p>Disponible para proyectos freelance, colaboraciones y oportunidades como Brand & Visual Designer.</p><div><a href="mailto:magnaxeon@gmail.com">Hablemos ↗</a><a class="whatsapp-cta" href="https://wa.me/56966335809?text=Hola%20Magnaxeon%2C%20quiero%20conversar%20sobre%20un%20proyecto." target="_blank" rel="noopener noreferrer" aria-label="Contactar por WhatsApp">WhatsApp ↗</a><div class="social"><a href="https://www.behance.net/magnaxeon" target="_blank" rel="noreferrer">Behance ↗</a><a href="https://www.instagram.com/magnaxeondesign/" target="_blank" rel="noreferrer">Instagram ↗</a><a href="https://www.linkedin.com/in/magnaxeon/" target="_blank" rel="noreferrer">LinkedIn ↗</a></div></div></div></div></section></main>
 <footer class="footer">
 <div class="footer-grid" aria-hidden="true"></div>
 <div class="footer-inner wrap"><div class="footer-brand">MAGNAXEON<span>®</span><small>DESIGN STUDIO / CHILE</small></div><div class="footer-meta"><span>© 2026 MAGNAXEON DESIGN STUDIO</span><span>BRAND & VISUAL DESIGNER · CHILE / WORLDWIDE</span><a href="#">VOLVER ARRIBA ↑</a></div></div>
