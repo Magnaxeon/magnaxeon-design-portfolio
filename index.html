@@ -573,7 +573,7 @@ body:before{animation:scanlineTravel 9s linear infinite,consoleFlicker 13s steps
 <section class="wrap section" id="work"><div class="head"><div><div class="eyebrow">01 / Selected work</div><h2>Proyectos<br>destacados.</h2></div><p>Una selección de proyectos desarrollados en entornos B2B, tecnología de RR.HH. y marcas independientes. Cada identidad responde a un desafío distinto.</p></div>
 <article class="case reveal"><div class="copy"><div class="no">01 — BRAND SYSTEM / MARKETING</div><h3>Grafton Latam</h3><p>Evolución y aplicación de identidad visual para una compañía de servicios de talento. Sistemas gráficos, campañas, comunicación corporativa, eventos y materiales comerciales con una dirección moderna y consistente.</p><div class="tags"><span class="tag">Brand identity</span><span class="tag">Art direction</span><span class="tag">B2B marketing</span><span class="tag">Campaigns</span></div></div><div class="art grafton"><strong>GRAFTON<span>.</span></strong></div></article>
 <article class="case reveal"><div class="copy"><div class="no">02 — REBRANDING / DIGITAL</div><h3>Extended / El Extendido</h3><p>Renovación de marca y desarrollo de un lenguaje visual aplicado a sus plataformas digitales. Una identidad más clara, reconocible y flexible para conectar con su audiencia.</p><div class="tags"><span class="tag">Rebranding</span><span class="tag">Visual system</span><span class="tag">Digital design</span></div></div><div class="art extended"><strong>EXTENDED<br>DISC.</strong></div></article>
-<article class="case reveal"><div class="copy"><div class="no">03 — HR TECH / BRAND COMMUNICATION</div><h3>AmandaHR</h3><p>Diseño de piezas de marca y comunicación para una solución tecnológica vinculada a gestión de personas. Comunicación visual para acercar la tecnología a las personas.</p><div class="tags"><span class="tag">HR Tech</span><span class="tag">Brand communication</span><span class="tag">Marketing design</span></div></div><div class="art amanda"><strong>AmandaHR.</strong></div></article>
+<article class="case reveal amanda-case"><div class="copy"><div class="no">03 — HR TECH / BRAND COMMUNICATION</div><h3>AmandaHR</h3><p>Dirección de arte y desarrollo de un lenguaje visual para acercar la inteligencia artificial a la gestión de personas. Una identidad tecnológica con una expresión más amable, clara y humana.</p><div class="tags"><span class="tag">Art direction</span><span class="tag">Visual identity</span><span class="tag">HR Tech</span></div><div class="amanda-infographic" aria-label="Infografía sobre los pilares de dirección de arte de AmandaHR"><div class="amanda-info-head"><span>AMANDAHR / CREATIVE SYSTEM</span><span>01—04</span></div><div class="amanda-info-title">Human<br><i>by design.</i></div><p class="amanda-info-intro">Una tecnología compleja, traducida a un lenguaje visual cercano.</p><div class="amanda-info-grid"><div class="amanda-info-item"><b>01</b><strong>TIPOGRAFÍA</strong><span>Jerarquía y consistencia para comunicar con claridad.</span></div><div class="amanda-info-item"><b>02</b><strong>COLOR</strong><span>Una paleta pastel que aporta calidez y cercanía.</span></div><div class="amanda-info-item"><b>03</b><strong>TRAMA</strong><span>Un recurso gráfico propio para dar continuidad al sistema.</span></div><div class="amanda-info-item"><b>04</b><strong>DIRECCIÓN DE ARTE</strong><span>Una estética tech de inspiración fintech, sin perder humanidad.</span></div></div><div class="amanda-info-foot"><span>TECHNOLOGY, WITH A HUMAN TOUCH</span><span>AMANDAHR ©</span></div></div><a class="amanda-live-link" href="https://amandahr.ai/" target="_blank" rel="noopener noreferrer">VISITAR AMANDAHR <span aria-hidden="true">↗</span><small>ABRE EL SITIO OFICIAL EN UNA NUEVA PESTAÑA</small></a></div><div class="art amanda"><strong>AmandaHR.</strong><span class="amanda-art-note">HUMAN INTELLIGENCE<br>ENHANCED BY AI</span></div></article>
 <article class="case reveal"><div class="copy"><div class="no">04 — PACKAGING / PRINT</div><h3>Packaging & Print</h3><p>Diseño de envases y piezas impresas: chocolates, etiquetas, sachets, cajas especiales y soluciones de presentación de producto. Del concepto al arte final.</p><div class="tags"><span class="tag">Packaging</span><span class="tag">Production artwork</span><span class="tag">Print</span></div></div><div class="art pack"><i>LAFET<br>CHOCOLATE</i><i>SPECIAL<br>EDITION</i><i>RESERVE<br>LABEL</i></div></article></section>
 <section class="wrap section" id="behance">
 <div class="head"><div><div class="eyebrow">04 / Full case studies</div><h2>Más allá<br>del vistazo.</h2></div><p>Proyectos completos, exploraciones y procesos visuales. El archivo de trabajos seleccionados vive en Behance.</p></div>
@@ -634,7 +634,7 @@ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.targ
 (()=>{const feed=document.getElementById('instagramFeed');if(!feed)return;fetch('/api/instagram',{headers:{Accept:'application/json'},cache:'no-store'}).then(r=>{if(!r.ok)throw new Error('feed unavailable');return r.json()}).then(data=>{const posts=Array.isArray(data.data)?data.data:[];if(!posts.length)throw new Error('empty feed');feed.innerHTML='';posts.slice(0,9).forEach(post=>{const isVideo=post.media_type==='VIDEO',children=post.children?.data||[],child=children.find(x=>x.media_type==='IMAGE')||children[0],preview=isVideo?(post.thumbnail_url||post.media_url):(post.media_url||post.thumbnail_url||child?.media_url||child?.thumbnail_url);if(!preview)return;const a=document.createElement('a');a.className='insta-card';a.href=post.permalink||'https://www.instagram.com/magnaxeondesign/';a.target='_blank';a.rel='noreferrer';a.setAttribute('data-target-note',post.caption||'Ver publicación en Instagram');const img=document.createElement('img');img.src=preview;img.alt=(isVideo?'Vista previa del Reel: ':'Publicación de Magnaxeon: ')+(post.caption||'').slice(0,100);img.loading='lazy';img.decoding='async';img.onerror=()=>{if(post.thumbnail_url&&img.src!==post.thumbnail_url)img.src=post.thumbnail_url;else a.remove()};a.appendChild(img);if(isVideo){const play=document.createElement('span');play.className='reel-play';play.setAttribute('aria-hidden','true');play.textContent='▶';a.appendChild(play)}if(isVideo||post.media_type==='CAROUSEL_ALBUM'){const badge=document.createElement('span');badge.className='media-type';badge.textContent=post.media_product_type==='REELS'?'▶ REEL':isVideo?'▶ VIDEO':'▧ CAROUSEL';a.appendChild(badge)}feed.appendChild(a)});if(!feed.children.length)throw new Error('no media')}).catch(()=>{feed.innerHTML='<div class="feed-state"><span class="feed-orbit"></span><b>NO SE PUDO CARGAR EL FEED</b><p>La conexión con Instagram no entregó miniaturas disponibles en este momento.</p><small>VISITA @MAGNAXEONDESIGN PARA VER TODO EL CONTENIDO</small></div>'})})();
 </script>
 <script id="magnaxeon-synthwave-interaction-js">
-(()=>{const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;if(reduce)return;
+(()=>{const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;if(reduce||matchMedia('(max-width:800px),(pointer:coarse)').matches)return;
 const hero=document.querySelector('.hero');if(!hero)return;
 let mx=0,my=0,px=0,py=0,ox=0,oy=0,raf=0;
 const fine=matchMedia('(pointer:fine) and (min-width:801px)').matches;
@@ -709,5 +709,40 @@ addEventListener('resize',()=>{if(innerWidth>760)close()},{passive:true});
 <style id="magnaxeon-ticker-asterisk-no-glow">
 /* Separadores del ticker: amarillo limpio, sin halo ni sombra. */
 .ticker b,.ticker b:before,.ticker b:after{ text-shadow:none!important;filter:none!important;-webkit-text-stroke:0!important;box-shadow:none!important;}
+</style>
+
+<style id="amandahr-infographic-and-mobile-performance">
+/* AmandaHR — infografía editorial integrada al caso */
+.amanda-case .copy{min-width:0}
+.amanda-infographic{margin-top:26px;padding:clamp(18px,3vw,28px);color:#24232a;background:linear-gradient(135deg,#f8eaf0 0%,#f2e9f6 48%,#e5edf8 100%);border:1px solid #ffffff55;position:relative;overflow:hidden;isolation:isolate}
+.amanda-infographic:before{content:"";position:absolute;inset:0;z-index:-1;opacity:.25;background-image:radial-gradient(circle at 1px 1px,#a58da8 1px,transparent 1.2px);background-size:17px 17px;mask-image:linear-gradient(125deg,#000,transparent 78%)}
+.amanda-info-head,.amanda-info-foot{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font:9px var(--mono);letter-spacing:.12em;color:#75677b}
+.amanda-info-title{font-size:clamp(36px,5vw,58px);font-weight:800;line-height:.86;letter-spacing:-.085em;margin:28px 0 12px;color:#292431}
+.amanda-info-title i{font-style:normal;color:#a45f8a}
+.amanda-info-intro{font-size:12px;line-height:1.65;color:#655b6a;max-width:330px;margin:0 0 24px}
+.amanda-info-grid{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:#bbaabd66;border:1px solid #bbaabd66}
+.amanda-info-item{min-height:126px;padding:15px;background:#ffffffa6;display:flex;flex-direction:column;align-items:flex-start;gap:8px}
+.amanda-info-item b{font:10px var(--mono);color:#a45f8a}
+.amanda-info-item strong{font-size:10px;letter-spacing:.06em;color:#332b39}
+.amanda-info-item span{font-size:10px;line-height:1.55;color:#706675}
+.amanda-info-foot{margin-top:18px;padding-top:12px;border-top:1px solid #bbaabd88;font-size:8px}
+.amanda-live-link{display:inline-flex;flex-direction:column;gap:7px;margin-top:18px;color:var(--yellow);font:600 10px var(--mono);letter-spacing:.1em;border-bottom:1px solid #8e7b8b;padding-bottom:9px}
+.amanda-live-link small{font:8px var(--mono);letter-spacing:.06em;color:#999}
+.amanda-live-link span{display:inline}
+.amanda-art-note{position:absolute;bottom:27px;left:28px;z-index:1;font:9px var(--mono);line-height:1.7;letter-spacing:.13em;color:#ffffffc9}
+@media(max-width:800px),(pointer:coarse){
+ .reveal,.reveal.show{opacity:1!important;transform:none!important;transition:none!important}
+ .rpg-business-card,.rpg-business-card:before,.rpg-business-card>.rpg-kicker,.rpg-business-card .rpg-card-top,.rpg-business-card .rpg-card-top .rpg-title,.rpg-business-card .rpg-card-facts .rpg-fact,.rpg-business-card .rpg-entry-actions,.rpg-business-card .rpg-footer{animation:none!important;filter:none!important;clip-path:none!important}
+ body.magna-mobile-emerging header,body.magna-mobile-emerging main>.hero,body.magna-mobile-emerging main>.ticker,body.magna-mobile-emerging main>.section,body.magna-mobile-emerging footer{animation:none!important;will-change:auto!important}
+ .orbit,.insta-orbit{animation:none!important}
+ .amanda-info-grid{grid-template-columns:1fr 1fr}
+ .amanda-info-item{min-height:116px;padding:12px}
+}
+@media(max-width:420px){
+ .amanda-infographic{padding:16px}
+ .amanda-info-grid{grid-template-columns:1fr}
+ .amanda-info-item{min-height:0}
+ .amanda-info-foot{font-size:7px}
+}
 </style>
 </body></html>
