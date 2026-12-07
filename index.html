@@ -550,9 +550,12 @@ body:before{animation:scanlineTravel 9s linear infinite,consoleFlicker 13s steps
  <section class="rpg-panel rpg-business-card">
   <div class="rpg-kicker">MAGNAXEON / DESIGN STUDIO · CHILE</div>
   <div class="rpg-card-top">
-   <div>
-    <h2 class="rpg-title" id="rpg-start-title">MAGNA<span>XEON</span></h2>
-    <p class="rpg-sub rpg-role">BRAND & VISUAL DESIGNER</p>
+   <div class="rpg-brand-lockup">
+    <img class="rpg-card-logo" src="/assets/logo-magnaxeon.svg?v=2" alt="Símbolo MAGNAXEON">
+    <div>
+     <h2 class="rpg-title" id="rpg-start-title">MAGNA<span>XEON</span></h2>
+     <p class="rpg-sub rpg-role">BRAND & VISUAL DESIGNER</p>
+    </div>
    </div>
    <div class="rpg-player-id"><span>PLAYER 001</span><strong>LVL. 07+</strong><small>CREATIVE MODE: ON</small></div>
   </div>
@@ -567,7 +570,7 @@ body:before{animation:scanlineTravel 9s linear infinite,consoleFlicker 13s steps
    <button class="rpg-btn rpg-primary" type="button" data-rpg-action="start">EXPLORAR PORTFOLIO <small>[ ENTER ] ↗</small></button>
    <button class="rpg-btn" type="button" data-rpg-action="contact">CONTACTAR POR WHATSAPP <small>[ DIRECT ] ↗</small></button>
   </div>
-  <div class="rpg-footer"><span class="rpg-meta">VISUAL THINKING / DIGITAL WORLDS</span><button class="rpg-secret-trigger" type="button" aria-label="Desbloquear archivo secreto" id="rpg-secret-trigger">· · ·</button><span class="rpg-meta">AUTO-ENTRY / 10 SEC IDLE</span></div>
+  <div class="rpg-footer"><span class="rpg-meta">VISUAL THINKING / DIGITAL WORLDS</span><button class="rpg-secret-trigger" type="button" aria-label="Desbloquear archivo secreto" id="rpg-secret-trigger">· · ·</button><span class="rpg-meta">AUTO-ENTRY / 120 SEC IDLE</span></div>
  </section>
 </div>
 <div class="rpg-secret-screen" id="rpg-secret-screen" role="dialog" aria-modal="true" aria-label="Archivo secreto">
@@ -628,7 +631,7 @@ addEventListener('resize',()=>{if(innerWidth>760)close()},{passive:true});
  const hideIntro=()=>{intro.classList.add('is-hidden');intro.setAttribute('aria-hidden','true')};
  const makePixels=()=>{const holder=singularity.querySelector('.rpg-pixels');holder.replaceChildren();const count=190,cx=innerWidth/2,cy=innerHeight/2;for(let i=0;i<count;i++){const p=document.createElement('i');const x=Math.random()*innerWidth,y=Math.random()*innerHeight;p.className='rpg-pixel';p.style.setProperty('--x',x+'px');p.style.setProperty('--y',y+'px');p.style.setProperty('--tx',(cx-x)+'px');p.style.setProperty('--ty',(cy-y)+'px');p.style.setProperty('--sx',(Math.random()-.5)*innerWidth*.28+'px');p.style.setProperty('--sy',(Math.random()-.5)*innerHeight*.28+'px');p.style.setProperty('--p',(2+Math.random()*13)+'px');p.style.setProperty('--d',(1.05+Math.random()*1.05)+'s');p.style.setProperty('--delay',(Math.random()*.72)+'s');holder.append(p)}};
  const enterPortfolio=()=>{if(entering)return;entering=true;clearTimeout(idleTimer);if(reduce){hideIntro();return}makePixels();const centerX=innerWidth/2,centerY=innerHeight/2;const emergence=[document.querySelector('header'),document.querySelector('main>.hero'),document.querySelector('main>.ticker'),...document.querySelectorAll('main>.section'),document.querySelector('footer')].filter(Boolean);emergence.forEach((el,i)=>{const r=el.getBoundingClientRect();el.style.setProperty('--from-x',(centerX-(r.left+r.width/2))+'px');el.style.setProperty('--from-y',(centerY-(r.top+r.height/2))+'px');el.style.setProperty('--emerge-delay',(Math.min(i,7)*85)+'ms')});singularity.classList.add('is-active');singularity.setAttribute('aria-hidden','false');setTimeout(()=>{hideIntro();document.body.classList.add('magna-emerging');singularity.classList.add('is-releasing')},1120);setTimeout(()=>{singularity.classList.remove('is-active','is-releasing');singularity.setAttribute('aria-hidden','true');document.body.classList.remove('magna-emerging');entering=false},2850)};
- const activity=()=>{if(entering)return;clearTimeout(idleTimer);if(!intro.classList.contains('is-hidden'))idleTimer=setTimeout(enterPortfolio,10000)};
+ const activity=()=>{if(entering)return;clearTimeout(idleTimer);if(!intro.classList.contains('is-hidden'))idleTimer=setTimeout(enterPortfolio,120000)};
  ['pointerdown','pointermove','keydown','touchstart','wheel'].forEach(ev=>addEventListener(ev,activity,{passive:true}));
  activity();
  intro.addEventListener('click',e=>{const b=e.target.closest('[data-rpg-action]');if(!b)return;if(b.dataset.rpgAction==='start')enterPortfolio();if(b.dataset.rpgAction==='contact'){clearTimeout(idleTimer);window.open(whatsapp,'_blank','noopener,noreferrer')}});
@@ -653,5 +656,11 @@ addEventListener('resize',()=>{if(innerWidth>760)close()},{passive:true});
 .behance-copy .cta:before{z-index:0;}
 .behance-copy .cta:after{z-index:-1;}
 .behance-copy .cta{isolation:isolate;}
+</style>
+
+<style id="magnaxeon-rpg-card-logo-fix">
+.rpg-brand-lockup{display:flex;align-items:center;gap:clamp(14px,2.5vw,26px);min-width:0}
+.rpg-card-logo{display:block;width:clamp(54px,8vw,82px);height:clamp(54px,8vw,82px);flex:0 0 auto;object-fit:contain;filter:drop-shadow(0 0 14px rgba(255,208,0,.2))}
+@media(max-width:620px){.rpg-brand-lockup{gap:12px}.rpg-card-logo{width:48px;height:48px}.rpg-card-top{gap:12px}}
 </style>
 </body></html>
