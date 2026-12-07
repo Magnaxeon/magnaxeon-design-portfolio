@@ -202,9 +202,8 @@ a:focus-visible,button:focus-visible{outline:1px solid var(--cyan);outline-offse
 /* MAGNAXEON: diagonal sector field — preserves media */
 .inversion-layer{position:fixed;inset:0;z-index:24;pointer-events:none;--cursor-x:50vw;--cursor-y:50vh;
   background:#ffd000;mix-blend-mode:multiply;
-  clip-path:polygon(var(--cursor-x) var(--cursor-y),100% var(--cursor-y),100% 100%);
-  -webkit-mask-image:linear-gradient(135deg,transparent 0%,rgba(0,0,0,.12) 7%,#000 18%);
-  mask-image:linear-gradient(135deg,transparent 0%,rgba(0,0,0,.12) 7%,#000 18%);
+  -webkit-mask-image:conic-gradient(from 90deg at var(--cursor-x) var(--cursor-y),#000 0deg 82deg,transparent 90deg);
+  mask-image:conic-gradient(from 90deg at var(--cursor-x) var(--cursor-y),#000 0deg 82deg,transparent 90deg);
   opacity:0;transition:opacity .32s cubic-bezier(.2,.8,.2,1)}
 .inversion-layer.active{opacity:1}
 /* Keep photographs, artwork and video in their original colors above the color field. */
