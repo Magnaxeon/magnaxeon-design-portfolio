@@ -199,17 +199,30 @@ a:focus-visible,button:focus-visible{outline:1px solid var(--cyan);outline-offse
 @media(max-width:600px){.top{height:64px}.insta-grid.native-feed{gap:8px;padding:12px}.insta-card:after{display:none}}
 </style>
 <style id="magnaxeon-synthwave-cursor">
-/* MAGNAXEON: diagonal sector field — preserves media */
-.inversion-layer{position:fixed;inset:0;z-index:24;pointer-events:none;--cursor-x:50vw;--cursor-y:50vh;
-  background:#ffd000;mix-blend-mode:multiply;
-  -webkit-mask-image:conic-gradient(from 90deg at var(--cursor-x) var(--cursor-y),#000 0deg 82deg,transparent 90deg);
-  mask-image:conic-gradient(from 90deg at var(--cursor-x) var(--cursor-y),#000 0deg 82deg,transparent 90deg);
-  opacity:0;transition:opacity .32s cubic-bezier(.2,.8,.2,1)}
+/* MAGNAXEON — sector de sombra: afecta solo al fondo, nunca al contenido */
+.inversion-layer{
+  position:fixed;inset:0;z-index:1;pointer-events:none;
+  --cursor-x:50vw;--cursor-y:50vh;
+  background:#000;
+  mix-blend-mode:multiply;
+  -webkit-mask-image:conic-gradient(from 0deg at var(--cursor-x) var(--cursor-y),
+    transparent 0deg 35deg,
+    rgba(0,0,0,.12) 42deg,
+    #000 50deg 128deg,
+    rgba(0,0,0,.12) 136deg,
+    transparent 143deg 360deg);
+  mask-image:conic-gradient(from 0deg at var(--cursor-x) var(--cursor-y),
+    transparent 0deg 35deg,
+    rgba(0,0,0,.12) 42deg,
+    #000 50deg 128deg,
+    rgba(0,0,0,.12) 136deg,
+    transparent 143deg 360deg);
+  opacity:0;transition:opacity .38s cubic-bezier(.2,.8,.2,1);
+}
 .inversion-layer.active{opacity:1}
-/* Keep photographs, artwork and video in their original colors above the color field. */
-body.sector-active img,body.sector-active video,body.sector-active picture,body.sector-active canvas{position:relative;z-index:25}
-body.sector-active .target-cursor{z-index:10000!important}
-.inversion-layer:after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,transparent 0 5px,rgba(255,255,255,.045) 6px);opacity:.10}
+/* El sector queda detrás de toda la interfaz: textos y medios conservan sus colores. */
+main,footer{position:relative;z-index:2}
+.top{z-index:30}
 @media(pointer:fine) and (min-width:801px){
   .target-cursor{z-index:10000!important;width:38px;height:38px;transition:opacity .22s ease,filter .28s ease,transform .28s cubic-bezier(.2,.8,.2,1)}
   .target-cursor:before{border:1px solid #ffd000;box-shadow:0 0 12px #ffd00088,0 0 30px #ffd00033;transition:border-color .24s ease,box-shadow .28s ease}
@@ -223,10 +236,6 @@ body.sector-active .target-cursor{z-index:10000!important}
 .synth-spark{position:fixed;z-index:9999;left:0;top:0;width:5px;height:5px;pointer-events:none;background:#ffd000;box-shadow:0 0 8px #ffd000,0 0 18px #fff;clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);animation:synthSpark .65s ease-out forwards}
 @keyframes synthPulse{0%{box-shadow:0 0 0 0 #ffd00088}100%{box-shadow:0 0 0 25px #ffd00000}}
 body.synth-click .target-cursor:before{animation:synthPulse .5s ease-out}
-a,button,.cta,.tag,.skill,.insta-card,.case,.tile{transition-property:color,background-color,border-color,box-shadow,filter,transform;transition-duration:.26s;transition-delay:.045s;transition-timing-function:cubic-bezier(.2,.8,.2,1)}
-a:hover,button:hover,.cta:hover{filter:drop-shadow(0 0 10px rgba(255,208,0,.22))}
-@media(max-width:800px){.inversion-layer{display:none}.synth-spark{display:none}}
-@media(prefers-reduced-motion:reduce){.inversion-layer,.synth-spark{display:none!important}}
 </style>
 <style id="magnaxeon-reel-preview-fix">
 .insta-card{position:relative}
