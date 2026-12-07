@@ -481,6 +481,23 @@ body:before{animation:scanlineTravel 9s linear infinite,consoleFlicker 13s steps
 }
 @media(prefers-reduced-motion:reduce){.top nav.is-open{animation:none}}
 </style>
+
+<style id="magnaxeon-logo-clearspace-and-footer-seal">
+/* Aire de seguridad para que las puntas del isotipo no queden pegadas al borde */
+.brand{overflow:visible!important}
+.brand-symbol{width:44px!important;height:44px!important;flex:0 0 44px!important;padding:4px!important;object-fit:contain!important;object-position:center!important;overflow:visible!important}
+.visual{overflow:hidden}
+.visual .hero-symbol{width:min(58%,310px)!important;height:68%!important;max-height:none!important;object-fit:contain!important;object-position:center!important;transform:translate(-50%,-50%) scale(.9)!important;overflow:visible!important}
+@media(max-width:600px){.brand-symbol{width:40px!important;height:40px!important;flex-basis:40px!important}.visual .hero-symbol{width:58%!important;height:68%!important;transform:translate(-50%,-50%) scale(.9)!important}}
+/* Sello centrado sobre la línea que separa el contenido del footer */
+.footer{overflow:visible!important}
+.footer-seal{position:absolute;z-index:4;top:0;left:50%;width:68px;height:68px;display:grid;place-items:center;transform:translate(-50%,-50%);border:1px solid rgba(255,208,0,.58);border-radius:50%;background:#08090c;box-shadow:0 0 0 7px #08090c,0 0 22px rgba(255,208,0,.16);animation:magnaSealPulse 5.2s ease-in-out infinite}
+.footer-seal img{display:block;width:48px;height:48px;object-fit:contain;object-position:center;filter:drop-shadow(0 0 8px rgba(255,208,0,.34));animation:magnaSealBreath 5.2s ease-in-out infinite}
+@keyframes magnaSealPulse{0%,100%{box-shadow:0 0 0 7px #08090c,0 0 16px rgba(255,208,0,.12);border-color:rgba(255,208,0,.42)}50%{box-shadow:0 0 0 7px #08090c,0 0 30px rgba(255,208,0,.32);border-color:rgba(255,208,0,.9)}}
+@keyframes magnaSealBreath{0%,100%{transform:scale(.94);filter:drop-shadow(0 0 6px rgba(255,208,0,.24))}50%{transform:scale(1.04);filter:drop-shadow(0 0 13px rgba(255,208,0,.55))}}
+@media(prefers-reduced-motion:reduce){.footer-seal,.footer-seal img{animation:none!important}}
+</style>
+
 </head><body>
 <header class="wrap top"><a class="brand" href="#" aria-label="Magnaxeon Design Studio"><img class="brand-symbol" src="/assets/logo-magnaxeon.png" alt=""><span>MAGNAXEON<b>®</b><small>DESIGN STUDIO</small></span></a><button class="menu-toggle" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="site-navigation"><span></span><span></span><span></span></button><nav id="site-navigation" aria-label="Navegación principal"><a href="#instagram">Instagram</a><a href="#work">Proyectos</a><a href="#behance">Behance</a><a href="#about">Perfil</a><a href="#contact">Contacto</a></nav></header>
 <main><section class="wrap hero"><div><div class="eyebrow">Brand & Visual Designer · Chile / Worldwide</div><h1>Ideas que<br>merecen verse<br><span>extraordinarias.</span></h1><p class="intro">Diseño identidades, experiencias digitales y comunicación visual para marcas que quieren <strong>destacar con claridad y personalidad.</strong> Estrategia, dirección de arte y ejecución en un mismo lugar.</p><div class="actions"><a class="cta" href="#work">Explorar proyectos ↗</a><a class="under" href="https://www.behance.net/magnaxeon" target="_blank" rel="noreferrer">Ver Behance ↗</a></div></div><div class="visual"><div class="orbit"></div><img class="hero-symbol" src="/assets/logo-magnaxeon.png" alt="Símbolo original de Magnaxeon"><div class="vlabel"><span>Independent creative practice</span><span>Chile · Est. 2014</span></div></div></section>
@@ -508,6 +525,7 @@ body:before{animation:scanlineTravel 9s linear infinite,consoleFlicker 13s steps
 <section class="wrap section" id="about"><div class="head"><div><div class="eyebrow">05 / About</div><h2>Diseño con<br>dirección.</h2></div></div><div class="about"><p>Soy diseñador gráfico profesional con más de <strong>7 años de experiencia</strong> desarrollando branding, marketing y comunicación visual. Combino pensamiento estratégico con oficio y atención al detalle para construir marcas consistentes, funcionales y memorables.</p><div class="skills"><span class="skill">Brand identity</span><span class="skill">Art direction</span><span class="skill">Packaging</span><span class="skill">Digital design</span><span class="skill">Marketing design</span><span class="skill">Motion & video</span><span class="skill">Adobe Creative Cloud</span><span class="skill">Figma</span><span class="skill">Canva Pro</span><span class="skill">AI-assisted workflow</span></div></div></section>
 <section class="contact" id="contact"><div class="wrap"><div class="eyebrow">Have a project in mind?</div><h2>Hagamos que<br>se vea increíble.</h2><div class="contactrow"><p>Disponible para proyectos freelance, colaboraciones y oportunidades como Brand & Visual Designer.</p><div><a class="whatsapp-cta" href="https://wa.me/56966335809?text=Hola%20Magnaxeon%2C%20quiero%20conversar%20sobre%20un%20proyecto." target="_blank" rel="noopener noreferrer" aria-label="Escríbeme directamente por WhatsApp"><span class="wa-kicker">CANAL DIRECTO · RESPUESTA RÁPIDA</span><span class="wa-label">Hablemos por WhatsApp <span aria-hidden="true">↗</span></span><span class="wa-sub">Cuéntame qué tienes en mente y lo hacemos realidad.</span></a><a class="contact-email" href="mailto:magnaxeon@gmail.com">O si prefieres, escríbeme por correo ↗</a><div class="social"><a href="https://www.behance.net/magnaxeon" target="_blank" rel="noreferrer">Behance ↗</a><a href="https://www.instagram.com/magnaxeondesign/" target="_blank" rel="noreferrer">Instagram ↗</a><a href="https://www.linkedin.com/in/magnaxeon/" target="_blank" rel="noreferrer">LinkedIn ↗</a></div></div></div></div></section></main>
 <footer class="footer">
+<div class="footer-seal" aria-hidden="true"><img src="/assets/logo-magnaxeon.png" alt=""></div>
 <div class="footer-grid" aria-hidden="true"></div>
 <div class="footer-inner wrap"><div class="footer-brand">MAGNAXEON<span>®</span><small>DESIGN STUDIO / CHILE</small></div><div class="footer-meta"><span>© 2026 MAGNAXEON DESIGN STUDIO</span><span>BRAND & VISUAL DESIGNER · CHILE / WORLDWIDE</span><a href="#">VOLVER ARRIBA ↑</a></div></div>
 </footer>
