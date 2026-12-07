@@ -8,6 +8,51 @@
 @media(max-width:800px){.top{padding-left:18px;padding-right:18px}}
 @media(max-width:520px){.top{padding-left:15px;padding-right:15px}}
 
+
+/* MAGNAXEON RPG / PLAYER EXPERIENCE */
+#magnaxeon-rpg-layer{position:fixed;inset:0;z-index:10000;display:grid;place-items:center;background:rgba(5,5,5,.97);padding:22px;opacity:1;visibility:visible;transition:opacity .45s ease,visibility .45s}
+#magnaxeon-rpg-layer.is-hidden{opacity:0;visibility:hidden;pointer-events:none}
+#magnaxeon-rpg-layer:before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.2;background-image:linear-gradient(rgba(255,208,0,.12) 1px,transparent 1px),linear-gradient(90deg,rgba(255,208,0,.12) 1px,transparent 1px);background-size:42px 42px;mask-image:linear-gradient(90deg,transparent,#000,transparent)}
+.rpg-panel{position:relative;width:min(760px,100%);max-height:min(88vh,900px);overflow:auto;border:1px solid #4a410d;background:#090909;box-shadow:0 0 0 1px #111,0 25px 100px #000;padding:clamp(22px,4vw,48px)}
+.rpg-panel:after{content:"";position:absolute;inset:8px;border:1px solid rgba(255,208,0,.12);pointer-events:none}
+.rpg-kicker,.rpg-meta,.rpg-stat-label{font:10px var(--mono);letter-spacing:.16em;color:#a99b56;text-transform:uppercase}
+.rpg-title{font-size:clamp(38px,8vw,76px);line-height:.9;letter-spacing:-.08em;font-weight:900;margin:18px 0 12px;color:var(--paper)}
+.rpg-title span{color:var(--yellow)}
+.rpg-sub{color:#aaa;font-size:13px;line-height:1.8;max-width:540px}
+.rpg-menu{display:grid;gap:10px;margin-top:32px}
+.rpg-btn{display:flex;align-items:center;justify-content:space-between;gap:20px;width:100%;padding:17px 18px;background:#111;border:1px solid #343434;color:#eee;text-align:left;font:600 11px var(--mono);letter-spacing:.1em;cursor:pointer;transition:.2s}
+.rpg-btn:hover,.rpg-btn:focus-visible{border-color:var(--yellow);background:#191600;color:var(--yellow);outline:none;transform:translateX(3px)}
+.rpg-btn small{font:10px var(--mono);color:#777}
+.rpg-footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:28px;padding-top:15px;border-top:1px solid #292929}
+.rpg-close{border:0;background:none;color:#aaa;font:10px var(--mono);letter-spacing:.12em;cursor:pointer;padding:8px 0}
+.rpg-close:hover{color:var(--yellow)}
+.rpg-sheet{width:min(920px,100%)}
+.rpg-sheet-grid{display:grid;grid-template-columns: minmax(0,1fr) minmax(220px,.72fr);gap:28px;margin-top:26px}
+.rpg-stat{padding:13px 0;border-bottom:1px solid #292929}
+.rpg-stat strong{display:block;color:#eee;font-size:13px;margin-top:6px;line-height:1.55}
+.rpg-tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:9px}
+.rpg-tags span{border:1px solid #393939;color:#bbb;padding:7px 9px;font:9px var(--mono);letter-spacing:.04em}
+.rpg-side{border:1px solid #333;padding:18px;background:linear-gradient(145deg,#171717,#090909)}
+.rpg-side h3{font-size:12px;letter-spacing:.12em;color:var(--yellow);margin:0 0 14px}
+.rpg-photo-wrap{display:none;margin-top:18px;position:relative;border:1px solid var(--yellow);overflow:hidden;background:#111}
+.rpg-photo-wrap.is-visible{display:block;animation:photoReveal .65s steps(5,end)}
+.rpg-photo-wrap img{display:block;width:100%;max-height:390px;object-fit:cover;object-position:center 30%;filter:contrast(1.05)}
+.rpg-photo-wrap:after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,transparent 0 3px,rgba(255,208,0,.11) 4px,transparent 5px);mix-blend-mode:screen}
+.rpg-photo-caption{padding:10px 12px;font:9px var(--mono);letter-spacing:.14em;color:var(--yellow)}
+.rpg-level{position:fixed;inset:0;z-index:10002;display:none;place-items:center;background:rgba(0,0,0,.96);padding:22px}
+.rpg-level.is-open{display:grid}
+.rpg-level-panel{width:min(980px,100%);max-height:88vh;overflow:auto;border:1px solid #4a410d;background:#080808;padding:clamp(20px,4vw,44px)}
+.rpg-level-panel .case{margin:20px 0 0;cursor:default}
+.rpg-level-panel .case:hover{transform:none}
+.rpg-level-head{display:flex;justify-content:space-between;gap:16px;align-items:center}
+.rpg-glitch{animation:rpgGlitch .55s steps(2,end)}
+.rpg-glitch:before{content:"";position:fixed;inset:0;z-index:10003;pointer-events:none;background:linear-gradient(transparent 48%,rgba(255,208,0,.2) 50%,transparent 52%);background-size:100% 8px;animation:rpgScan .35s linear infinite}
+@keyframes rpgGlitch{0%{filter:none;transform:none}15%{filter:drop-shadow(4px 0 #f00) drop-shadow(-4px 0 #0ff);transform:translateX(3px)}35%{filter:contrast(1.8);transform:translateX(-2px)}60%{clip-path:inset(20% 0 35%);transform:translateX(2px)}100%{filter:none;transform:none;clip-path:none}}
+@keyframes rpgScan{to{background-position:0 8px}}
+@keyframes photoReveal{0%{opacity:0;filter:contrast(5) saturate(0)}35%{opacity:.4;transform:translateX(5px)}70%{opacity:1;transform:translateX(-2px)}100%{filter:none;transform:none}}
+@media(max-width:680px){.rpg-sheet-grid{grid-template-columns:1fr}.rpg-panel{padding:22px}.rpg-title{font-size:clamp(38px,12vw,62px)}}
+@media(prefers-reduced-motion:reduce){#magnaxeon-rpg-layer,.rpg-btn,.rpg-glitch,.rpg-photo-wrap.is-visible{transition:none;animation:none}.rpg-glitch:before{display:none}}
+
 </style>
 <style id="magnaxeon-cyber-layer">
 /* MAGNAXEON — cyber-retro visual system */
@@ -409,6 +454,51 @@ body:before{animation:scanlineTravel 9s linear infinite,consoleFlicker 13s steps
 <div class="footer-grid" aria-hidden="true"></div>
 <div class="footer-inner wrap"><div class="footer-brand">MAGNAXEON<span>®</span><small>DESIGN STUDIO / CHILE</small></div><div class="footer-meta"><span>© 2026 MAGNAXEON DESIGN STUDIO</span><span>BRAND & VISUAL DESIGNER · CHILE / WORLDWIDE</span><a href="#">VOLVER ARRIBA ↑</a></div></div>
 </footer>
+
+<div id="magnaxeon-rpg-layer" role="dialog" aria-modal="true" aria-labelledby="rpg-start-title">
+ <section class="rpg-panel">
+  <div class="rpg-kicker">MAGNAXEON® / INTERACTIVE PORTFOLIO · BUILD 2026</div>
+  <h2 class="rpg-title" id="rpg-start-title">SELECT<br><span>YOUR PATH.</span></h2>
+  <p class="rpg-sub">Una experiencia de diseño en modo exploración. Recorre proyectos, revisa mi ficha profesional o entra en contacto directo.</p>
+  <div class="rpg-menu">
+   <button class="rpg-btn" type="button" data-rpg-action="start">INICIAR PORTFOLIO <small>[ ENTER ] ↗</small></button>
+   <button class="rpg-btn" type="button" data-rpg-action="contact">CONTACTO DIRECTO <small>[ WHATSAPP ] ↗</small></button>
+   <button class="rpg-btn" type="button" data-rpg-action="profile">DATOS DEL JUGADOR <small>[ PROFILE ] +</small></button>
+  </div>
+  <div class="rpg-footer"><span class="rpg-meta">PLAYER 001 · BRAND & VISUAL DESIGNER</span><span class="rpg-meta">AUTO-START / 10 SEC IDLE</span></div>
+ </section>
+</div>
+<div class="rpg-level" id="rpg-player" role="dialog" aria-modal="true" aria-labelledby="rpg-player-title">
+ <section class="rpg-level-panel rpg-sheet">
+  <div class="rpg-level-head"><span class="rpg-kicker">PLAYER PROFILE / 001</span><button class="rpg-close" type="button" data-rpg-close>✕ CERRAR</button></div>
+  <h2 class="rpg-title" id="rpg-player-title">MAGNA<span>XEON</span></h2>
+  <p class="rpg-sub">BRAND & VISUAL DESIGNER · CHILE / WORLDWIDE</p>
+  <div class="rpg-sheet-grid">
+   <div>
+    <div class="rpg-stat"><span class="rpg-stat-label">EXPERIENCIA</span><strong>+7 años · Branding, marketing y comunicación visual</strong></div>
+    <div class="rpg-stat"><span class="rpg-stat-label">FORMACIÓN</span><strong>Diseño Gráfico Profesional · Duoc UC<br>Diplomado en UI/UX + Marketing · Universidad de Córdoba, Argentina</strong></div>
+    <div class="rpg-stat"><span class="rpg-stat-label">IDIOMAS</span><strong>Español nativo · Inglés B2</strong></div>
+    <div class="rpg-stat"><span class="rpg-stat-label">ESPECIALIDADES</span><div class="rpg-tags"><span>BRANDING</span><span>DIRECCIÓN DE ARTE</span><span>MARKETING DESIGN</span><span>PACKAGING</span><span>EDITORIAL / PRINT</span><span>CAMPAÑAS</span><span>UI / UX</span><span>VIDEO</span></div></div>
+   </div>
+   <aside class="rpg-side">
+    <h3>ARSENAL / TOOLS</h3>
+    <div class="rpg-stat"><span class="rpg-stat-label">ADOBE CREATIVE CLOUD</span><strong>Photoshop · Illustrator · InDesign · After Effects · Premiere Pro</strong></div>
+    <div class="rpg-stat"><span class="rpg-stat-label">DISEÑO & MARKETING</span><strong>Figma · Canva Pro · HubSpot · Brevo</strong></div>
+    <div class="rpg-stat"><span class="rpg-stat-label">AI / WORKFLOW</span><strong>ChatGPT · Gemini · Firefly · Photoshop Generative AI · Canva IA</strong></div>
+    <div class="rpg-stat"><span class="rpg-stat-label">OTROS</span><strong>Word · Excel · OBS · Streaming</strong></div>
+    <button class="rpg-btn" type="button" id="rpg-unlock-photo">DESBLOQUEAR ARCHIVO SECRETO <small>[ EASTER EGG ]</small></button>
+    <div class="rpg-photo-wrap" id="rpg-photo-wrap"><img src="/assets/magna-easter-egg.webp" alt="Retrato de Magnaxeon con gorra negra y amarilla" loading="lazy" decoding="async"><div class="rpg-photo-caption">IDENTIDAD CONFIRMADA · MAGNAXEON / REAL PLAYER</div></div>
+   </aside>
+  </div>
+  <div class="rpg-footer"><span class="rpg-meta">SKILL TREE / CREATIVE SYSTEMS</span><button class="rpg-close" type="button" data-rpg-close>VOLVER AL PORTFOLIO ↗</button></div>
+ </section>
+</div>
+<div class="rpg-level" id="rpg-project" role="dialog" aria-modal="true" aria-labelledby="rpg-project-title">
+ <section class="rpg-level-panel">
+  <div class="rpg-level-head"><div><div class="rpg-kicker">PROJECT LEVEL / SELECTED CASE</div><h2 class="rpg-title" id="rpg-project-title">LOADING<span>...</span></h2></div><button class="rpg-close" type="button" data-rpg-close>✕ VOLVER</button></div>
+  <div id="rpg-project-content"></div>
+ </section>
+</div>
 <div class="inversion-layer" id="inversionLayer" aria-hidden="true"></div>
 <div class="target-cursor" id="targetCursor" aria-hidden="true"><span class="target-cross"></span><span class="target-coords">X 000 · Y 000</span><span class="target-tip" id="targetTip">TARGET LOCKED</span></div>
 <script>
@@ -444,6 +534,36 @@ nav.querySelectorAll('a').forEach(link=>link.addEventListener('click',close));
 document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
 document.addEventListener('click',e=>{if(!header.contains(e.target))close()});
 addEventListener('resize',()=>{if(innerWidth>760)close()},{passive:true});
+})();
+</script>
+
+<script id="magnaxeon-rpg-system">
+(()=> {
+ const intro=document.getElementById('magnaxeon-rpg-layer'),profile=document.getElementById('rpg-player'),project=document.getElementById('rpg-project'),photo=document.getElementById('rpg-photo-wrap'),unlock=document.getElementById('rpg-unlock-photo');
+ if(!intro||!profile||!project)return;
+ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ let idleTimer,transitionTimer,lastFocus=null;
+ const closeIntro=()=>{intro.classList.add('is-hidden');intro.setAttribute('aria-hidden','true');document.body.classList.remove('rpg-lock')};
+ const openPanel=panel=>{lastFocus=document.activeElement;panel.classList.add('is-open');panel.setAttribute('aria-hidden','false');document.body.classList.add('rpg-lock');panel.querySelector('button')?.focus()};
+ const closePanel=panel=>{panel.classList.remove('is-open');panel.setAttribute('aria-hidden','true');if(!profile.classList.contains('is-open')&&!project.classList.contains('is-open'))document.body.classList.remove('rpg-lock');lastFocus?.focus?.()};
+ const pulse=()=>{if(reduce)return;document.body.classList.add('rpg-glitch');clearTimeout(transitionTimer);transitionTimer=setTimeout(()=>document.body.classList.remove('rpg-glitch'),560)};
+ const begin=()=>{pulse();setTimeout(closeIntro,reduce?0:240)};
+ const showProfile=()=>{begin();setTimeout(()=>openPanel(profile),reduce?0:280)};
+ const activity=()=>{clearTimeout(idleTimer);if(!intro.classList.contains('is-hidden'))idleTimer=setTimeout(begin,10000)};
+ ['pointerdown','pointermove','keydown','touchstart','wheel'].forEach(ev=>addEventListener(ev,activity,{passive:true}));
+ activity();
+ intro.addEventListener('click',e=>{const b=e.target.closest('[data-rpg-action]');if(!b)return;const action=b.dataset.rpgAction;if(action==='start')begin();if(action==='profile')showProfile();if(action==='contact'){begin();setTimeout(()=>document.querySelector('#contact .whatsapp-cta')?.click(),reduce?0:300)}});
+ document.querySelectorAll('[data-rpg-close]').forEach(b=>b.addEventListener('click',()=>{const p=b.closest('.rpg-level');if(p)closePanel(p)}));
+ unlock?.addEventListener('click',()=>{photo?.classList.add('is-visible');unlock.textContent='ARCHIVO DESBLOQUEADO ✓';unlock.disabled=true;photo?.querySelector('img')?.addEventListener('error',()=>{photo.innerHTML='<div class="rpg-photo-caption">ARCHIVO NO DISPONIBLE · VUELVE A INTENTAR MÁS TARDE</div>';},{once:true})});
+ document.querySelectorAll('.case').forEach(card=>{
+  card.setAttribute('tabindex','0');card.setAttribute('role','button');card.setAttribute('aria-label','Explorar proyecto '+(card.querySelector('h3')?.textContent||''));
+  const enter=()=>{const title=card.querySelector('h3')?.textContent||'PROJECT';document.getElementById('rpg-project-title').innerHTML=title.replace(/[&<>"]/g,'')+'<span> / LEVEL</span>';const clone=card.cloneNode(true);clone.classList.remove('reveal','show');clone.removeAttribute('tabindex');clone.removeAttribute('role');document.getElementById('rpg-project-content').replaceChildren(clone);pulse();setTimeout(()=>openPanel(project),reduce?0:260)};
+  card.addEventListener('click',e=>{if(e.target.closest('a,button'))return;enter()});
+  card.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();enter()}});
+ });
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'){[profile,project].forEach(p=>{if(p.classList.contains('is-open'))closePanel(p)});if(!intro.classList.contains('is-hidden'))begin()}});
+ const logo=document.querySelector('.brand');let taps=0,tapTimer;logo?.addEventListener('click',e=>{if(++taps>=4){e.preventDefault();taps=0;showProfile()}clearTimeout(tapTimer);tapTimer=setTimeout(()=>taps=0,1600)});
+ document.querySelectorAll('.rpg-level').forEach(p=>{p.addEventListener('click',e=>{if(e.target===p)closePanel(p)})});
 })();
 </script>
 </body></html>
