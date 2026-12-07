@@ -9,6 +9,28 @@
 @media(max-width:520px){.top{padding-left:15px;padding-right:15px}}
 
 
+
+/* MAGNAXEON SELF-HACK BOOT SEQUENCE */
+@keyframes magnaHackBoot{0%{opacity:0;transform:perspective(1100px) translateY(34px) scale(.965) rotateX(7deg);filter:blur(12px);clip-path:inset(48% 0 48% 0)}18%{opacity:1;clip-path:inset(0 0 82% 0);filter:blur(2px)}28%{clip-path:inset(0 0 0 0);transform:perspective(1100px) translateY(-3px) scale(1.006) rotateX(0)}34%{transform:translateX(5px)}39%{transform:translateX(-4px)}45%{transform:none;filter:none}100%{opacity:1;transform:none;filter:none;clip-path:inset(0 0 0 0)}}
+@keyframes magnaHackScan{0%{transform:translateY(-110%);opacity:0}12%{opacity:.85}78%{opacity:.55}100%{transform:translateY(115%);opacity:0}}
+@keyframes magnaHackFlicker{0%,12%,15%,22%,100%{opacity:1}13%,14%{opacity:.28}20%{opacity:.55}21%{opacity:1}}
+@keyframes magnaHackDecode{0%{opacity:0;filter:blur(5px);transform:translateY(9px);clip-path:inset(0 100% 0 0)}65%{opacity:1;filter:blur(0);transform:none;clip-path:inset(0 0 0 0)}100%{opacity:1;filter:none;transform:none;clip-path:inset(0)}}
+.rpg-business-card{isolation:isolate;animation:magnaHackBoot 1.55s cubic-bezier(.18,.78,.18,1) both}
+.rpg-business-card:before{content:"";position:absolute;z-index:6;inset:-30% 0 auto;height:34%;pointer-events:none;background:linear-gradient(180deg,transparent,rgba(255,208,0,.16) 45%,rgba(255,255,255,.08) 50%,transparent);mix-blend-mode:screen;animation:magnaHackScan 1.35s .18s cubic-bezier(.4,0,.2,1) both}
+.rpg-business-card:after{z-index:7;pointer-events:none}
+.rpg-business-card>.rpg-kicker{animation:magnaHackFlicker 1.1s .2s steps(1,end) both,magnaHackDecode .65s .18s both}
+.rpg-business-card .rpg-card-top{animation:magnaHackDecode .72s .38s both}
+.rpg-business-card .rpg-card-top .rpg-title{animation:magnaHackFlicker .9s .72s steps(1,end) both}
+.rpg-business-card .rpg-card-facts .rpg-fact{animation:magnaHackDecode .58s both;animation-delay:calc(.68s + var(--hack-index, 0)*.11s)}
+.rpg-business-card .rpg-card-facts .rpg-fact:nth-child(1){--hack-index:0}
+.rpg-business-card .rpg-card-facts .rpg-fact:nth-child(2){--hack-index:1}
+.rpg-business-card .rpg-card-facts .rpg-fact:nth-child(3){--hack-index:2}
+.rpg-business-card .rpg-card-facts .rpg-fact:nth-child(4){--hack-index:3}
+.rpg-business-card .rpg-card-facts .rpg-fact:nth-child(5){--hack-index:4}
+.rpg-business-card .rpg-entry-actions{animation:magnaHackDecode .7s 1.28s both}
+.rpg-business-card .rpg-footer{animation:magnaHackDecode .6s 1.48s both}
+@media(prefers-reduced-motion:reduce){.rpg-business-card,.rpg-business-card:before,.rpg-business-card>.rpg-kicker,.rpg-business-card .rpg-card-top,.rpg-business-card .rpg-card-top .rpg-title,.rpg-business-card .rpg-card-facts .rpg-fact,.rpg-business-card .rpg-entry-actions,.rpg-business-card .rpg-footer{animation:none!important;clip-path:none!important;filter:none!important;transform:none!important;opacity:1!important}}
+
 /* MAGNAXEON RPG / PLAYER EXPERIENCE */
 #magnaxeon-rpg-layer{position:fixed;inset:0;z-index:10000;display:grid;place-items:center;background:rgba(5,5,5,.97);padding:22px;opacity:1;visibility:visible;transition:opacity .45s ease,visibility .45s}
 #magnaxeon-rpg-layer.is-hidden{opacity:0;visibility:hidden;pointer-events:none}
