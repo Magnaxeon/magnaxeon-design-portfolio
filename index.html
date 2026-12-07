@@ -295,8 +295,40 @@ body:before{animation:scanlineTravel 9s linear infinite,consoleFlicker 13s steps
 @media(max-width:800px){.hero:after{inset:0 -18px;opacity:.23;background-size:34px 34px}.hero:before{translate:0 0}}
 @media(prefers-reduced-motion:reduce){.hero:after,.hero:before,.visual:before,.visual:after,.console-dash,.console-typing:after{animation:none!important;translate:0 0!important}}
 </style>
+
+<style id="magnaxeon-mobile-navigation-and-logo-fix">
+/* Logo completo y sin compresión en la cabecera */
+.top{min-height:82px;height:auto;overflow:visible}
+.brand{display:flex;align-items:center;flex:0 0 auto;min-height:56px;line-height:1.1}
+.brand-symbol{display:block!important;flex:0 0 44px!important;width:44px!important;height:44px!important;max-width:none!important;max-height:none!important;object-fit:contain!important;object-position:center!important;overflow:visible!important}
+.brand span{display:flex;flex-direction:column;justify-content:center;line-height:1.05}
+.brand small{margin:5px 0 0!important;line-height:1}
+.menu-toggle{display:none;align-items:center;justify-content:center;flex-direction:column;gap:5px;width:46px;height:46px;padding:0;border:1px solid rgba(255,208,0,.32);border-radius:3px;background:rgba(255,208,0,.055);color:var(--acid);cursor:pointer}
+.menu-toggle span{display:block;width:19px;height:1.5px;background:currentColor;transition:transform .25s ease,opacity .2s ease,width .25s ease}
+.menu-toggle span:nth-child(2){width:13px;margin-left:6px}
+.menu-toggle[aria-expanded="true"] span:first-child{transform:translateY(6.5px) rotate(45deg)}
+.menu-toggle[aria-expanded="true"] span:nth-child(2){opacity:0;width:0}
+.menu-toggle[aria-expanded="true"] span:last-child{transform:translateY(-6.5px) rotate(-45deg)}
+@media(max-width:760px){
+ .top{height:72px;min-height:72px;flex-wrap:nowrap;gap:12px;padding:8px 18px!important}
+ .brand{min-width:0;gap:10px}
+ .brand-symbol{width:42px!important;height:42px!important;flex-basis:42px!important}
+ .brand span{font-size:14px;white-space:nowrap}
+ .brand small{font-size:8px!important;display:block!important}
+ .menu-toggle{display:flex;flex:0 0 46px;margin-left:auto;position:relative;z-index:3}
+ .top nav{display:none;position:absolute;top:calc(100% + 1px);right:15px;left:auto;width:min(290px,calc(100vw - 30px));padding:10px;background:rgba(8,9,12,.97);border:1px solid rgba(255,208,0,.28);border-top:1px solid var(--acid);box-shadow:0 18px 42px rgba(0,0,0,.55);backdrop-filter:blur(18px);flex-direction:column;align-items:stretch;gap:0;overflow:visible;white-space:normal}
+ .top nav.is-open{display:flex}
+ .top nav a{display:block;padding:15px 13px;font-size:10px!important;letter-spacing:.12em!important;border-bottom:1px solid rgba(255,255,255,.07);flex:none}
+ .top nav a:last-child{border-bottom:0}
+ .top nav a:after{display:none}
+ .top nav a:hover,.top nav a:focus-visible{background:rgba(255,208,0,.08);color:var(--acid)}
+ .hero .visual .hero-symbol{width:72%!important;max-height:88%!important;object-fit:contain!important;object-position:center!important}
+}
+@media(max-width:380px){.top{padding-inline:13px!important}.brand{gap:8px}.brand-symbol{width:38px!important;height:38px!important;flex-basis:38px!important}.brand span{font-size:12px}}
+@media(prefers-reduced-motion:reduce){.menu-toggle span{transition:none}}
+</style>
 </head><body>
-<header class="wrap top"><a class="brand" href="#" aria-label="Magnaxeon Design Studio"><img class="brand-symbol" src="/assets/logo-magnaxeon.png" alt=""><span>MAGNAXEON<b>®</b><small>DESIGN STUDIO</small></span></a><nav><a href="#instagram">Instagram</a><a href="#work">Proyectos</a><a href="#behance">Behance</a><a href="#about">Perfil</a><a href="#contact">Contacto</a></nav></header>
+<header class="wrap top"><a class="brand" href="#" aria-label="Magnaxeon Design Studio"><img class="brand-symbol" src="/assets/logo-magnaxeon.png" alt=""><span>MAGNAXEON<b>®</b><small>DESIGN STUDIO</small></span></a><button class="menu-toggle" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="site-navigation"><span></span><span></span><span></span></button><nav id="site-navigation" aria-label="Navegación principal"><a href="#instagram">Instagram</a><a href="#work">Proyectos</a><a href="#behance">Behance</a><a href="#about">Perfil</a><a href="#contact">Contacto</a></nav></header>
 <main><section class="wrap hero"><div><div class="eyebrow">Brand & Visual Designer · Chile / Worldwide</div><h1>Ideas que<br>merecen verse<br><span>extraordinarias.</span></h1><p class="intro">Diseño identidades, experiencias digitales y comunicación visual para marcas que quieren <strong>destacar con claridad y personalidad.</strong> Estrategia, dirección de arte y ejecución en un mismo lugar.</p><div class="actions"><a class="cta" href="#work">Explorar proyectos ↗</a><a class="under" href="https://www.behance.net/magnaxeon" target="_blank" rel="noreferrer">Ver Behance ↗</a></div></div><div class="visual"><div class="orbit"></div><img class="hero-symbol" src="/assets/logo-magnaxeon.png" alt="Símbolo original de Magnaxeon"><div class="vlabel"><span>Independent creative practice</span><span>Chile · Est. 2014</span></div></div></section>
 <div class="ticker">BRANDING <b>✳</b> VISUAL DESIGN <b>✳</b> PACKAGING <b>✳</b> DIGITAL EXPERIENCES <b>✳</b> ART DIRECTION</div>
 <section class="wrap section" id="instagram">
@@ -349,6 +381,17 @@ const selectors='main .eyebrow, .copy .no, .insta-top .micro, .insta-bottom .mic
 const targets=[...document.querySelectorAll(selectors)].filter(el=>!el.closest('.feed-state'));
 const render=(el,str)=>{el.textContent='';for(const ch of str){if(ch==='—'||ch==='–'||ch==='-'){const span=document.createElement('span');span.className='console-dash';span.textContent=ch;el.appendChild(span)}else el.appendChild(document.createTextNode(ch))}};
 targets.forEach((el,index)=>{const original=el.textContent.trim();if(!original)return;el.dataset.consoleText=original;el.classList.add('console-typing');let timer;const type=()=>{let i=0;el.textContent='';const step=()=>{if(i<original.length){const ch=original[i++];if(ch==='—'||ch==='–'||ch==='-'){const span=document.createElement('span');span.className='console-dash';span.textContent=ch;el.appendChild(span)}else el.appendChild(document.createTextNode(ch));timer=setTimeout(step,32+Math.random()*28)}else{timer=setTimeout(()=>{el.textContent='';timer=setTimeout(type,220)},6500+index*230)}};step()};timer=setTimeout(type,1800+index*310);});
+})();
+</script>
+
+<script id="magnaxeon-mobile-menu">
+(()=>{const header=document.querySelector('.top'),button=header?.querySelector('.menu-toggle'),nav=header?.querySelector('#site-navigation');if(!button||!nav)return;
+const close=()=>{button.setAttribute('aria-expanded','false');button.setAttribute('aria-label','Abrir menú');nav.classList.remove('is-open')};
+button.addEventListener('click',()=>{const open=button.getAttribute('aria-expanded')!=='true';button.setAttribute('aria-expanded',String(open));button.setAttribute('aria-label',open?'Cerrar menú':'Abrir menú');nav.classList.toggle('is-open',open)});
+nav.querySelectorAll('a').forEach(link=>link.addEventListener('click',close));
+document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+document.addEventListener('click',e=>{if(!header.contains(e.target))close()});
+addEventListener('resize',()=>{if(innerWidth>760)close()},{passive:true});
 })();
 </script>
 </body></html>
