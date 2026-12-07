@@ -500,11 +500,14 @@ body:before{animation:scanlineTravel 9s linear infinite,consoleFlicker 13s steps
 
 
 <style id="magnaxeon-layout-stability-fix">
-/* Evita que la rejilla del horizonte extienda el documento después del footer. */
-.footer-grid{bottom:0!important;height:260px!important}
-/* El sello puede sobresalir por arriba; la rejilla queda contenida en el footer. */
+/* Mantiene el horizonte synthwave dentro del ancho real del footer. */
+.footer-grid{left:0!important;right:0!important;bottom:0!important;height:260px!important;clip-path:inset(0)}
+/* El footer conserva el sello superior; solo la rejilla queda recortada. */
 .footer{overflow:visible!important}
-@media(max-width:520px){.footer-grid{height:210px!important}}
+.footer-inner{width:min(1280px,calc(100% - 56px));margin-inline:auto;min-width:0}
+.footer-meta{min-width:0}
+@media(max-width:800px){.footer-inner{width:calc(100% - 36px)}}
+@media(max-width:520px){.footer-grid{height:210px!important}.footer-inner{width:calc(100% - 30px)}}
 </style>
 </head><body>
 <header class="wrap top"><a class="brand" href="#" aria-label="Magnaxeon Design Studio"><img class="brand-symbol" src="/assets/logo-magnaxeon.svg?v=2" alt=""><span>MAGNAXEON<small>DESIGN STUDIO</small></span></a><button class="menu-toggle" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="site-navigation"><span></span><span></span><span></span></button><nav id="site-navigation" aria-label="Navegación principal"><a href="#instagram">Instagram</a><a href="#work">Proyectos</a><a href="#behance">Behance</a><a href="#about">Perfil</a><a href="#contact">Contacto</a></nav></header>
