@@ -1,16 +1,79 @@
 const GRAPH_VERSION = "v27.0";
-const GRAPH_ORIGIN = "https://graph.instagram.com";
+const GRAPH_ORIGIN = "https://graph.facebook.com";
 
 function json(body, status = 200, extra = {}) {
   return new Response(JSON.stringify(body), {
     status,
     headers: {
       "content-type": "application/json; charset=utf-8",
-      "cache-control": "public, max-age=900, stale-while-revalidate=3600",
+      "cache-control": "no-store",
       "x-content-type-options": "nosniff",
       ...extra
     }
   });
+}
+
+async function graph(path, token, params = {}) {
+  const endpoint = new URL(`${GRAPH_ORIGIN}/${GRAPH_VERSION}/${path}`);
+  for (const [key, value] of Object.entries(params)) {
+    endpoint.searchParams.set(key, value);
+  }
+  endpoint.searchParams.set("access_token", token);
+
+  const response = await fetch(endpoint.toString(), {
+    headers: { Accept: "application/json" }
+  });
+  const payload = await response.json().catch(() => ({}));
+
+  if (!response.ok || payload.error) {
+    const error = new Error(
+      payload.error?.message || `Meta Graph API returned HTTP ${response.status}`
+    );
+    error.code = payload.error?.code;
+    error.subcode = payload.error?.error_subcode;
+    error.status = response.status;
+    throw error;
+  }
+  return payload;
+}
+
+async function resolveInstagramAccount(token, env) {
+  // An explicit account ID can be supplied later if automatic discovery is unavailable.
+  if (env.INSTAGRAM_BUSINESS_ACCOUNT_ID) {
+    return {
+      id: env.INSTAGRAM_BUSINESS_ACCOUNT_ID.trim(),
+      username: null
+    };
+  }
+
+  // System-user tokens can read Instagram accounts assigned to that user.
+  const me = await graph("me", token, { fields: "id,name" });
+  const assigned = await graph(`${me.id}/assigned_instagram_accounts`, token, {
+    fields: "id,username",
+    limit: "100"
+  });
+
+  const accounts = Array.isArray(assigned.data) ? assigned.data : [];
+  if (!accounts.length) {
+    const error = new Error(
+      "Meta accepted the token, but no Instagram account is assigned to this system user. Assign @magnaxeondesign to the system user in Business Settings, with content access."
+    );
+    error.code = "NO_ASSIGNED_INSTAGRAM_ACCOUNT";
+    throw error;
+  }
+
+  const match = accounts.find(account =>
+    (account.username || "").toLowerCase() === "magnaxeondesign"
+  );
+  if (match) return match;
+
+  if (accounts.length === 1) return accounts[0];
+
+  const error = new Error(
+    "The token can see multiple Instagram accounts. Set INSTAGRAM_BUSINESS_ACCOUNT_ID in Cloudflare to the ID for @magnaxeondesign."
+  );
+  error.code = "MULTIPLE_INSTAGRAM_ACCOUNTS";
+  throw error;
 }
 
 export default {
@@ -24,38 +87,33 @@ export default {
 
       const token = env.INSTAGRAM_ACCESS_TOKEN;
       if (!token) {
-        return json({ error: "Instagram token is not configured in Cloudflare." }, 503);
+        return json({
+          error: "Instagram token is not configured in Cloudflare.",
+          next_step: "Add INSTAGRAM_ACCESS_TOKEN as a Secret to this Worker and deploy."
+        }, 503);
       }
 
-      const endpoint = new URL(`${GRAPH_ORIGIN}/${GRAPH_VERSION}/me/media`);
-      endpoint.searchParams.set(
-        "fields",
-        "id,media_type,media_url,thumbnail_url,permalink,timestamp"
-      );
-      endpoint.searchParams.set("limit", "9");
-
       try {
-        const upstream = await fetch(endpoint.toString(), {
-          headers: {
-            Authorization: `Bearer ${token}`,
-            Accept: "application/json"
-          }
+        const account = await resolveInstagramAccount(token, env);
+        const payload = await graph(`${account.id}/media`, token, {
+          fields: "id,caption,media_type,media_url,thumbnail_url,permalink,timestamp",
+          limit: "9"
         });
-        const payload = await upstream.json();
-
-        if (!upstream.ok || payload.error) {
-          // Never return the token or the full upstream request URL to the browser.
-          return json({
-            error: "Instagram API request failed.",
-            details: payload.error?.message || "Check token validity and instagram_business_basic permission."
-          }, 502, { "cache-control": "no-store" });
-        }
 
         return json({
-          data: Array.isArray(payload.data) ? payload.data : []
+          data: Array.isArray(payload.data) ? payload.data : [],
+          account: {
+            id: account.id,
+            username: account.username || null
+          }
         });
-      } catch {
-        return json({ error: "Could not reach Instagram API." }, 502, { "cache-control": "no-store" });
+      } catch (error) {
+        // Return actionable Meta errors, never the token or a request URL.
+        return json({
+          error: "Instagram Graph API request failed.",
+          code: error.code || null,
+          details: error.message || "Unknown Meta API error."
+        }, 502);
       }
     }
 
