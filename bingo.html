@@ -99,7 +99,7 @@ h1{font-size:clamp(34px,6vw,66px);line-height:.98;letter-spacing:-.065em;margin:
   const $ = id => document.getElementById(id);
   let state = {size:3,title:"THE GAME AWARDS BINGO",subtitle:"Predicciones, anuncios inesperados y momentos legendarios. ¿Cuántas cosas vamos a acertar esta noche?",cells:defaults,done:[],logo:"/assets/logo-magnaxeon.svg",editing:false};
   try { const saved=JSON.parse(localStorage.getItem(STORE)||"null"); if(saved&&saved.size>=3&&saved.size<=7) state={...state,...saved,editing:false}; } catch(e) {}
-  const center = () => Math.floor((state.size*state.size)/2);
+  const center = () => Math.floor(state.size/2)*state.size + Math.floor(state.size/2);
   const totalPlayable = () => state.size*state.size-1;
   function persist(){try{localStorage.setItem(STORE,JSON.stringify({...state,editing:false}));$("savedStatus").textContent="CAMBIOS GUARDADOS";}catch(e){$("savedStatus").textContent="NO SE PUDO GUARDAR";}}
   function toast(msg){const el=$("toast");el.textContent=msg;el.classList.add("show");clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove("show"),1900);}
