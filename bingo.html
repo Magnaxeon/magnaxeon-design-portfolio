@@ -36,10 +36,11 @@ h1{font-size:clamp(34px,6vw,66px);line-height:.98;letter-spacing:-.065em;margin:
 .tile-label{font-size:clamp(9px,1.25vw,14px);font-weight:800;line-height:1.35;overflow-wrap:anywhere;max-width:100%}
 .tile.free{background:#0c0c0f;border:1px dashed #665500;cursor:default}.tile.free:hover{transform:none;border-color:var(--yellow)}.free-inner{display:flex;flex-direction:column;align-items:center;gap:9px}.free-inner img{width:42%;height:42%;max-width:82px;max-height:82px;object-fit:contain}.free-inner span{font-size:9px;font-weight:900;letter-spacing:.17em;color:var(--yellow)}
 .tile textarea{width:100%;height:100%;resize:none;border:0;background:transparent;color:inherit;text-align:center;display:grid;place-content:center;font-weight:800;font-size:clamp(9px,1.25vw,14px);line-height:1.4;outline:none;padding:4px}
+.export-actions{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding-top:14px;border-top:1px solid #333}.export-all{min-width:260px}.export-all:disabled{opacity:.65;cursor:wait}
 .editor{display:none;margin-top:17px;border:1px solid var(--line);background:#111114;border-radius:16px;padding:17px;gap:15px}.editor.visible{display:grid}.editor-head{display:flex;align-items:center;justify-content:space-between;gap:12px}.editor-title{font-size:11px;font-weight:900;letter-spacing:.12em}.editor-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.field{display:flex;flex-direction:column;gap:7px}.field label{font-size:9px;color:var(--muted);font-weight:800;letter-spacing:.1em}.field input,.field select{width:100%;background:#09090b;border:1px solid var(--line);border-radius:9px;color:var(--text);padding:10px 11px;font-size:11px}.upload-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.upload-row img{width:42px;height:42px;object-fit:contain;background:#08080a;border:1px solid var(--line);border-radius:9px;padding:7px}.upload-label{font-size:10px;color:var(--muted)}input[type=file]{max-width:220px;font-size:10px;color:var(--muted)}
 .footer{display:flex;justify-content:space-between;gap:16px;align-items:center;margin-top:17px;color:var(--muted);font-size:9px;letter-spacing:.08em}.footer strong{color:#ddd}
 .toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:var(--yellow);color:#111;padding:12px 17px;border-radius:10px;font-size:11px;font-weight:900;transition:.25s;z-index:5}.toast.show{opacity:1;transform:translate(-50%,0)}
-@media(max-width:650px){.shell{width:min(100% - 22px,560px);padding-top:18px}.topbar{margin-bottom:34px}.hero{align-items:start;flex-direction:column}.score{width:100%;text-align:left}.toolbar{align-items:flex-start}.editor-grid{grid-template-columns:1fr 1fr}.tile{border-radius:8px;padding:5px}.tile-label,.tile textarea{font-size:clamp(8px,2.7vw,12px)}.free-inner img{width:clamp(44px,14vw,72px);height:auto;max-width:72%}.footer{flex-direction:column;align-items:flex-start}}
+@media(max-width:650px){.export-actions{align-items:stretch;flex-direction:column}.export-all{width:100%;min-width:0}.shell{width:min(100% - 22px,560px);padding-top:18px}.topbar{margin-bottom:34px}.hero{align-items:start;flex-direction:column}.score{width:100%;text-align:left}.toolbar{align-items:flex-start}.editor-grid{grid-template-columns:1fr 1fr}.tile{border-radius:8px;padding:5px}.tile-label,.tile textarea{font-size:clamp(8px,2.7vw,12px)}.free-inner img{width:clamp(44px,14vw,72px);height:auto;max-width:72%}.footer{flex-direction:column;align-items:flex-start}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important;scroll-behavior:auto!important}}
 </style>
 
@@ -175,6 +176,7 @@ body.celebrating .board-wrap{animation:boardGlow 1.2s ease-in-out 3}
     </div>
     <div class="editor-head"><div class="editor-title">EDITA LAS CASILLAS DIRECTAMENTE</div><span class="hint">El espacio central queda reservado para tu logo.</span></div>
     <div class="hint">Selecciona una casilla y escribe tu predicción. Sal del modo edición para comenzar a marcar aciertos.</div>
+    <div class="export-actions"><button class="btn primary export-all" id="downloadAllCards" type="button">↓ DESCARGAR 8 TARJETAS PARA INSTAGRAM</button><span class="hint">JPG individuales · 1080 × 1080 px · con tu logo como firma</span></div>
   </section>
   <footer class="footer"><span><strong>MAGNAXEON</strong> · YOUR PREDICTIONS. YOUR BINGO.</span><span id="savedStatus">GUARDADO LOCALMENTE</span></footer>
 </main>
@@ -208,34 +210,69 @@ body.celebrating .board-wrap{animation:boardGlow 1.2s ease-in-out 3}
     void layer.offsetWidth;layer.classList.add("active");document.body.classList.add("celebrating");
     clearTimeout(celebrationTimer);celebrationTimer=setTimeout(()=>{layer.classList.remove("active");document.body.classList.remove("celebrating");},4900);
   }
-  function downloadTileJPEG(index,label,isFree){
-    const canvas=document.createElement("canvas");canvas.width=1080;canvas.height=1080;
-    const ctx=canvas.getContext("2d");
-    ctx.fillStyle="#080808";ctx.fillRect(0,0,1080,1080);
-    ctx.strokeStyle="#ffd000";ctx.lineWidth=3;ctx.strokeRect(34,34,1012,1012);
-    ctx.strokeStyle="#333";ctx.lineWidth=1;ctx.strokeRect(52,52,976,976);
-    ctx.fillStyle="#ffd000";ctx.font="500 24px 'DM Mono',monospace";ctx.textAlign="left";ctx.fillText("THE GAME AWARDS",82,112);
-    ctx.textAlign="right";ctx.fillStyle="#8b8b8b";ctx.fillText("MAGNAXEON BINGO",998,112);
-    ctx.strokeStyle="#51470d";ctx.beginPath();ctx.moveTo(82,145);ctx.lineTo(998,145);ctx.stroke();
-    const drawText=()=>{
-      if(isFree){ctx.fillStyle="#ffd000";ctx.font="800 54px Montserrat,Arial,sans-serif";ctx.textAlign="center";ctx.fillText("ESPACIO LIBRE",540,510);}
-      else{
-        const words=String(label||"POR ANUNCIAR").trim().split(/\\s+/);const lines=[];let line="";
-        ctx.font="800 66px Montserrat,Arial,sans-serif";
-        for(const word of words){const test=line?line+" "+word:word;if(ctx.measureText(test).width>850&&line){lines.push(line);line=word;}else line=test;}
-        if(line)lines.push(line);
-        const lineHeight=86,startY=540-((lines.length-1)*lineHeight)/2;
-        ctx.fillStyle="#f1f0eb";ctx.textAlign="center";lines.forEach((part,i)=>ctx.fillText(part,540,startY+i*lineHeight));
-      }
-      ctx.strokeStyle="#51470d";ctx.beginPath();ctx.moveTo(82,900);ctx.lineTo(998,900);ctx.stroke();
-      const img=new Image();img.onload=()=>{
-        const scale=Math.min(64/img.width,64/img.height),w=img.width*scale,h=img.height*scale;ctx.drawImage(img,540-w/2,930-h/2,w,h);
+  function createTileJPEG(index,label,isFree){
+    return new Promise(resolve=>{
+      const canvas=document.createElement("canvas");canvas.width=1080;canvas.height=1080;
+      const ctx=canvas.getContext("2d");
+      ctx.fillStyle="#080808";ctx.fillRect(0,0,1080,1080);
+      ctx.strokeStyle="#ffd000";ctx.lineWidth=3;ctx.strokeRect(34,34,1012,1012);
+      ctx.strokeStyle="#333";ctx.lineWidth=1;ctx.strokeRect(52,52,976,976);
+      ctx.fillStyle="#ffd000";ctx.font="500 24px 'DM Mono',monospace";ctx.textAlign="left";ctx.fillText("THE GAME AWARDS",82,112);
+      ctx.textAlign="right";ctx.fillStyle="#8b8b8b";ctx.fillText("MAGNAXEON BINGO",998,112);
+      ctx.strokeStyle="#51470d";ctx.beginPath();ctx.moveTo(82,145);ctx.lineTo(998,145);ctx.stroke();
+      const finish=()=>{
+        ctx.strokeStyle="#51470d";ctx.beginPath();ctx.moveTo(82,900);ctx.lineTo(998,900);ctx.stroke();
+        const img=new Image();
+        img.onload=()=>{
+          const scale=Math.min(64/img.width,64/img.height),w=img.width*scale,h=img.height*scale;
+          ctx.drawImage(img,540-w/2,930-h/2,w,h);finishBlob();
+        };
+        img.onerror=finishBlob;
+        img.src=state.logo||"/assets/logo-magnaxeon.svg";
+      };
+      const finishBlob=()=>{
         ctx.fillStyle="#ffd000";ctx.font="700 20px 'DM Mono',monospace";ctx.textAlign="left";ctx.fillText("MAGNAXEON",82,1000);
         ctx.fillStyle="#8b8b8b";ctx.textAlign="right";ctx.font="18px 'DM Mono',monospace";ctx.fillText("YOUR PREDICTIONS. YOUR BINGO.",998,1000);
-        canvas.toBlob(blob=>{if(!blob){toast("No se pudo generar el JPEG.");return;}const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download="magnaxeon-bingo-casilla-"+(index+1)+".jpg";a.click();URL.revokeObjectURL(url);toast("JPEG 1080 × 1080 descargado.");},"image/jpeg",.94);
-      };img.onerror=()=>{ctx.fillStyle="#ffd000";ctx.font="700 20px 'DM Mono',monospace";ctx.textAlign="left";ctx.fillText("MAGNAXEON",82,1000);canvas.toBlob(blob=>{const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download="magnaxeon-bingo-casilla-"+(index+1)+".jpg";a.click();URL.revokeObjectURL(url);},"image/jpeg",.94);};img.src=state.logo||"/assets/logo-magnaxeon.svg";
-    };
-    if(document.fonts&&document.fonts.ready)document.fonts.ready.then(drawText);else drawText();
+        canvas.toBlob(blob=>resolve(blob),"image/jpeg",.94);
+      };
+      const drawText=()=>{
+        if(isFree){ctx.fillStyle="#ffd000";ctx.font="800 54px Montserrat,Arial,sans-serif";ctx.textAlign="center";ctx.fillText("ESPACIO LIBRE",540,510);}
+        else{
+          const words=String(label||"POR ANUNCIAR").trim().split(/\s+/),lines=[];let line="";
+          ctx.font="800 66px Montserrat,Arial,sans-serif";
+          for(const word of words){const test=line?line+" "+word:word;if(ctx.measureText(test).width>850&&line){lines.push(line);line=word;}else line=test;}
+          if(line)lines.push(line);
+          const lineHeight=86,startY=540-((lines.length-1)*lineHeight)/2;
+          ctx.fillStyle="#f1f0eb";ctx.textAlign="center";lines.forEach((part,i)=>ctx.fillText(part,540,startY+i*lineHeight));
+        }
+        finish();
+      };
+      if(document.fonts&&document.fonts.ready)document.fonts.ready.then(drawText);else drawText();
+    });
+  }
+  function saveBlob(blob,index){
+    if(!blob){toast("No se pudo generar la tarjeta "+(index+1)+".");return;}
+    const url=URL.createObjectURL(blob),a=document.createElement("a");
+    a.href=url;a.download="magnaxeon-bingo-casilla-"+String(index+1).padStart(2,"0")+".jpg";
+    document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),5000);
+  }
+  async function downloadTileJPEG(index,label,isFree){
+    const blob=await createTileJPEG(index,label,isFree);saveBlob(blob,index);toast("JPEG 1080 × 1080 descargado.");
+  }
+  async function downloadAllInstagramCards(){
+    const free=center(),items=[];
+    for(let i=0;i<state.size*state.size;i++)if(i!==free)items.push({index:i,label:state.cells[i<free?i:i-1]||"POR ANUNCIAR"});
+    const button=$("downloadAllCards");button.disabled=true;button.textContent="PREPARANDO TARJETAS…";
+    try{
+      for(let n=0;n<items.length;n++){
+        const item=items[n],blob=await createTileJPEG(item.index,item.label,false);
+        saveBlob(blob,item.index);
+        button.textContent="DESCARGANDO "+(n+1)+" / "+items.length;
+        await new Promise(resolve=>setTimeout(resolve,450));
+      }
+      toast(items.length+" tarjetas listas para Instagram.");
+    }catch(e){toast("No se pudieron generar todas las tarjetas.");}
+    finally{button.disabled=false;button.textContent="↓ DESCARGAR "+items.length+" TARJETAS PARA INSTAGRAM";}
   }
   function render(){
     const count=state.size*state.size, free=center();
