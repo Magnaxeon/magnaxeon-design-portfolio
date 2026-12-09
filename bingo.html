@@ -75,7 +75,7 @@ h1 span{color:var(--yellow);text-shadow:0 0 34px #ffd00020}
 .tile.done{background:var(--yellow);border-color:var(--yellow);color:#080808;box-shadow:0 0 30px #ffd00035, inset 0 0 0 1px #fff5;animation:tileHit .42s cubic-bezier(.2,.8,.2,1)}
 .tile.done:after{content:"✓";top:8px;right:10px;font:16px var(--mono);text-shadow:none}
 .tile.free{background:#090909;border:1px solid #665500;box-shadow:inset 0 0 28px #ffd00008}.tile.free:after{content:"";position:absolute;inset:12%;border:1px dashed #ffd00038;border-radius:50%;pointer-events:none;animation:spin 28s linear infinite}
-.free-inner{position:relative;z-index:1}.free-inner img{display:block;width:clamp(48px,8vw,100px);height:auto;max-width:72%;max-height:none;object-fit:contain;flex:0 0 auto;filter:drop-shadow(0 0 12px #ffd00055)}.free-inner span{font:9px var(--mono);letter-spacing:.2em;color:var(--yellow)}
+.free-inner{position:relative;z-index:2;display:flex;align-items:center;justify-content:center;width:100%;height:100%;min-width:0;min-height:0}.free-inner img{display:block;width:clamp(64px,10vw,112px);height:auto;max-width:78%;max-height:78%;object-fit:contain;flex:0 0 auto;visibility:visible;opacity:1;filter:drop-shadow(0 0 12px #ffd00066)}.free-inner span{font:9px var(--mono);letter-spacing:.2em;color:var(--yellow)}
 .tile textarea{font:700 calc(clamp(10px,1.3vw,15px)*var(--text-scale,1))/1.45 var(--sans);letter-spacing:-.02em}
 .editor{border-radius:0;background:#0b0b0b;border:1px solid #51470d;padding:22px;box-shadow:0 20px 60px #0008}.editor-title{font:10px var(--mono);letter-spacing:.16em;color:var(--yellow)}
 .field label{font:9px var(--mono);letter-spacing:.12em;color:#a99b56}.field input,.field select{border-radius:0;background:#080808;border-color:#383838;color:var(--paper);font:11px var(--mono);padding:13px}
@@ -214,7 +214,7 @@ body.celebrating .board-wrap{animation:boardGlow 1.2s ease-in-out 3}
     let cellIndex=0;
     for(let i=0;i<count;i++){
       const tile=document.createElement("button");tile.type="button";tile.className="tile";tile.style.setProperty("--tile-i",i);tile.setAttribute("aria-label",i===free?"Espacio libre Magnaxeon":state.cells[cellIndex]||"Casilla vacía");
-      if(i===free){tile.classList.add("free");tile.disabled=true;const inner=document.createElement("div");inner.className="free-inner";const img=document.createElement("img");img.src=state.logo;img.alt="Logo Magnaxeon";img.style.display="block";inner.append(img);tile.append(inner);}
+      if(i===free){tile.classList.add("free");tile.disabled=true;const inner=document.createElement("div");inner.className="free-inner";const img=document.createElement("img");const defaultLogo="/assets/logo-magnaxeon.svg";img.alt="Logo Magnaxeon";img.decoding="async";img.loading="eager";img.src=state.logo||defaultLogo;img.onerror=()=>{if(img.src!==new URL(defaultLogo,location.href).href){img.src=defaultLogo;state.logo=defaultLogo;persist();}};inner.append(img);tile.append(inner);}
       else {
         const idx=cellIndex++;
         if(state.done.includes(i))tile.classList.add("done");
