@@ -214,7 +214,7 @@ body.celebrating .board-wrap{animation:boardGlow 1.2s ease-in-out 3}
     let cellIndex=0;
     for(let i=0;i<count;i++){
       const tile=document.createElement("button");tile.type="button";tile.className="tile";tile.style.setProperty("--tile-i",i);tile.setAttribute("aria-label",i===free?"Espacio libre Magnaxeon":state.cells[cellIndex]||"Casilla vacía");
-      if(i===free){tile.classList.add("free");tile.disabled=true;const inner=document.createElement("div");inner.className="free-inner";const img=document.createElement("img");img.src=state.logo;img.alt="Logo Magnaxeon";const label=document.createElement("span");label.textContent="ESPACIO LIBRE";inner.append(img,label);tile.append(inner);}
+      if(i===free){tile.classList.add("free");tile.disabled=true;const inner=document.createElement("div");inner.className="free-inner";const img=document.createElement("img");img.src=state.logo;img.alt="Logo Magnaxeon";const label=document.createElement("span");label.textContent="";inner.append(img,label);tile.append(inner);}
       else {
         const idx=cellIndex++;
         if(state.done.includes(i))tile.classList.add("done");
