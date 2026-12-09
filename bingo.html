@@ -236,14 +236,31 @@ body.celebrating .board-wrap{animation:boardGlow 1.2s ease-in-out 3}
         canvas.toBlob(blob=>resolve(blob),"image/jpeg",.94);
       };
       const drawText=()=>{
-        if(isFree){ctx.fillStyle="#ffd000";ctx.font="800 54px Montserrat,Arial,sans-serif";ctx.textAlign="center";ctx.fillText("ESPACIO LIBRE",540,510);}
-        else{
-          const words=String(label||"POR ANUNCIAR").trim().split(/\s+/),lines=[];let line="";
-          ctx.font="800 66px Montserrat,Arial,sans-serif";
-          for(const word of words){const test=line?line+" "+word:word;if(ctx.measureText(test).width>850&&line){lines.push(line);line=word;}else line=test;}
-          if(line)lines.push(line);
-          const lineHeight=86,startY=540-((lines.length-1)*lineHeight)/2;
-          ctx.fillStyle="#f1f0eb";ctx.textAlign="center";lines.forEach((part,i)=>ctx.fillText(part,540,startY+i*lineHeight));
+        if(isFree){
+          ctx.fillStyle="#ffd000";ctx.font="800 54px Montserrat,Arial,sans-serif";ctx.textAlign="center";
+          ctx.fillText("ESPACIO LIBRE",540,525,840);
+        } else {
+          const words=String(label||"POR ANUNCIAR").trim().split(/\s+/).filter(Boolean);
+          const maxWidth=840,maxHeight=520;let fontSize=66,lines=[];
+          const makeLines=()=>{
+            lines=[];let line="";
+            ctx.font="800 "+fontSize+"px Montserrat,Arial,sans-serif";
+            for(const word of words){
+              const candidate=line?line+" "+word:word;
+              if(line&&ctx.measureText(candidate).width>maxWidth){lines.push(line);line=word;}
+              else line=candidate;
+            }
+            if(line)lines.push(line);
+          };
+          makeLines();
+          let lineHeight=fontSize*1.2;
+          while(fontSize>28&&(lines.some(part=>ctx.measureText(part).width>maxWidth)||lines.length*lineHeight>maxHeight)){
+            fontSize-=2;makeLines();lineHeight=fontSize*1.2;
+          }
+          ctx.fillStyle="#f1f0eb";ctx.textAlign="center";ctx.textBaseline="middle";
+          const totalHeight=lines.length*lineHeight,startY=525-totalHeight/2+lineHeight/2;
+          lines.forEach((part,i)=>ctx.fillText(part,540,startY+i*lineHeight,maxWidth));
+          ctx.textBaseline="alphabetic";
         }
         finish();
       };
