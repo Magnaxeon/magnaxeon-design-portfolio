@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b0b0d">
+<title>Magnaxeon Bingo — The Game Awards</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#09090b;--panel:#111114;--panel2:#18181d;--line:#292930;--muted:#898991;--text:#f5f5f6;--yellow:#ffd000;--yellow2:#ffdf4d;--green:#a6f28c}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#25220e 0,transparent 42%),var(--bg);color:var(--text);font-family:Montserrat,Arial,sans-serif;min-height:100vh}
+button,input,textarea,select{font:inherit}button{cursor:pointer}
+.shell{width:min(1120px,calc(100% - 36px));margin:0 auto;padding:28px 0 44px}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:46px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:inherit}.brand img{width:35px;height:35px;object-fit:contain}.brand-name{font-size:13px;font-weight:900;letter-spacing:.15em}.brand-tag{font-size:9px;color:var(--muted);letter-spacing:.18em;margin-top:4px}
+.top-actions{display:flex;gap:9px;flex-wrap:wrap}
+.btn{border:1px solid var(--line);background:#17171b;color:var(--text);border-radius:10px;padding:11px 15px;font-size:11px;font-weight:700;letter-spacing:.04em;transition:.2s}
+.btn:hover{border-color:#777;transform:translateY(-1px)}.btn.primary{background:var(--yellow);color:#111;border-color:var(--yellow)}.btn.primary:hover{background:var(--yellow2)}.btn:focus-visible,.tile:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:2px solid var(--yellow);outline-offset:3px}
+.hero{display:flex;align-items:end;justify-content:space-between;gap:24px;margin-bottom:26px}.eyebrow{color:var(--yellow);font-size:10px;font-weight:800;letter-spacing:.22em;text-transform:uppercase;margin-bottom:12px}
+h1{font-size:clamp(34px,6vw,66px);line-height:.98;letter-spacing:-.065em;margin:0;font-weight:900}h1 span{color:var(--yellow)}
+.subtitle{font-size:12px;color:#a6a6ad;line-height:1.7;margin:15px 0 0;max-width:500px}
+.score{min-width:150px;border:1px solid var(--line);background:linear-gradient(145deg,#17171b,#101013);border-radius:16px;padding:16px 18px;text-align:right}
+.score-label{font-size:9px;color:var(--muted);letter-spacing:.16em;font-weight:700}.score-number{font-size:30px;font-weight:900;letter-spacing:-.05em;margin-top:3px}.score-number span{color:var(--yellow)}
+.progress{height:4px;background:#303036;border-radius:20px;margin-top:12px;overflow:hidden}.progress>i{display:block;height:100%;width:0;background:var(--yellow);transition:width .25s}
+.toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:25px 0 13px;flex-wrap:wrap}.mode{display:flex;align-items:center;gap:10px;font-size:10px;font-weight:800;letter-spacing:.12em}.mode-dot{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 12px #a6f28c80}.mode.edit .mode-dot{background:var(--yellow);box-shadow:0 0 12px #ffd00080}
+.hint{font-size:10px;color:var(--muted)}
+.board-wrap{border:1px solid var(--line);background:linear-gradient(145deg,#151519,#101013);border-radius:20px;padding:clamp(12px,2.5vw,24px);box-shadow:0 22px 70px #0008}
+.board{display:grid;grid-template-columns:repeat(var(--cols,3),minmax(0,1fr));gap:clamp(7px,1.4vw,13px);width:100%}
+.tile{position:relative;min-width:0;aspect-ratio:1/1;border:1px solid #34343b;background:linear-gradient(145deg,#202025,#17171b);border-radius:12px;color:#f1f1f2;padding:10px;display:flex;align-items:center;justify-content:center;text-align:center;overflow:hidden;transition:background .2s,border-color .2s,transform .2s,box-shadow .2s}
+.tile:hover{border-color:#777;transform:translateY(-2px)}.tile.done{background:linear-gradient(145deg,#ffe15b,#ffd000);border-color:#ffe56a;color:#111;box-shadow:0 0 24px #ffd00030}.tile.done:after{content:"✓";position:absolute;top:7px;right:9px;font-size:13px;font-weight:900}
+.tile-label{font-size:clamp(9px,1.25vw,14px);font-weight:800;line-height:1.35;overflow-wrap:anywhere;max-width:100%}
+.tile.free{background:#0c0c0f;border:1px dashed #665500;cursor:default}.tile.free:hover{transform:none;border-color:var(--yellow)}.free-inner{display:flex;flex-direction:column;align-items:center;gap:9px}.free-inner img{width:42%;height:42%;max-width:82px;max-height:82px;object-fit:contain}.free-inner span{font-size:9px;font-weight:900;letter-spacing:.17em;color:var(--yellow)}
+.tile textarea{width:100%;height:100%;resize:none;border:0;background:transparent;color:inherit;text-align:center;display:grid;place-content:center;font-weight:800;font-size:clamp(9px,1.25vw,14px);line-height:1.4;outline:none;padding:4px}
+.editor{display:none;margin-top:17px;border:1px solid var(--line);background:#111114;border-radius:16px;padding:17px;gap:15px}.editor.visible{display:grid}.editor-head{display:flex;align-items:center;justify-content:space-between;gap:12px}.editor-title{font-size:11px;font-weight:900;letter-spacing:.12em}.editor-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.field{display:flex;flex-direction:column;gap:7px}.field label{font-size:9px;color:var(--muted);font-weight:800;letter-spacing:.1em}.field input,.field select{width:100%;background:#09090b;border:1px solid var(--line);border-radius:9px;color:var(--text);padding:10px 11px;font-size:11px}.upload-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.upload-row img{width:42px;height:42px;object-fit:contain;background:#08080a;border:1px solid var(--line);border-radius:9px;padding:7px}.upload-label{font-size:10px;color:var(--muted)}input[type=file]{max-width:220px;font-size:10px;color:var(--muted)}
+.footer{display:flex;justify-content:space-between;gap:16px;align-items:center;margin-top:17px;color:var(--muted);font-size:9px;letter-spacing:.08em}.footer strong{color:#ddd}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:var(--yellow);color:#111;padding:12px 17px;border-radius:10px;font-size:11px;font-weight:900;transition:.25s;z-index:5}.toast.show{opacity:1;transform:translate(-50%,0)}
+@media(max-width:650px){.shell{width:min(100% - 22px,560px);padding-top:18px}.topbar{margin-bottom:34px}.hero{align-items:start;flex-direction:column}.score{width:100%;text-align:left}.toolbar{align-items:flex-start}.editor-grid{grid-template-columns:1fr 1fr}.tile{border-radius:8px;padding:5px}.tile-label,.tile textarea{font-size:clamp(8px,2.7vw,12px)}.free-inner img{width:55%;height:55%}.footer{flex-direction:column;align-items:flex-start}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<main class="shell">
+  <header class="topbar">
+    <a class="brand" href="/" aria-label="Magnaxeon">
+      <img src="/assets/logo-magnaxeon.svg" alt="Magnaxeon">
+      <div><div class="brand-name">MAGNAXEON</div><div class="brand-tag">GAMING EXPERIENCE</div></div>
+    </a>
+    <div class="top-actions">
+      <button class="btn" id="resetBtn" type="button">REINICIAR</button>
+      <button class="btn primary" id="modeBtn" type="button">✎ EDITAR BINGO</button>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div>
+      <div class="eyebrow">✦ Special event · 2026</div>
+      <h1>THE GAME<br><span>AWARDS</span> BINGO</h1>
+      <p class="subtitle" id="subtitle">Predicciones, anuncios inesperados y momentos legendarios. ¿Cuántas cosas vamos a acertar esta noche?</p>
+    </div>
+    <aside class="score" aria-live="polite">
+      <div class="score-label">CASILLAS COMPLETADAS</div>
+      <div class="score-number"><span id="doneCount">0</span> / <span id="playCount">8</span></div>
+      <div class="progress"><i id="progressBar"></i></div>
+    </aside>
+  </section>
+
+  <div class="toolbar">
+    <div class="mode" id="modeStatus"><span class="mode-dot"></span><span id="modeText">MODO JUEGO ACTIVO</span></div>
+    <div class="hint" id="modeHint">Toca una casilla cuando suceda. Vuelve a tocar para desmarcar.</div>
+  </div>
+
+  <section class="board-wrap" aria-label="Tablero de bingo">
+    <div class="board" id="board" style="--cols:3"></div>
+  </section>
+
+  <section class="editor" id="editor" aria-label="Configuración del bingo">
+    <div class="editor-head"><div class="editor-title">CONFIGURACIÓN DEL TABLERO</div><span class="hint">Los cambios se guardan automáticamente en este dispositivo.</span></div>
+    <div class="editor-grid">
+      <div class="field"><label for="titleInput">TÍTULO DEL EVENTO</label><input id="titleInput" maxlength="48" value="THE GAME AWARDS BINGO"></div>
+      <div class="field"><label for="sizeSelect">TAMAÑO DE LA GRILLA</label><select id="sizeSelect"><option value="3">3 × 3 · 9 espacios</option><option value="4">4 × 4 · 16 espacios</option><option value="5">5 × 5 · 25 espacios</option><option value="6">6 × 6 · 36 espacios</option><option value="7">7 × 7 · 49 espacios</option></select></div>
+      <div class="field"><label for="subtitleInput">DESCRIPCIÓN</label><input id="subtitleInput" maxlength="120" value="Predicciones, anuncios inesperados y momentos legendarios. ¿Cuántas cosas vamos a acertar esta noche?"></div>
+    </div>
+    <div class="field">
+      <label>LOGO DEL ESPACIO LIBRE</label>
+      <div class="upload-row"><img id="logoPreview" src="/assets/logo-magnaxeon.svg" alt="Vista previa del logo"><div class="upload-label">Logo Magnaxeon · Puedes reemplazarlo por un PNG, JPG o SVG.</div><input id="logoUpload" type="file" accept="image/png,image/jpeg,image/svg+xml,image/webp"></div>
+    </div>
+    <div class="editor-head"><div class="editor-title">EDITA LAS CASILLAS DIRECTAMENTE</div><span class="hint">El espacio central queda reservado para tu logo.</span></div>
+    <div class="hint">Selecciona una casilla y escribe tu predicción. Sal del modo edición para comenzar a marcar aciertos.</div>
+  </section>
+  <footer class="footer"><span><strong>MAGNAXEON</strong> · YOUR PREDICTIONS. YOUR BINGO.</span><span id="savedStatus">GUARDADO LOCALMENTE</span></footer>
+</main>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+(() => {
+  const STORE = "magnaxeon-game-awards-bingo-v1";
+  const defaults = ["GTA VI aparece","Nuevo tráiler sorpresa","World Premiere inesperado","Anuncian una nueva IP","Shadow drop / sale hoy","Celebridad inesperada","Remake o remaster","Fecha de lanzamiento"];
+  const $ = id => document.getElementById(id);
+  let state = {size:3,title:"THE GAME AWARDS BINGO",subtitle:"Predicciones, anuncios inesperados y momentos legendarios. ¿Cuántas cosas vamos a acertar esta noche?",cells:defaults,done:[],logo:"/assets/logo-magnaxeon.svg",editing:false};
+  try { const saved=JSON.parse(localStorage.getItem(STORE)||"null"); if(saved&&saved.size>=3&&saved.size<=7) state={...state,...saved,editing:false}; } catch(e) {}
+  const center = () => Math.floor((state.size*state.size)/2);
+  const totalPlayable = () => state.size*state.size-1;
+  function persist(){try{localStorage.setItem(STORE,JSON.stringify({...state,editing:false}));$("savedStatus").textContent="CAMBIOS GUARDADOS";}catch(e){$("savedStatus").textContent="NO SE PUDO GUARDAR";}}
+  function toast(msg){const el=$("toast");el.textContent=msg;el.classList.add("show");clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove("show"),1900);}
+  function render(){
+    const count=state.size*state.size, free=center();
+    while(state.cells.length<count-1) state.cells.push("");
+    state.cells=state.cells.slice(0,count-1);
+    state.done=state.done.filter(n=>n>=0&&n<count&&n!==free);
+    $("board").style.setProperty("--cols",state.size); $("board").innerHTML="";
+    let cellIndex=0;
+    for(let i=0;i<count;i++){
+      const tile=document.createElement("button");tile.type="button";tile.className="tile";tile.setAttribute("aria-label",i===free?"Espacio libre Magnaxeon":state.cells[cellIndex]||"Casilla vacía");
+      if(i===free){tile.classList.add("free");tile.disabled=true;const inner=document.createElement("div");inner.className="free-inner";const img=document.createElement("img");img.src=state.logo;img.alt="Logo Magnaxeon";const label=document.createElement("span");label.textContent="FREE SPACE";inner.append(img,label);tile.append(inner);}
+      else {
+        const idx=cellIndex++;
+        if(state.done.includes(i))tile.classList.add("done");
+        if(state.editing){const input=document.createElement("textarea");input.maxLength=80;input.value=state.cells[idx]||"";input.placeholder="Escribe aquí…";input.setAttribute("aria-label","Texto de la casilla "+(idx+1));input.addEventListener("input",()=>{state.cells[idx]=input.value;tile.setAttribute("aria-label",input.value||"Casilla vacía");persist();});tile.append(input);}
+        else {const label=document.createElement("span");label.className="tile-label";label.textContent=state.cells[idx]||"Por anunciar…";tile.append(label);tile.addEventListener("click",()=>{state.done=state.done.includes(i)?state.done.filter(n=>n!==i):[...state.done,i];persist();render();if(state.done.length===totalPlayable())toast("¡BINGO PERFECTO! MAGNAXEON LO VIO VENIR.");else if(state.done.length)toast("¡ACIERTO REGISTRADO!");});}
+      }
+      $("board").append(tile);
+    }
+    $("doneCount").textContent=state.done.length;$("playCount").textContent=totalPlayable();$("progressBar").style.width=(state.done.length/totalPlayable()*100)+"%";
+    $("titleInput").value=state.title;$("subtitleInput").value=state.subtitle;$("sizeSelect").value=String(state.size);$("logoPreview").src=state.logo;
+    $("editor").classList.toggle("visible",state.editing);$("modeStatus").classList.toggle("edit",state.editing);
+    $("modeText").textContent=state.editing?"MODO EDICIÓN ACTIVO":"MODO JUEGO ACTIVO";
+    $("modeHint").textContent=state.editing?"Edita el texto directamente en las casillas.":"Toca una casilla cuando suceda. Vuelve a tocar para desmarcar.";
+    $("modeBtn").textContent=state.editing?"✓ TERMINAR EDICIÓN":"✎ EDITAR BINGO";
+    const words=state.title.trim()||"THE GAME AWARDS BINGO";$("subtitle").textContent=state.subtitle;
+    document.title=(words+" — Magnaxeon").replace(/</g,"");
+    const parts=words.split(" ");$("titleInput").value=words;
+    const h1=document.querySelector("h1");h1.innerHTML="";
+    const first=document.createElement("span");first.textContent=parts.slice(0,-1).join(" ")||parts[0];const last=document.createElement("span");last.textContent=parts.length>1?parts.at(-1):"BINGO";h1.append(first,document.createElement("br"),last);
+  }
+  $("modeBtn").addEventListener("click",()=>{state.editing=!state.editing;persist();render();});
+  $("resetBtn").addEventListener("click",()=>{if(confirm("¿Reiniciar todos los aciertos del bingo?")){state.done=[];persist();render();toast("Tablero reiniciado.");}});
+  $("sizeSelect").addEventListener("change",e=>{const old=state.size;const oldCells=state.cells.slice();state.size=Number(e.target.value);const n=state.size*state.size-1;state.cells=Array.from({length:n},(_,i)=>oldCells[i]||"");state.done=[];persist();render();toast("Grilla actualizada: "+state.size+" × "+state.size);});
+  $("titleInput").addEventListener("input",e=>{state.title=e.target.value;persist();const words=state.title.trim().split(/\s+/);const h1=document.querySelector("h1");h1.textContent=state.title;});
+  $("subtitleInput").addEventListener("input",e=>{state.subtitle=e.target.value;$("subtitle").textContent=state.subtitle;persist();});
+  $("logoUpload").addEventListener("change",e=>{const file=e.target.files&&e.target.files[0];if(!file)return;if(file.size>2*1024*1024){toast("El logo debe pesar menos de 2 MB.");e.target.value="";return;}const reader=new FileReader();reader.onload=()=>{state.logo=reader.result;persist();render();toast("Logo actualizado.");};reader.readAsDataURL(file);});
+  render();
+})();
+</script>
+</body>
+</html>
