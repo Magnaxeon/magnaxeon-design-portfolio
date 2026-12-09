@@ -28,6 +28,9 @@ h1{font-size:clamp(34px,6vw,66px);line-height:.98;letter-spacing:-.065em;margin:
 .hint{font-size:10px;color:var(--muted)}
 .board-wrap{border:1px solid var(--line);background:linear-gradient(145deg,#151519,#101013);border-radius:20px;padding:clamp(12px,2.5vw,24px);box-shadow:0 22px 70px #0008}
 .board{display:grid;grid-template-columns:repeat(var(--cols,3),minmax(0,1fr));gap:clamp(7px,1.4vw,13px);width:100%}
+.tile-wrap{position:relative;min-width:0;display:flex;flex-direction:column;gap:6px}
+.tile-download{height:26px;flex:0 0 26px;width:100%;border:1px solid #393939;background:#0b0b0b;color:#9da3af;font:8px 'DM Mono',monospace;letter-spacing:.1em;transition:.2s}
+.tile-download:hover,.tile-download:focus-visible{border-color:var(--yellow);color:var(--yellow);background:#171300}
 .tile{position:relative;min-width:0;aspect-ratio:1/1;border:1px solid #34343b;background:linear-gradient(145deg,#202025,#17171b);border-radius:12px;color:#f1f1f2;padding:10px;display:flex;align-items:center;justify-content:center;text-align:center;overflow:hidden;transition:background .2s,border-color .2s,transform .2s,box-shadow .2s}
 .tile:hover{border-color:#777;transform:translateY(-2px)}.tile.done{background:linear-gradient(145deg,#ffe15b,#ffd000);border-color:#ffe56a;color:#111;box-shadow:0 0 24px #ffd00030}.tile.done:after{content:"✓";position:absolute;top:7px;right:9px;font-size:13px;font-weight:900}
 .tile-label{font-size:clamp(9px,1.25vw,14px);font-weight:800;line-height:1.35;overflow-wrap:anywhere;max-width:100%}
@@ -89,7 +92,7 @@ h1 span{color:var(--yellow);text-shadow:0 0 34px #ffd00020}
 @keyframes tileReveal{from{opacity:0;transform:translateY(20px) scale(.97);filter:blur(4px)}to{opacity:1;transform:none;filter:none}}
 @keyframes tileHit{0%{transform:scale(.94)}65%{transform:scale(1.035)}100%{transform:scale(1)}}
 @keyframes spin{to{transform:rotate(360deg)}}
-@media(max-width:650px){.shell{width:calc(100% - 26px);padding-top:14px}.topbar{height:auto;min-height:65px;margin-bottom:22px;padding-bottom:12px}.brand img{width:32px;height:32px}.brand-name{font-size:12px}.brand-tag{font-size:8px}.hero{min-height:0;padding:8px 0 16px;gap:14px}h1{font-size:clamp(32px,9vw,48px)}.score{min-width:0;width:100%;padding:14px 16px}.score-number{font-size:32px}.board-wrap{padding:12px}.tile{aspect-ratio:1.25/1;padding:4px}.tile-label,.tile textarea{font-size:calc(clamp(8px,2.8vw,12px)*var(--text-scale,1))}.free-inner img{width:clamp(44px,14vw,72px);height:auto;max-width:72%}.editor{padding:14px}.editor-grid{grid-template-columns:1fr 1fr}.footer{padding-bottom:26px}}
+@media(max-width:650px){.tile-wrap{gap:4px}.tile-download{height:23px;flex-basis:23px;font-size:7px}.shell{width:calc(100% - 26px);padding-top:14px}.topbar{height:auto;min-height:65px;margin-bottom:22px;padding-bottom:12px}.brand img{width:32px;height:32px}.brand-name{font-size:12px}.brand-tag{font-size:8px}.hero{min-height:0;padding:8px 0 16px;gap:14px}h1{font-size:clamp(32px,9vw,48px)}.score{min-width:0;width:100%;padding:14px 16px}.score-number{font-size:32px}.board-wrap{padding:12px}.tile{aspect-ratio:1.25/1;padding:4px}.tile-label,.tile textarea{font-size:calc(clamp(8px,2.8vw,12px)*var(--text-scale,1))}.free-inner img{width:clamp(44px,14vw,72px);height:auto;max-width:72%}.editor{padding:14px}.editor-grid{grid-template-columns:1fr 1fr}.footer{padding-bottom:26px}}
 @media(prefers-reduced-motion:reduce){body:before,.tile,.hero h1,.tile.free:after{animation:none!important}.tile{opacity:1;filter:none}}
 body.stream-mode .shell{width:min(1500px,calc(100% - 48px));padding-top:18px}
 body.stream-mode .topbar{margin-bottom:24px}
@@ -205,6 +208,35 @@ body.celebrating .board-wrap{animation:boardGlow 1.2s ease-in-out 3}
     void layer.offsetWidth;layer.classList.add("active");document.body.classList.add("celebrating");
     clearTimeout(celebrationTimer);celebrationTimer=setTimeout(()=>{layer.classList.remove("active");document.body.classList.remove("celebrating");},4900);
   }
+  function downloadTileJPEG(index,label,isFree){
+    const canvas=document.createElement("canvas");canvas.width=1080;canvas.height=1080;
+    const ctx=canvas.getContext("2d");
+    ctx.fillStyle="#080808";ctx.fillRect(0,0,1080,1080);
+    ctx.strokeStyle="#ffd000";ctx.lineWidth=3;ctx.strokeRect(34,34,1012,1012);
+    ctx.strokeStyle="#333";ctx.lineWidth=1;ctx.strokeRect(52,52,976,976);
+    ctx.fillStyle="#ffd000";ctx.font="500 24px 'DM Mono',monospace";ctx.textAlign="left";ctx.fillText("THE GAME AWARDS",82,112);
+    ctx.textAlign="right";ctx.fillStyle="#8b8b8b";ctx.fillText("MAGNAXEON BINGO",998,112);
+    ctx.strokeStyle="#51470d";ctx.beginPath();ctx.moveTo(82,145);ctx.lineTo(998,145);ctx.stroke();
+    const drawText=()=>{
+      if(isFree){ctx.fillStyle="#ffd000";ctx.font="800 54px Montserrat,Arial,sans-serif";ctx.textAlign="center";ctx.fillText("ESPACIO LIBRE",540,510);}
+      else{
+        const words=String(label||"POR ANUNCIAR").trim().split(/\\s+/);const lines=[];let line="";
+        ctx.font="800 66px Montserrat,Arial,sans-serif";
+        for(const word of words){const test=line?line+" "+word:word;if(ctx.measureText(test).width>850&&line){lines.push(line);line=word;}else line=test;}
+        if(line)lines.push(line);
+        const lineHeight=86,startY=540-((lines.length-1)*lineHeight)/2;
+        ctx.fillStyle="#f1f0eb";ctx.textAlign="center";lines.forEach((part,i)=>ctx.fillText(part,540,startY+i*lineHeight));
+      }
+      ctx.strokeStyle="#51470d";ctx.beginPath();ctx.moveTo(82,900);ctx.lineTo(998,900);ctx.stroke();
+      const img=new Image();img.onload=()=>{
+        const scale=Math.min(64/img.width,64/img.height),w=img.width*scale,h=img.height*scale;ctx.drawImage(img,540-w/2,930-h/2,w,h);
+        ctx.fillStyle="#ffd000";ctx.font="700 20px 'DM Mono',monospace";ctx.textAlign="left";ctx.fillText("MAGNAXEON",82,1000);
+        ctx.fillStyle="#8b8b8b";ctx.textAlign="right";ctx.font="18px 'DM Mono',monospace";ctx.fillText("YOUR PREDICTIONS. YOUR BINGO.",998,1000);
+        canvas.toBlob(blob=>{if(!blob){toast("No se pudo generar el JPEG.");return;}const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download="magnaxeon-bingo-casilla-"+(index+1)+".jpg";a.click();URL.revokeObjectURL(url);toast("JPEG 1080 × 1080 descargado.");},"image/jpeg",.94);
+      };img.onerror=()=>{ctx.fillStyle="#ffd000";ctx.font="700 20px 'DM Mono',monospace";ctx.textAlign="left";ctx.fillText("MAGNAXEON",82,1000);canvas.toBlob(blob=>{const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download="magnaxeon-bingo-casilla-"+(index+1)+".jpg";a.click();URL.revokeObjectURL(url);},"image/jpeg",.94);};img.src=state.logo||"/assets/logo-magnaxeon.svg";
+    };
+    if(document.fonts&&document.fonts.ready)document.fonts.ready.then(drawText);else drawText();
+  }
   function render(){
     const count=state.size*state.size, free=center();
     while(state.cells.length<count-1) state.cells.push("");
@@ -213,6 +245,7 @@ body.celebrating .board-wrap{animation:boardGlow 1.2s ease-in-out 3}
     $("board").style.setProperty("--cols",state.size);$("board").style.setProperty("--board-width",(state.boardScale||100)+"%");$("board").style.setProperty("--text-scale",(state.textScale||100)/100);$("board").innerHTML="";
     let cellIndex=0;
     for(let i=0;i<count;i++){
+      const wrap=document.createElement("div");wrap.className="tile-wrap";
       const tile=document.createElement("button");tile.type="button";tile.className="tile";tile.style.setProperty("--tile-i",i);tile.setAttribute("aria-label",i===free?"Espacio libre Magnaxeon":state.cells[cellIndex]||"Casilla vacía");
       if(i===free){tile.classList.add("free");tile.disabled=true;const inner=document.createElement("div");inner.className="free-inner";const img=document.createElement("img");const defaultLogo="/assets/logo-magnaxeon.svg";img.alt="Logo Magnaxeon";img.decoding="async";img.loading="eager";img.src=state.logo||defaultLogo;img.onerror=()=>{if(img.src!==new URL(defaultLogo,location.href).href){img.src=defaultLogo;state.logo=defaultLogo;persist();}};inner.append(img);tile.append(inner);}
       else {
@@ -221,7 +254,8 @@ body.celebrating .board-wrap{animation:boardGlow 1.2s ease-in-out 3}
         if(state.editing){const input=document.createElement("textarea");input.maxLength=80;input.value=state.cells[idx]||"";input.placeholder="Escribe aquí…";input.setAttribute("aria-label","Texto de la casilla "+(idx+1));input.addEventListener("input",()=>{state.cells[idx]=input.value;tile.setAttribute("aria-label",input.value||"Casilla vacía");persist();});tile.append(input);}
         else {const label=document.createElement("span");label.className="tile-label";label.textContent=state.cells[idx]||"Por anunciar…";tile.append(label);tile.addEventListener("click",()=>{const previous=state.done.length/totalPlayable();state.done=state.done.includes(i)?state.done.filter(n=>n!==i):[...state.done,i];const current=state.done.length/totalPlayable();persist();render();if(previous<=.75&&current>.75){celebrate();toast("¡MÁS DEL 75%! ¡QUÉ NIVEL DE PREDICCIÓN!");}else if(state.done.length===totalPlayable())toast("¡BINGO PERFECTO! MAGNAXEON LO VIO VENIR.");else if(state.done.length)toast("¡ACIERTO REGISTRADO!");});}
       }
-      $("board").append(tile);
+      const download=document.createElement("button");download.type="button";download.className="tile-download";download.textContent="↓ DESCARGAR JPEG";download.setAttribute("aria-label","Descargar casilla "+(i+1)+" como JPEG de 1080 por 1080");download.addEventListener("click",()=>downloadTileJPEG(i,i===free?"":state.cells[i<free?i:i-1],i===free));
+      wrap.append(tile,download);$("board").append(wrap);
     }
     $("doneCount").textContent=state.done.length;$("playCount").textContent=totalPlayable();$("progressBar").style.width=(state.done.length/totalPlayable()*100)+"%";
     $("titleInput").value=state.title;$("subtitleInput").value=state.subtitle;$("sizeSelect").value=String(state.size);$("logoPreview").src=state.logo;$("boardSize").value=state.boardScale||100;$("boardSizeValue").textContent=(state.boardScale||100)+"%";$("textSize").value=state.textScale||100;$("textSizeValue").textContent=(state.textScale||100)+"%";
