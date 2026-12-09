@@ -67,16 +67,16 @@ h1 span{color:var(--yellow);text-shadow:0 0 34px #ffd00020}
 .board-wrap{position:relative;isolation:isolate;border-radius:0;border:1px solid #343434;background:rgba(8,8,8,.86);padding:clamp(14px,2.4vw,26px);box-shadow:0 28px 90px #000a;overflow:hidden}
 .board-wrap:before{content:"";position:absolute;inset:8px;border:1px solid rgba(255,208,0,.12);pointer-events:none;z-index:-1}
 .board-wrap:after{content:"";position:absolute;inset:0;pointer-events:none;z-index:-1;opacity:.16;background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);background-size:32px 32px}
-.board{gap:clamp(8px,1.3vw,14px)}
-.tile{aspect-ratio:2.15/1;border-radius:0;border:1px solid #363636;background:linear-gradient(145deg,#151515,#0c0c0c);color:var(--paper);padding:clamp(8px,1.5vw,18px);transition:color .28s,background .35s,border-color .35s,box-shadow .4s,transform .45s cubic-bezier(.2,.75,.25,1),filter .4s;animation:tileReveal .7s both;animation-delay:calc(var(--tile-i,0)*45ms)}
+.board{gap:clamp(8px,1.3vw,14px);width:var(--board-width,100%);margin-inline:auto;transition:width .2s}
+.tile{aspect-ratio:1/1;border-radius:0;border:1px solid #363636;background:linear-gradient(145deg,#151515,#0c0c0c);color:var(--paper);padding:clamp(8px,1.5vw,18px);transition:color .28s,background .35s,border-color .35s,box-shadow .4s,transform .45s cubic-bezier(.2,.75,.25,1),filter .4s;animation:tileReveal .7s both;animation-delay:calc(var(--tile-i,0)*45ms)}
 .tile:before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(120deg,transparent 30%,#ffffff08 50%,transparent 70%);transform:translateX(-130%);transition:transform .65s}
 .tile:hover{border-color:var(--yellow);transform:translateY(-4px);box-shadow:0 14px 32px #0008,0 0 22px #ffd00013}.tile:hover:before{transform:translateX(130%)}
-.tile-label{font-size:clamp(10px,1.3vw,16px);font-weight:700;letter-spacing:-.025em}
+.tile-label{font-size:calc(clamp(10px,1.3vw,16px)*var(--text-scale,1));font-weight:700;letter-spacing:-.025em}
 .tile.done{background:var(--yellow);border-color:var(--yellow);color:#080808;box-shadow:0 0 30px #ffd00035, inset 0 0 0 1px #fff5;animation:tileHit .42s cubic-bezier(.2,.8,.2,1)}
 .tile.done:after{content:"✓";top:8px;right:10px;font:16px var(--mono);text-shadow:none}
 .tile.free{background:#090909;border:1px solid #665500;box-shadow:inset 0 0 28px #ffd00008}.tile.free:after{content:"";position:absolute;inset:12%;border:1px dashed #ffd00038;border-radius:50%;pointer-events:none;animation:spin 28s linear infinite}
 .free-inner{position:relative;z-index:1}.free-inner img{width:44%;height:44%;filter:drop-shadow(0 0 12px #ffd00035)}.free-inner span{font:9px var(--mono);letter-spacing:.2em;color:var(--yellow)}
-.tile textarea{font:700 clamp(10px,1.3vw,15px)/1.45 var(--sans);letter-spacing:-.02em}
+.tile textarea{font:700 calc(clamp(10px,1.3vw,15px)*var(--text-scale,1))/1.45 var(--sans);letter-spacing:-.02em}
 .editor{border-radius:0;background:#0b0b0b;border:1px solid #51470d;padding:22px;box-shadow:0 20px 60px #0008}.editor-title{font:10px var(--mono);letter-spacing:.16em;color:var(--yellow)}
 .field label{font:9px var(--mono);letter-spacing:.12em;color:#a99b56}.field input,.field select{border-radius:0;background:#080808;border-color:#383838;color:var(--paper);font:11px var(--mono);padding:13px}
 .upload-row img{border-radius:0;border-color:#51470d;background:#080808}
@@ -89,7 +89,7 @@ h1 span{color:var(--yellow);text-shadow:0 0 34px #ffd00020}
 @keyframes tileReveal{from{opacity:0;transform:translateY(20px) scale(.97);filter:blur(4px)}to{opacity:1;transform:none;filter:none}}
 @keyframes tileHit{0%{transform:scale(.94)}65%{transform:scale(1.035)}100%{transform:scale(1)}}
 @keyframes spin{to{transform:rotate(360deg)}}
-@media(max-width:650px){.shell{width:calc(100% - 26px);padding-top:14px}.topbar{height:auto;min-height:65px;margin-bottom:30px;padding-bottom:12px}.brand img{width:32px;height:32px}.brand-name{font-size:12px}.brand-tag{font-size:8px}.hero{min-height:0;padding:12px 0 24px;gap:20px}h1{font-size:clamp(44px,12vw,70px)}.score{min-width:0;width:100%;padding:14px 16px}.score-number{font-size:32px}.board-wrap{padding:12px}.tile{aspect-ratio:1.25/1;padding:4px}.tile-label,.tile textarea{font-size:clamp(8px,2.8vw,12px)}.free-inner img{width:54%;height:54%}.editor{padding:14px}.editor-grid{grid-template-columns:1fr 1fr}.footer{padding-bottom:26px}}
+@media(max-width:650px){.shell{width:calc(100% - 26px);padding-top:14px}.topbar{height:auto;min-height:65px;margin-bottom:30px;padding-bottom:12px}.brand img{width:32px;height:32px}.brand-name{font-size:12px}.brand-tag{font-size:8px}.hero{min-height:0;padding:12px 0 24px;gap:20px}h1{font-size:clamp(44px,12vw,70px)}.score{min-width:0;width:100%;padding:14px 16px}.score-number{font-size:32px}.board-wrap{padding:12px}.tile{aspect-ratio:1.25/1;padding:4px}.tile-label,.tile textarea{font-size:calc(clamp(8px,2.8vw,12px)*var(--text-scale,1))}.free-inner img{width:54%;height:54%}.editor{padding:14px}.editor-grid{grid-template-columns:1fr 1fr}.footer{padding-bottom:26px}}
 @media(prefers-reduced-motion:reduce){body:before,.tile,.hero h1,.tile.free:after{animation:none!important}.tile{opacity:1;filter:none}}
 body.stream-mode .shell{width:min(1500px,calc(100% - 48px));padding-top:18px}
 body.stream-mode .topbar{margin-bottom:24px}
@@ -145,6 +145,10 @@ body.stream-mode .editor.visible{display:none}
       <div class="field"><label for="sizeSelect">TAMAÑO DE LA GRILLA</label><select id="sizeSelect"><option value="3">3 × 3 · 9 espacios</option><option value="4">4 × 4 · 16 espacios</option><option value="5">5 × 5 · 25 espacios</option><option value="6">6 × 6 · 36 espacios</option><option value="7">7 × 7 · 49 espacios</option></select></div>
       <div class="field"><label for="subtitleInput">DESCRIPCIÓN</label><input id="subtitleInput" maxlength="120" value="Predicciones, anuncios inesperados y momentos legendarios. ¿Cuántas cosas vamos a acertar esta noche?"></div>
     </div>
+    <div class="editor-grid">
+      <div class="field"><label for="boardSize">TAMAÑO DE LAS CASILLAS · <output id="boardSizeValue">100%</output></label><input id="boardSize" type="range" min="65" max="120" step="5" value="100"></div>
+      <div class="field"><label for="textSize">TAMAÑO DEL TEXTO · <output id="textSizeValue">100%</output></label><input id="textSize" type="range" min="70" max="160" step="5" value="100"></div>
+    </div>
     <div class="field">
       <label>LOGO DEL ESPACIO LIBRE</label>
       <div class="upload-row"><img id="logoPreview" src="/assets/logo-magnaxeon.svg" alt="Vista previa del logo"><div class="upload-label">Logo Magnaxeon · Puedes reemplazarlo por un PNG, JPG o SVG.</div><input id="logoUpload" type="file" accept="image/png,image/jpeg,image/svg+xml,image/webp"></div>
@@ -162,7 +166,7 @@ body.stream-mode .editor.visible{display:none}
   const STORE = "magnaxeon-game-awards-bingo-v1";
   const defaults = ["GTA VI aparece","Nuevo tráiler sorpresa","World Premiere inesperado","Anuncian una nueva IP","Shadow drop / sale hoy","Celebridad inesperada","Remake o remaster","Fecha de lanzamiento"];
   const $ = id => document.getElementById(id);
-  let state = {size:3,title:"THE GAME AWARDS BINGO",subtitle:"Predicciones, anuncios inesperados y momentos legendarios. ¿Cuántas cosas vamos a acertar esta noche?",cells:defaults,done:[],logo:"/assets/logo-magnaxeon.svg",editing:false};
+  let state = {size:3,title:"THE GAME AWARDS BINGO",subtitle:"Predicciones, anuncios inesperados y momentos legendarios. ¿Cuántas cosas vamos a acertar esta noche?",cells:defaults,done:[],logo:"/assets/logo-magnaxeon.svg",editing:false,boardScale:100,textScale:100};
   try { const saved=JSON.parse(localStorage.getItem(STORE)||"null"); if(saved&&saved.size>=3&&saved.size<=7) state={...state,...saved,editing:false}; } catch(e) {}
   const center = () => Math.floor(state.size/2)*state.size + Math.floor(state.size/2);
   const totalPlayable = () => state.size*state.size-1;
@@ -173,11 +177,11 @@ body.stream-mode .editor.visible{display:none}
     while(state.cells.length<count-1) state.cells.push("");
     state.cells=state.cells.slice(0,count-1);
     state.done=state.done.filter(n=>n>=0&&n<count&&n!==free);
-    $("board").style.setProperty("--cols",state.size); $("board").innerHTML="";
+    $("board").style.setProperty("--cols",state.size);$("board").style.setProperty("--board-width",(state.boardScale||100)+"%");$("board").style.setProperty("--text-scale",(state.textScale||100)/100);$("board").innerHTML="";
     let cellIndex=0;
     for(let i=0;i<count;i++){
       const tile=document.createElement("button");tile.type="button";tile.className="tile";tile.style.setProperty("--tile-i",i);tile.setAttribute("aria-label",i===free?"Espacio libre Magnaxeon":state.cells[cellIndex]||"Casilla vacía");
-      if(i===free){tile.classList.add("free");tile.disabled=true;const inner=document.createElement("div");inner.className="free-inner";const img=document.createElement("img");img.src=state.logo;img.alt="Logo Magnaxeon";const label=document.createElement("span");label.textContent="FREE SPACE";inner.append(img,label);tile.append(inner);}
+      if(i===free){tile.classList.add("free");tile.disabled=true;const inner=document.createElement("div");inner.className="free-inner";const img=document.createElement("img");img.src=state.logo;img.alt="Logo Magnaxeon";const label=document.createElement("span");label.textContent="ESPACIO LIBRE";inner.append(img,label);tile.append(inner);}
       else {
         const idx=cellIndex++;
         if(state.done.includes(i))tile.classList.add("done");
@@ -187,7 +191,7 @@ body.stream-mode .editor.visible{display:none}
       $("board").append(tile);
     }
     $("doneCount").textContent=state.done.length;$("playCount").textContent=totalPlayable();$("progressBar").style.width=(state.done.length/totalPlayable()*100)+"%";
-    $("titleInput").value=state.title;$("subtitleInput").value=state.subtitle;$("sizeSelect").value=String(state.size);$("logoPreview").src=state.logo;
+    $("titleInput").value=state.title;$("subtitleInput").value=state.subtitle;$("sizeSelect").value=String(state.size);$("logoPreview").src=state.logo;$("boardSize").value=state.boardScale||100;$("boardSizeValue").textContent=(state.boardScale||100)+"%";$("textSize").value=state.textScale||100;$("textSizeValue").textContent=(state.textScale||100)+"%";
     $("editor").classList.toggle("visible",state.editing);$("modeStatus").classList.toggle("edit",state.editing);
     $("modeText").textContent=state.editing?"MODO EDICIÓN ACTIVO":"MODO JUEGO ACTIVO";
     $("modeHint").textContent=state.editing?"Edita el texto directamente en las casillas.":"Toca una casilla cuando suceda. Vuelve a tocar para desmarcar.";
@@ -203,6 +207,8 @@ body.stream-mode .editor.visible{display:none}
   $("sizeSelect").addEventListener("change",e=>{const old=state.size;const oldCells=state.cells.slice();state.size=Number(e.target.value);const n=state.size*state.size-1;state.cells=Array.from({length:n},(_,i)=>oldCells[i]||"");state.done=[];persist();render();toast("Grilla actualizada: "+state.size+" × "+state.size);});
   $("titleInput").addEventListener("input",e=>{state.title=e.target.value;persist();const words=state.title.trim().split(/\s+/);const h1=document.querySelector("h1");h1.textContent=state.title;});
   $("subtitleInput").addEventListener("input",e=>{state.subtitle=e.target.value;$("subtitle").textContent=state.subtitle;persist();});
+  $("boardSize").addEventListener("input",e=>{state.boardScale=Number(e.target.value);$("boardSizeValue").textContent=state.boardScale+"%";$("board").style.setProperty("--board-width",state.boardScale+"%");persist();});
+  $("textSize").addEventListener("input",e=>{state.textScale=Number(e.target.value);$("textSizeValue").textContent=state.textScale+"%";$("board").style.setProperty("--text-scale",state.textScale/100);persist();});
   $("logoUpload").addEventListener("change",e=>{const file=e.target.files&&e.target.files[0];if(!file)return;if(file.size>2*1024*1024){toast("El logo debe pesar menos de 2 MB.");e.target.value="";return;}const reader=new FileReader();reader.onload=()=>{state.logo=reader.result;persist();render();toast("Logo actualizado.");};reader.readAsDataURL(file);});
 
   $("streamBtn").addEventListener("click",async()=>{document.body.classList.toggle("stream-mode");const active=document.body.classList.contains("stream-mode");$("streamBtn").textContent=active?"✕ SALIR MODO STREAM":"▣ MODO STREAM";if(active){state.editing=false;persist();render();try{if(!document.fullscreenElement)await document.documentElement.requestFullscreen();}catch(e){toast("Modo stream activado.");}}else{try{if(document.fullscreenElement)await document.exitFullscreen();}catch(e){} }});
