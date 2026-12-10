@@ -23,6 +23,39 @@ footer{padding:25px 0;display:flex;justify-content:space-between;gap:20px;color:
 @keyframes slowspin{to{transform:rotate(336deg)}}@keyframes marquee{to{transform:translateX(-50%)}}@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}.reveal{opacity:1;transform:none}}
 @media(max-width:850px){.hero{grid-template-columns:1fr;min-height:auto;padding-top:85px}.hero-art{min-height:390px}.orbit{width:min(65vw,390px)}.hero:after{display:none}.section-head{grid-template-columns:1fr;gap:22px}.manifesto{grid-template-columns:1fr;gap:35px}.manifesto-side{position:static;display:flex;align-items:end;gap:20px}.manifesto-side .big-no{font-size:100px}.manifesto-side p{max-width:170px}.capabilities{grid-template-columns:repeat(2,1fr)}.cap:nth-child(2){border-right:0}.cap:nth-child(-n+2){border-bottom:1px solid var(--rule)}}
 @media(max-width:620px){.topbar{height:70px}.menu-toggle{display:block}.nav{display:none;position:absolute;top:69px;left:0;right:0;padding:20px var(--pad) 25px;background:var(--ink);border-bottom:1px solid var(--rule);flex-direction:column;align-items:stretch;gap:20px}.nav.open{display:flex}.nav a{font-size:11px}.hero{padding-top:70px}.hero-art{min-height:310px}.hero-actions{gap:18px;flex-wrap:wrap}.work{grid-template-columns:36px 1fr 24px;gap:13px;padding:22px 0}.work p{grid-column:2;grid-row:2}.work .arrow{grid-column:3;grid-row:1}.work-mark{right:12%;font-size:70px}.cap{min-height:125px;padding:15px}.contact-bottom{display:block}.contact-links{margin-top:30px}footer{flex-wrap:wrap}.ticker{font-size:9px}}
+
+/* Image-led studio direction */
+.visual-reel{padding:0 var(--pad) clamp(75px,9vw,125px);max-width:calc(var(--max) + var(--pad)*2);margin:auto}
+.reel-frame{display:grid;grid-template-columns:1.15fr .85fr;min-height:420px;gap:10px;position:relative}
+.reel-main,.reel-side article,.project-visual{position:relative;overflow:hidden;background:#222}
+.reel-main img,.reel-side img,.project-visual img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .8s cubic-bezier(.2,.7,.2,1),filter .5s}
+.reel-main img{position:absolute;inset:0;filter:brightness(.7) saturate(.75)}
+.reel-main:hover img,.reel-side article:hover img,.project-card:hover .project-visual img{transform:scale(1.045);filter:brightness(.9) saturate(.95)}
+.reel-main:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#11110fdd,transparent 65%)}
+.reel-caption{position:absolute;z-index:2;left:clamp(22px,4vw,55px);bottom:clamp(22px,4vw,50px)}
+.reel-caption .eyebrow{margin-bottom:15px}.reel-caption h2{font-size:clamp(36px,6vw,78px);line-height:.85;letter-spacing:-.09em;margin:0;max-width:650px}
+.reel-side{display:grid;grid-template-rows:1fr 1fr;gap:10px;min-height:420px}
+.reel-side article{min-height:0}.reel-side img{position:absolute;inset:0;filter:brightness(.72) saturate(.72)}
+.reel-side article:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#11110fcc,transparent 70%)}
+.reel-side span{position:absolute;z-index:2;left:22px;bottom:20px;font:10px var(--mono);letter-spacing:.12em;text-transform:uppercase}
+.reel-note{display:flex;justify-content:space-between;gap:20px;padding-top:13px;color:#77766e;font:9px var(--mono);letter-spacing:.1em;text-transform:uppercase}
+.project-grid{display:grid;grid-template-columns:1fr 1fr;gap:52px 20px}
+.project-card{display:block;min-width:0}
+.project-card:nth-child(2n){margin-top:90px}
+.project-visual{aspect-ratio:1.38;position:relative;border:1px solid #ffffff10}
+.project-visual img{position:absolute;inset:0;filter:brightness(.78) saturate(.72)}
+.project-card:hover .project-visual img{filter:brightness(.96) saturate(.95)}
+.project-visual:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#0002,transparent 35%,#0005)}
+.project-count{position:absolute;z-index:2;top:17px;left:18px;font:9px var(--mono);letter-spacing:.12em;color:#fff}
+.project-open{position:absolute;z-index:2;right:17px;bottom:16px;width:38px;height:38px;border:1px solid #ffffff88;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:18px;transition:background .2s,color .2s}
+.project-card:hover .project-open{background:var(--acid);color:var(--ink);border-color:var(--acid)}
+.project-info{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:start;padding-top:17px}
+.project-info h3{font-size:clamp(24px,3.2vw,40px);letter-spacing:-.065em;margin:0;font-weight:600}
+.project-info p{font-size:11px;line-height:1.7;color:#929087;margin:7px 0 0;max-width:480px}
+.project-info .tag{align-self:start;white-space:nowrap}
+.image-disclaimer{margin-top:45px;border-top:1px solid var(--rule);padding-top:15px;font:9px/1.8 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:#77766e}
+@media(max-width:720px){.reel-frame{grid-template-columns:1fr;min-height:0}.reel-main{min-height:380px}.reel-side{grid-template-columns:1fr 1fr;grid-template-rows:170px;min-height:0}.project-grid{gap:35px 13px}.project-card:nth-child(2n){margin-top:45px}.project-info{grid-template-columns:1fr}.project-info .tag{justify-self:start}.reel-note{font-size:8px}}
+@media(max-width:480px){.reel-main{min-height:310px}.reel-side{grid-template-rows:130px}.project-grid{grid-template-columns:1fr}.project-card:nth-child(2n){margin-top:0}.project-visual{aspect-ratio:1.25}}
 </style>
 </head>
 <body>
@@ -44,14 +77,21 @@ footer{padding:25px 0;display:flex;justify-content:space-between;gap:20px;color:
 </div>
 </section>
 <div class="ticker"><div class="ticker-track"><span>Brand identity</span><b>✳</b><span>Art direction</span><b>✳</b><span>Digital experiences</span><b>✳</b><span>Packaging</span><b>✳</b><span>Visual systems</span><b>✳</b><span>Brand identity</span><b>✳</b><span>Art direction</span><b>✳</b><span>Digital experiences</span><b>✳</b><span>Packaging</span><b>✳</b><span>Visual systems</span><b>✳</b></div></div>
+<section class="visual-reel" aria-label="Visual reel">
+<div class="reel-frame">
+<div class="reel-main"><img src="https://images.unsplash.com/photo-1545235617-9465d2a55698?auto=format&fit=crop&w=1800&q=90" alt="Composición de diseño digital en pantalla" loading="lazy"><div class="reel-caption"><div class="eyebrow">Visual reel / 2026</div><h2>Ideas in motion.<br>Design with intent.</h2></div></div>
+<div class="reel-side"><article><img src="https://images.unsplash.com/photo-1634017839464-5c339ebe3cb4?auto=format&fit=crop&w=1000&q=85" alt="Composición gráfica experimental" loading="lazy"><span>01 — Graphic language</span></article><article><img src="https://images.unsplash.com/photo-1605648916361-9bc12ad6a569?auto=format&fit=crop&w=1000&q=85" alt="Detalle de objeto y materialidad" loading="lazy"><span>02 — Material & form</span></article></div>
+</div><div class="reel-note"><span>Art direction / Selected visual studies</span><span>Scroll to explore ↓</span></div>
+</section>
 <section class="section shell" id="work">
 <div class="section-head reveal"><div><div class="eyebrow">01 / Selected work</div><h2>Ideas made<br>visible<span style="color:var(--acid)">.</span></h2></div><p>Una selección de proyectos de branding, comunicación visual y diseño aplicado. Cada sistema parte de una idea y se construye para funcionar en el mundo real.</p></div>
-<div class="work-list">
-<a class="work reveal" href="https://www.behance.net/magnaxeon" target="_blank" rel="noreferrer"><span class="index">01</span><div><h3>Grafton Latam</h3><div class="work-tags"><span class="tag">Brand system</span><span class="tag">B2B</span></div></div><p>Comunicación visual y materiales de marca para servicios corporativos, talento y tecnología de RR.HH.</p><span class="arrow">↗</span><span class="work-mark">G.</span></a>
-<a class="work reveal" href="https://www.behance.net/magnaxeon" target="_blank" rel="noreferrer"><span class="index">02</span><div><h3>Extended / El Extendido</h3><div class="work-tags"><span class="tag">Digital identity</span><span class="tag">Web</span></div></div><p>Identidad y lenguaje visual para una marca con presencia digital y personalidad propia.</p><span class="arrow">↗</span><span class="work-mark">EX</span></a>
-<a class="work reveal" href="https://www.behance.net/magnaxeon" target="_blank" rel="noreferrer"><span class="index">03</span><div><h3>AmandaHR</h3><div class="work-tags"><span class="tag">HR tech</span><span class="tag">Visual communication</span></div></div><p>Diseño de comunicación y recursos visuales para una propuesta tecnológica vinculada a gestión de personas.</p><span class="arrow">↗</span><span class="work-mark">A.</span></a>
-<a class="work reveal" href="https://www.behance.net/magnaxeon" target="_blank" rel="noreferrer"><span class="index">04</span><div><h3>Packaging / Lafet</h3><div class="work-tags"><span class="tag">Packaging</span><span class="tag">Print</span></div></div><p>Diseño de envases y piezas impresas, explorando materialidad, producción y presencia en punto de venta.</p><span class="arrow">↗</span><span class="work-mark">L.</span></a>
+<div class="project-grid">
+<a class="project-card reveal" href="https://www.behance.net/magnaxeon" target="_blank" rel="noreferrer"><div class="project-visual"><img src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1500&q=85" alt="Espacio de trabajo creativo y dirección visual" loading="lazy"><span class="project-count">PROJECT 01 / BRAND SYSTEM</span><span class="project-open">↗</span></div><div class="project-info"><div><h3>Grafton Latam</h3><p>Comunicación visual, campañas y materiales de marca para servicios corporativos, talento y tecnología de RR.HH.</p></div><span class="tag">B2B / BRAND</span></div></a>
+<a class="project-card reveal" href="https://www.behance.net/magnaxeon" target="_blank" rel="noreferrer"><div class="project-visual"><img src="https://images.unsplash.com/photo-1558655146-9f40138edfeb?auto=format&fit=crop&w=1500&q=85" alt="Composición editorial y sistema gráfico" loading="lazy"><span class="project-count">PROJECT 02 / DIGITAL IDENTITY</span><span class="project-open">↗</span></div><div class="project-info"><div><h3>Extended / El Extendido</h3><p>Identidad y lenguaje visual para una marca con presencia digital y personalidad propia.</p></div><span class="tag">IDENTITY / WEB</span></div></a>
+<a class="project-card reveal" href="https://www.behance.net/magnaxeon" target="_blank" rel="noreferrer"><div class="project-visual"><img src="https://images.unsplash.com/photo-1551434678-e076c223a692?auto=format&fit=crop&w=1500&q=85" alt="Equipo colaborando en un entorno digital" loading="lazy"><span class="project-count">PROJECT 03 / HR TECH</span><span class="project-open">↗</span></div><div class="project-info"><div><h3>AmandaHR</h3><p>Diseño de comunicación y recursos visuales para una propuesta tecnológica vinculada a gestión de personas.</p></div><span class="tag">VISUAL COMMS</span></div></a>
+<a class="project-card reveal" href="https://www.behance.net/magnaxeon" target="_blank" rel="noreferrer"><div class="project-visual"><img src="https://images.unsplash.com/photo-1602143407151-7111542de6e8?auto=format&fit=crop&w=1500&q=85" alt="Producto y packaging fotografiados en estudio" loading="lazy"><span class="project-count">PROJECT 04 / PACKAGING</span><span class="project-open">↗</span></div><div class="project-info"><div><h3>Packaging / Lafet</h3><p>Diseño de envases y piezas impresas, explorando materialidad, producción y presencia en punto de venta.</p></div><span class="tag">OBJECT / PRINT</span></div></a>
 </div>
+<p class="image-disclaimer">Visual direction preview — imágenes de referencia temporales. Se reemplazarán por fotografías y piezas originales de cada proyecto antes de publicar.</p>
 </section>
 <section class="section shell" id="studio">
 <div class="manifesto">
