@@ -623,10 +623,37 @@ body:before{animation:scanlineTravel 9s linear infinite,consoleFlicker 13s steps
 @media(max-width:700px){.services-section{padding:76px 0}.services-heading{grid-template-columns:1fr;gap:20px}.services-heading>p{max-width:560px}.services-list{grid-template-columns:1fr}.service-item{min-height:160px}.quote-panel{padding:19px}.services-tabs{gap:6px}.service-tab{padding:10px 11px;font-size:8px}}
 @media(prefers-reduced-motion:reduce){.service-item,.service-tab,.service-add,.quote-submit{transition:none}}
 </style>
-</head><body>
-<header class="wrap top"><a class="brand" href="#" aria-label="Magnaxeon Design Studio"><img class="brand-symbol" src="/assets/logo-magnaxeon.svg?v=2" alt=""><span>MAGNAXEON<small>DESIGN STUDIO</small></span></a><button class="menu-toggle" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="site-navigation"><span></span><span></span><span></span></button><nav id="site-navigation" aria-label="Navegación principal"><a href="#instagram">Instagram</a><a href="#work">Proyectos</a><a href="#behance">Behance</a><a href="#services">Servicios</a><a href="#about">Perfil</a><a href="#contact">Contacto</a></nav></header>
+<style id="magnaxeon-creator-banner">
+.creator-banner{position:relative;isolation:isolate;overflow:hidden;background:#ffd000;color:#080808;border-bottom:1px solid #080808;padding:clamp(42px,6vw,78px) 0}
+.creator-banner:before{content:"";position:absolute;inset:0;z-index:-1;opacity:.14;background-image:linear-gradient(#080808 1px,transparent 1px),linear-gradient(90deg,#080808 1px,transparent 1px);background-size:34px 34px;mask-image:linear-gradient(90deg,#000,transparent 85%)}
+.creator-inner{width:min(1280px,calc(100% - 56px));margin:0 auto}
+.creator-kicker,.creator-eyebrow,.creator-terminal-top,.creator-terminal-foot,.creator-note{font:9px var(--mono);letter-spacing:.13em;text-transform:uppercase}
+.creator-kicker{display:flex;justify-content:space-between;gap:16px;border-bottom:1px solid rgba(8,8,8,.35);padding-bottom:13px}
+.creator-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(30px,7vw,100px);align-items:center;padding-top:clamp(28px,4vw,48px)}
+.creator-eyebrow{font-weight:700}
+.creator-copy h2{font-size:clamp(48px,7.5vw,94px);line-height:.86;letter-spacing:-.09em;margin:20px 0}
+.creator-copy h2 span{color:#fff;text-shadow:2px 2px 0 #080808,-1px -1px 0 #080808,1px -1px 0 #080808,-1px 1px 0 #080808}
+.creator-copy p{max-width:590px;font-size:13px;line-height:1.85;color:#24200b;margin:0}
+.creator-actions{display:flex;align-items:center;flex-wrap:wrap;gap:18px;margin-top:27px}
+.creator-cta{display:inline-flex;padding:15px 18px;background:#080808;color:#ffd000;border:1px solid #080808;font:700 10px var(--mono);letter-spacing:.08em;text-decoration:none;transition:.2s}
+.creator-cta:hover{background:#fff;color:#080808;transform:translateY(-2px)}
+.creator-note{font-size:8px}
+.creator-terminal{background:#080808;color:#f5f5f5;border:1px solid #080808;box-shadow:10px 10px 0 rgba(8,8,8,.18);padding:18px;min-width:0}
+.creator-terminal-top,.creator-terminal-foot{display:flex;justify-content:space-between;gap:12px;color:#aaa;font-size:8px}
+.creator-live-dot{color:#ffd000}
+.creator-terminal-logo{height:clamp(130px,18vw,210px);display:flex;align-items:center;justify-content:center;font-size:clamp(100px,15vw,180px);font-weight:950;letter-spacing:-.12em;line-height:1;color:#ffd000;text-shadow:5px 5px 0 #3b3100}
+.creator-terminal-logo span{font-size:.25em;align-self:center;margin:0 0 0 8px;text-shadow:none}
+.creator-stats{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid #393939;border-bottom:1px solid #393939;padding:15px 0;gap:10px}
+.creator-stats div{display:grid;gap:5px}
+.creator-stats strong{font:700 clamp(22px,3vw,34px) var(--mono);color:#ffd000}
+.creator-stats span{font:8px var(--mono);letter-spacing:.08em;color:#aaa}
+.creator-terminal-foot{padding-top:13px;font-size:7px}
+@media(max-width:760px){.creator-inner{width:calc(100% - 36px)}.creator-grid{grid-template-columns:1fr;gap:28px}.creator-terminal{max-width:560px}.creator-kicker{font-size:8px}.creator-copy h2{font-size:clamp(52px,14vw,78px)}}
+@media(max-width:420px){.creator-inner{width:calc(100% - 28px)}.creator-terminal{padding:13px}.creator-stats span{font-size:7px}.creator-terminal-foot{font-size:6px}}
+</style></head><body>
+<header class="wrap top"><a class="brand" href="#" aria-label="Magnaxeon Design Studio"><img class="brand-symbol" src="/assets/logo-magnaxeon.svg?v=2" alt=""><span>MAGNAXEON<small>DESIGN STUDIO</small></span></a><button class="menu-toggle" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="site-navigation"><span></span><span></span><span></span></button><nav id="site-navigation" aria-label="Navegación principal"><a href="#creator">Streamer</a><a href="#instagram">Instagram</a><a href="#work">Proyectos</a><a href="#behance">Behance</a><a href="#services">Servicios</a><a href="#about">Perfil</a><a href="#contact">Contacto</a></nav></header>
 <aside class="site-update-note" role="status" aria-label="Estado del portafolio"><span class="site-update-dot" aria-hidden="true"></span><span class="site-update-label">EN ACTUALIZACIÓN</span><span class="site-update-copy">Estamos incorporando proyectos, pantallas y contenido real. El portafolio sigue evolucionando.</span></aside>
-<main><section class="wrap hero"><div><div class="eyebrow">Brand & Visual Designer · Chile / Worldwide</div><h1>Ideas que<br>merecen verse<br><span>extraordinarias.</span></h1><p class="intro">Diseño identidades, experiencias digitales y comunicación visual para marcas que quieren <strong>destacar con claridad y personalidad.</strong> Estrategia, dirección de arte y ejecución en un mismo lugar.</p><div class="actions"><a class="cta" href="#work">Explorar proyectos ↗</a><a class="under" href="https://www.behance.net/magnaxeon" target="_blank" rel="noreferrer">Ver Behance ↗</a></div></div><div class="visual"><div class="orbit"></div><img class="hero-symbol" src="/assets/logo-magnaxeon.svg?v=2" alt="Símbolo original de Magnaxeon"><div class="vlabel"><span>Independent creative practice</span><span>Chile · Est. 2014</span></div></div></section>
+<main><section class="creator-banner" id="creator"><div class="creator-inner"><div class="creator-kicker">MAGNAXEON / CREATOR MODE <span>01—08 YEARS ONLINE</span></div><div class="creator-grid"><div class="creator-copy"><div class="creator-eyebrow">STREAMER · GAMER · CONTENT CREATOR</div><h2>8 años<br>jugando <span>en directo.</span></h2><p>Antes, durante y después del diseño, también hay una comunidad, partidas memorables y muchas horas frente al stream. Ocho años creando contenido en Twitch, compartiendo videojuegos, conversaciones y momentos con la comunidad.</p><div class="creator-actions"><a href="https://twitch.tv/magnaxeon" target="_blank" rel="noopener noreferrer" class="creator-cta">ENTRAR A MI CANAL DE TWITCH ↗</a><span class="creator-note">EN VIVO, VODS Y PRÓXIMAS PARTIDAS</span></div></div><div class="creator-terminal"><div class="creator-terminal-top"><span>PLAYER PROFILE / MAGNAXEON</span><span class="creator-live-dot">● CREATOR</span></div><div class="creator-terminal-logo">M<span>★</span></div><div class="creator-stats"><div><strong>08</strong><span>AÑOS EN TWITCH</span></div><div><strong>∞</strong><span>HORAS DE GAMEPLAY</span></div><div><strong>01</strong><span>COMUNIDAD</span></div></div><div class="creator-terminal-foot"><span>STATUS: ALWAYS READY</span><span>TWITCH.TV/MAGNAXEON</span></div></div></div></div></section><section class="wrap hero"><div><div class="eyebrow">Brand & Visual Designer · Chile / Worldwide</div><h1>Ideas que<br>merecen verse<br><span>extraordinarias.</span></h1><p class="intro">Diseño identidades, experiencias digitales y comunicación visual para marcas que quieren <strong>destacar con claridad y personalidad.</strong> Estrategia, dirección de arte y ejecución en un mismo lugar.</p><div class="actions"><a class="cta" href="#work">Explorar proyectos ↗</a><a class="under" href="https://www.behance.net/magnaxeon" target="_blank" rel="noreferrer">Ver Behance ↗</a></div></div><div class="visual"><div class="orbit"></div><img class="hero-symbol" src="/assets/logo-magnaxeon.svg?v=2" alt="Símbolo original de Magnaxeon"><div class="vlabel"><span>Independent creative practice</span><span>Chile · Est. 2014</span></div></div></section>
 <div class="ticker">BRANDING <b>✳</b> VISUAL DESIGN <b>✳</b> PACKAGING <b>✳</b> DIGITAL EXPERIENCES <b>✳</b> ART DIRECTION</div>
 <section class="wrap section" id="instagram">
 <div class="head"><div><div class="eyebrow">01 / Live from the studio</div><h2>Instagram<br>en movimiento.</h2></div><p>Ideas, procesos, nuevas identidades y piezas recientes. El pulso diario de MAGNAXEON DESIGN.</p></div>
@@ -661,7 +688,7 @@ body:before{animation:scanlineTravel 9s linear infinite,consoleFlicker 13s steps
    <button class="service-tab" type="button" data-service-filter="branding" aria-pressed="false">Branding</button>
    <button class="service-tab" type="button" data-service-filter="content" aria-pressed="false">Contenido</button>
    <button class="service-tab" type="button" data-service-filter="video" aria-pressed="false">Audiovisual</button>
-   <button class="service-tab" type="button" data-service-filter="streaming" aria-pressed="false">Streaming & Gaming</button>
+   
   </div>
   <div class="services-layout">
    <div class="services-list" id="servicesList">
@@ -692,14 +719,7 @@ body:before{animation:scanlineTravel 9s linear infinite,consoleFlicker 13s steps
     <article class="service-item" data-category="video" data-name="Pack de 4 videos cortos" data-price="160000"><div><span class="service-index">25 / EDICIÓN</span><h3>Pack de 4 videos cortos</h3><p>Edición de cuatro piezas verticales con material proporcionado por el cliente.</p></div><div class="service-pick"><strong>Desde $160.000</strong><button type="button" class="service-add" aria-label="Agregar Pack 4 videos">+</button></div></article>
     <article class="service-item" data-category="video" data-name="Pack de 8 videos cortos" data-price="300000"><div><span class="service-index">26 / EDICIÓN</span><h3>Pack de 8 videos cortos</h3><p>Edición de ocho piezas verticales para redes sociales.</p></div><div class="service-pick"><strong>Desde $300.000</strong><button type="button" class="service-add" aria-label="Agregar Pack 8 videos">+</button></div></article>
     <article class="service-item" data-category="video" data-name="Adaptación de contenido a formatos" data-price="35000"><div><span class="service-index">27 / EDICIÓN</span><h3>Adaptación a distintos formatos</h3><p>Adaptación de una pieza a otros tamaños y plataformas.</p></div><div class="service-pick"><strong>Desde $35.000</strong><button type="button" class="service-add" aria-label="Agregar Adaptación de formatos">+</button></div></article>
-    <article class="service-item" data-category="streaming" data-name="Overlay para streaming" data-price="65000"><div><span class="service-index">28 / STREAMING</span><h3>Overlay para streaming</h3><p>Diseño de overlay visual para OBS y plataformas de streaming.</p></div><div class="service-pick"><strong>Desde $65.000</strong><button type="button" class="service-add" aria-label="Agregar Overlay">+</button></div></article>
-    <article class="service-item" data-category="streaming" data-name="Pantalla Starting Soon / BRB / Ending" data-price="35000"><div><span class="service-index">29 / STREAMING</span><h3>Pantalla Starting Soon / BRB / Ending</h3><p>Pantalla individual para momentos clave de tu transmisión.</p></div><div class="service-pick"><strong>Desde $35.000</strong><button type="button" class="service-add" aria-label="Agregar Pantalla streaming">+</button></div></article>
-    <article class="service-item" data-category="streaming" data-name="Pack de 3 pantallas streaming" data-price="85000"><div><span class="service-index">30 / STREAMING</span><h3>Pack de 3 pantallas</h3><p>Set visual coordinado para inicio, pausa y cierre del stream.</p></div><div class="service-pick"><strong>Desde $85.000</strong><button type="button" class="service-add" aria-label="Agregar Pack de pantallas">+</button></div></article>
-    <article class="service-item" data-category="streaming" data-name="Paneles para Twitch" data-price="45000"><div><span class="service-index">31 / STREAMING</span><h3>Paneles para Twitch</h3><p>Diseño de paneles informativos adaptados a tu identidad.</p></div><div class="service-pick"><strong>Desde $45.000</strong><button type="button" class="service-add" aria-label="Agregar Paneles Twitch">+</button></div></article>
-    <article class="service-item" data-category="streaming" data-name="Pack visual para streamer" data-price="180000"><div><span class="service-index">32 / STREAMING</span><h3>Pack visual para streamer</h3><p>Conjunto de recursos gráficos para dar coherencia a tu canal.</p></div><div class="service-pick"><strong>Desde $180.000</strong><button type="button" class="service-add" aria-label="Agregar Pack visual streamer">+</button></div></article>
-    <article class="service-item" data-category="streaming" data-name="Identidad visual gamer completa" data-price="280000"><div><span class="service-index">33 / GAMING</span><h3>Identidad visual gamer</h3><p>Identidad y sistema gráfico para creadores de contenido gaming.</p></div><div class="service-pick"><strong>Desde $280.000</strong><button type="button" class="service-add" aria-label="Agregar Identidad gamer">+</button></div></article>
-    <article class="service-item" data-category="streaming" data-name="Miniatura gaming" data-price="30000"><div><span class="service-index">34 / GAMING</span><h3>Miniatura gaming</h3><p>Thumbnail para videos, directos o contenido de videojuegos.</p></div><div class="service-pick"><strong>Desde $30.000</strong><button type="button" class="service-add" aria-label="Agregar Miniatura gaming">+</button></div></article>
-    <article class="service-item" data-category="streaming" data-name="Edición de clips para redes" data-price="45000"><div><span class="service-index">35 / GAMING</span><h3>Edición de clips para redes</h3><p>Edición de clips de stream o gameplay a partir de grabaciones entregadas.</p></div><div class="service-pick"><strong>Desde $45.000</strong><button type="button" class="service-add" aria-label="Agregar Edición de clips">+</button></div></article>
+
    </div>
    <aside class="quote-panel" aria-live="polite">
     <div class="quote-top"><span class="service-index">PROJECT BUILDER / 01</span><span class="quote-live"><i></i> COTIZADOR</span></div>
@@ -906,7 +926,50 @@ body.amanda-dialog-open{overflow:hidden}
 (()=> {
  const list=document.getElementById('servicesList');if(!list)return;
  const cards=[...list.querySelectorAll('.service-item')],selected=new Map();
- const fmt=n=>'</html>+Number(n).toLocaleString('es-CL');
+ const fmt=n=>'
+ const total=document.getElementById('quoteTotal'),holder=document.getElementById('quoteSelected');
+ const render=()=>{
+  holder.replaceChildren();let sum=0;
+  if(!selected.size){const empty=document.createElement('p');empty.className='quote-empty';empty.textContent='Todavía no agregas servicios.';holder.append(empty)}
+  selected.forEach((qty,name)=>{
+   const card=cards.find(c=>c.dataset.name===name);if(!card)return;
+   const price=Number(card.dataset.price);sum+=price*qty;
+   const row=document.createElement('div');row.className='quote-line';
+   const info=document.createElement('div');const title=document.createElement('strong');title.textContent=name;const cost=document.createElement('small');cost.textContent='Desde '+fmt(price*qty);info.append(title,cost);
+   const controls=document.createElement('div');controls.className='quote-controls';
+   const minus=document.createElement('button');minus.type='button';minus.textContent='−';minus.setAttribute('aria-label','Quitar una unidad de '+name);
+   const count=document.createElement('span');count.textContent=qty;
+   const plus=document.createElement('button');plus.type='button';plus.textContent='+';plus.setAttribute('aria-label','Agregar una unidad de '+name);
+   minus.addEventListener('click',()=>{if(qty<=1)selected.delete(name);else selected.set(name,qty-1);sync()});
+   plus.addEventListener('click',()=>{selected.set(name,qty+1);sync()});
+   controls.append(minus,count,plus);row.append(info,controls);holder.append(row);
+  });
+  total.textContent=fmt(sum);
+ };
+ const sync=()=>{
+  cards.forEach(card=>{const active=selected.has(card.dataset.name);card.classList.toggle('is-selected',active);const b=card.querySelector('.service-add');b.textContent=active?'✓':'+';b.setAttribute('aria-label',(active?'Quitar ':'Agregar ')+card.dataset.name);b.setAttribute('aria-pressed',String(active))});
+  render();
+ };
+ cards.forEach(card=>card.querySelector('.service-add').addEventListener('click',()=>{const name=card.dataset.name;if(selected.has(name))selected.delete(name);else selected.set(name,1);sync()}));
+ const filterButtons=[...document.querySelectorAll('[data-service-filter]')];
+ const applyFilter=filter=>{
+  filterButtons.forEach(b=>{const active=b.dataset.serviceFilter===filter;b.classList.toggle('is-active',active);b.setAttribute('aria-pressed',String(active))});
+  cards.forEach(card=>{card.hidden=filter!=='all'&&card.dataset.category!==filter});
+ };
+ filterButtons.forEach(button=>button.addEventListener('click',()=>applyFilter(button.dataset.serviceFilter)));
+ applyFilter('all');
+ document.getElementById('quoteClear').addEventListener('click',()=>{selected.clear();sync()});
+ document.getElementById('quoteSend').addEventListener('click',()=>{
+  if(!selected.size){alert('Agrega al menos un servicio para preparar tu solicitud.');return}
+  const audience=document.getElementById('quoteAudience').value,brief=document.getElementById('quoteBrief').value.trim();
+  let sum=0;const lines=[...selected].map(([name,qty])=>{const card=cards.find(c=>c.dataset.name===name),sub=Number(card.dataset.price)*qty;sum+=sub;return '• '+name+' x'+qty+' — desde '+fmt(sub)});
+  const message='Hola Magnaxeon, quiero solicitar una cotización.\n\nTipo de cliente: '+audience+'\nServicios de interés:\n'+lines.join('\n')+'\n\nEstimación referencial: '+fmt(sum)+'\n\n'+(brief?'Detalles del proyecto: '+brief+'\n\n':'')+'Entiendo que el valor final se confirma según el alcance y entregables.\nForma de pago referencial: 50% para iniciar y 50% contra entrega.';
+  window.open('https://wa.me/56966335809?text='+encodeURIComponent(message),'_blank','noopener,noreferrer');
+ });
+ render();
+})();
+</script>
+</body></html>+Number(n).toLocaleString('es-CL');
  const total=document.getElementById('quoteTotal'),holder=document.getElementById('quoteSelected');
  const render=()=>{
   holder.replaceChildren();let sum=0;
