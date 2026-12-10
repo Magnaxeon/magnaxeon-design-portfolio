@@ -925,47 +925,53 @@ body.amanda-dialog-open{overflow:hidden}
 </style>
 <script id="amanda-project-popup-script">(()=>{const dialog=document.getElementById("amandaProjectDialog");if(!dialog)return;const open=()=>{if(!dialog.open){dialog.showModal();document.body.classList.add("amanda-dialog-open")}};const close=()=>{if(dialog.open)dialog.close();document.body.classList.remove("amanda-dialog-open")};document.querySelectorAll("[data-amanda-open]").forEach(b=>b.addEventListener("click",open));dialog.querySelectorAll("[data-amanda-close]").forEach(b=>b.addEventListener("click",close));dialog.addEventListener("click",e=>{if(e.target===dialog)close()});dialog.addEventListener("close",()=>document.body.classList.remove("amanda-dialog-open"))})();</script>
 <script id="magnaxeon-services-quote-script">
-(()=> {
- const list=document.getElementById('servicesList');if(!list)return;
- const cards=[...list.querySelectorAll('.service-item')],selected=new Map();
- const fmt=n=>'
+(()=>{
+ const list=document.getElementById("servicesList");
+ if(!list)return;
+ const cards=[...list.querySelectorAll(".service-item")];
+ const selected=new Map();
+ const total=document.getElementById("quoteTotal");
+ const holder=document.getElementById("quoteSelected");
+ const fmt=n=>"$"+Number(n||0).toLocaleString("es-CL");
  const render=()=>{
+  if(!holder||!total)return;
   holder.replaceChildren();let sum=0;
-  if(!selected.size){const empty=document.createElement('p');empty.className='quote-empty';empty.textContent='Todavía no agregas servicios.';holder.append(empty)}
+  if(!selected.size){const empty=document.createElement("p");empty.className="quote-empty";empty.textContent="Todavía no agregas servicios.";holder.append(empty)}
   selected.forEach((qty,name)=>{
    const card=cards.find(c=>c.dataset.name===name);if(!card)return;
-   const price=Number(card.dataset.price);sum+=price*qty;
-   const row=document.createElement('div');row.className='quote-line';
-   const info=document.createElement('div');const title=document.createElement('strong');title.textContent=name;const cost=document.createElement('small');cost.textContent='Desde '+fmt(price*qty);info.append(title,cost);
-   const controls=document.createElement('div');controls.className='quote-controls';
-   const minus=document.createElement('button');minus.type='button';minus.textContent='−';minus.setAttribute('aria-label','Quitar una unidad de '+name);
-   const count=document.createElement('span');count.textContent=qty;
-   const plus=document.createElement('button');plus.type='button';plus.textContent='+';plus.setAttribute('aria-label','Agregar una unidad de '+name);
-   minus.addEventListener('click',()=>{if(qty<=1)selected.delete(name);else selected.set(name,qty-1);sync()});
-   plus.addEventListener('click',()=>{selected.set(name,qty+1);sync()});
+   const price=Number(card.dataset.price)||0;sum+=price*qty;
+   const row=document.createElement("div");row.className="quote-line";
+   const info=document.createElement("div");const title=document.createElement("strong");title.textContent=name;const cost=document.createElement("small");cost.textContent="Desde "+fmt(price*qty);info.append(title,cost);
+   const controls=document.createElement("div");controls.className="quote-controls";
+   const minus=document.createElement("button");minus.type="button";minus.textContent="−";minus.setAttribute("aria-label","Quitar una unidad de "+name);
+   const count=document.createElement("span");count.textContent=qty;
+   const plus=document.createElement("button");plus.type="button";plus.textContent="+";plus.setAttribute("aria-label","Agregar una unidad de "+name);
+   minus.addEventListener("click",()=>{if(qty<=1)selected.delete(name);else selected.set(name,qty-1);sync()});
+   plus.addEventListener("click",()=>{selected.set(name,qty+1);sync()});
    controls.append(minus,count,plus);row.append(info,controls);holder.append(row);
   });
   total.textContent=fmt(sum);
  };
  const sync=()=>{
-  cards.forEach(card=>{const active=selected.has(card.dataset.name);card.classList.toggle('is-selected',active);const b=card.querySelector('.service-add');b.textContent=active?'✓':'+';b.setAttribute('aria-label',(active?'Quitar ':'Agregar ')+card.dataset.name);b.setAttribute('aria-pressed',String(active))});
+  cards.forEach(card=>{const active=selected.has(card.dataset.name);card.classList.toggle("is-selected",active);const button=card.querySelector(".service-add");if(button){button.textContent=active?"✓":"+";button.setAttribute("aria-label",(active?"Quitar ":"Agregar ")+card.dataset.name);button.setAttribute("aria-pressed",String(active))}});
   render();
  };
- cards.forEach(card=>card.querySelector('.service-add').addEventListener('click',()=>{const name=card.dataset.name;if(selected.has(name))selected.delete(name);else selected.set(name,1);sync()}));
- const filterButtons=[...document.querySelectorAll('[data-service-filter]')];
+ cards.forEach(card=>{const button=card.querySelector(".service-add");if(button)button.addEventListener("click",()=>{const name=card.dataset.name;if(!name)return;if(selected.has(name))selected.delete(name);else selected.set(name,1);sync()})});
+ const filterButtons=[...document.querySelectorAll("[data-service-filter]")];
  const applyFilter=filter=>{
-  filterButtons.forEach(b=>{const active=b.dataset.serviceFilter===filter;b.classList.toggle('is-active',active);b.setAttribute('aria-pressed',String(active))});
-  cards.forEach(card=>{card.hidden=filter!=='all'&&card.dataset.category!==filter});
+  filterButtons.forEach(button=>{const active=button.dataset.serviceFilter===filter;button.classList.toggle("is-active",active);button.setAttribute("aria-pressed",String(active))});
+  cards.forEach(card=>{card.hidden=filter!=="all"&&card.dataset.category!==filter});
  };
- filterButtons.forEach(button=>button.addEventListener('click',()=>applyFilter(button.dataset.serviceFilter)));
- applyFilter('all');
- document.getElementById('quoteClear').addEventListener('click',()=>{selected.clear();sync()});
- document.getElementById('quoteSend').addEventListener('click',()=>{
-  if(!selected.size){alert('Agrega al menos un servicio para preparar tu solicitud.');return}
-  const audience=document.getElementById('quoteAudience').value,brief=document.getElementById('quoteBrief').value.trim();
-  let sum=0;const lines=[...selected].map(([name,qty])=>{const card=cards.find(c=>c.dataset.name===name),sub=Number(card.dataset.price)*qty;sum+=sub;return '• '+name+' x'+qty+' — desde '+fmt(sub)});
-  const message='Hola Magnaxeon, quiero solicitar una cotización.\n\nTipo de cliente: '+audience+'\nServicios de interés:\n'+lines.join('\n')+'\n\nEstimación referencial: '+fmt(sum)+'\n\n'+(brief?'Detalles del proyecto: '+brief+'\n\n':'')+'Entiendo que el valor final se confirma según el alcance y entregables.\nForma de pago referencial: 50% para iniciar y 50% contra entrega.';
-  window.open('https://wa.me/56966335809?text='+encodeURIComponent(message),'_blank','noopener,noreferrer');
+ filterButtons.forEach(button=>button.addEventListener("click",()=>applyFilter(button.dataset.serviceFilter||"all")));
+ applyFilter("all");
+ const clear=document.getElementById("quoteClear");if(clear)clear.addEventListener("click",()=>{selected.clear();sync()});
+ const send=document.getElementById("quoteSend");if(send)send.addEventListener("click",()=>{
+  if(!selected.size){alert("Agrega al menos un servicio para preparar tu solicitud.");return}
+  const audience=document.getElementById("quoteAudience")?.value||"Particular";
+  const brief=document.getElementById("quoteBrief")?.value.trim()||"";
+  let sum=0;const items=[...selected].map(([name,qty])=>{const card=cards.find(c=>c.dataset.name===name);if(!card)return "";const subtotal=(Number(card.dataset.price)||0)*qty;sum+=subtotal;return "• "+name+" x"+qty+" — desde "+fmt(subtotal)}).filter(Boolean);
+  const message="Hola Magnaxeon, quiero solicitar una cotización.\n\nTipo de cliente: "+audience+"\nServicios de interés:\n"+items.join("\n")+"\n\nEstimación referencial: "+fmt(sum)+"\n\n"+(brief?"Detalles del proyecto: "+brief+"\n\n":"")+"Entiendo que el valor final se confirma según el alcance y entregables.\nForma de pago referencial: 50% para iniciar y 50% contra entrega.";
+  window.open("https://wa.me/56966335809?text="+encodeURIComponent(message),"_blank","noopener,noreferrer");
  });
  render();
 })();
