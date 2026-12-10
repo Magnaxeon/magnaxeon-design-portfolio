@@ -147,8 +147,17 @@ body.magna-emerging footer{--emerge-delay:420ms}
 .rpg-secret-screen{position:fixed;inset:0;z-index:10020;display:none;place-items:center;background:rgba(0,0,0,.97);padding:20px}
 .rpg-secret-screen.is-open{display:grid}
 .rpg-secret-panel{width:min(440px,100%);border:1px solid var(--yellow);background:#080808;padding:12px;box-shadow:0 0 55px rgba(255,208,0,.14);animation:photoReveal .65s steps(5,end)}
-.rpg-secret-panel img{display:block;width:100%;max-height:72vh;object-fit:contain}
+.rpg-photo-frame{position:relative;width:100%;isolation:isolate;overflow:hidden;background:#050505}
+.rpg-secret-panel .rpg-photo-frame img{display:block;width:100%;max-height:72vh;object-fit:contain;animation:magnaPhotoCorrupt 4.8s steps(1,end) infinite;filter:saturate(1.08) contrast(1.06)}
+.rpg-face-graffiti{position:absolute;z-index:2;left:2%;top:34%;width:96%;height:34%;overflow:visible;opacity:.9;mix-blend-mode:screen;transform:rotate(-11deg);animation:magnaGraffitiSignal 3.6s steps(1,end) infinite}
+.rpg-signal-noise{position:absolute;z-index:3;inset:0;pointer-events:none;opacity:.22;background:repeating-linear-gradient(0deg,transparent 0 3px,rgba(255,229,0,.16) 4px,transparent 5px);mix-blend-mode:screen;animation:magnaScanDrift .18s linear infinite}
+.rpg-photo-frame:after{content:"";position:absolute;z-index:4;inset:0;pointer-events:none;background:linear-gradient(90deg,transparent 0 43%,rgba(255,229,0,.2) 48%,transparent 54%);transform:translateX(-120%);animation:magnaSignalSweep 5.2s ease-in-out infinite}
 .rpg-secret-panel .rpg-close{display:block;margin-left:auto}
+@keyframes magnaPhotoCorrupt{0%,87%,100%{transform:none;filter:saturate(1.08) contrast(1.06)}88%{transform:translateX(3px);filter:hue-rotate(18deg) contrast(1.5) saturate(1.8)}89%{transform:translateX(-4px);filter:hue-rotate(-24deg) contrast(1.4)}90%{transform:translateX(1px);filter:brightness(1.18) contrast(1.3)}91%{transform:none;filter:saturate(1.08) contrast(1.06)}}
+@keyframes magnaGraffitiSignal{0%,18%,22%,61%,65%,100%{opacity:.88;transform:rotate(-11deg) translateX(0);filter:drop-shadow(0 0 5px #ffe500)}19%{opacity:.35;transform:rotate(-9deg) translateX(7px);filter:drop-shadow(3px 0 #00eaff) drop-shadow(-3px 0 #ff3158)}20%{opacity:1;transform:rotate(-12deg) translateX(-5px)}62%{opacity:.2;transform:rotate(-11deg) translateX(10px)}63%{opacity:1;transform:rotate(-10deg) translateX(-3px)}}
+@keyframes magnaScanDrift{to{background-position:0 5px}}
+@keyframes magnaSignalSweep{0%,55%{transform:translateX(-120%);opacity:0}63%{opacity:.9}78%,100%{transform:translateX(120%);opacity:0}}
+@media(prefers-reduced-motion:reduce){.rpg-secret-panel .rpg-photo-frame img,.rpg-face-graffiti,.rpg-signal-noise,.rpg-photo-frame:after{animation:none!important}}
 @media(max-width:620px){.rpg-card-top{align-items:flex-start}.rpg-card-facts{grid-template-columns:1fr}.rpg-entry-actions{grid-template-columns:1fr}.rpg-player-id{min-width:94px}.rpg-business-card{max-height:90vh;overflow:auto}}
 @media(prefers-reduced-motion:reduce){.rpg-singularity:before,.rpg-singularity:after,.rpg-pixel,.rpg-secret-panel{animation:none!important}}
 
@@ -745,7 +754,7 @@ body:before{animation:scanlineTravel 9s linear infinite,consoleFlicker 13s steps
  </section>
 </div>
 <div class="rpg-secret-screen" id="rpg-secret-screen" role="dialog" aria-modal="true" aria-label="Archivo secreto">
- <section class="rpg-secret-panel"><button class="rpg-close" type="button" data-secret-close>✕ CERRAR</button><img src="/assets/magna-easter-egg.webp" alt="Retrato de Magnaxeon con gorra negra y amarilla" decoding="async"><div class="rpg-photo-caption">IDENTIDAD CONFIRMADA · MAGNAXEON / REAL PLAYER</div></section>
+ <section class="rpg-secret-panel"><button class="rpg-close" type="button" data-secret-close>✕ CERRAR</button><div class="rpg-photo-frame"><img src="/assets/magna-easter-egg.webp" alt="Retrato de Magnaxeon con gorra negra y amarilla" decoding="async"><svg class="rpg-face-graffiti" viewBox="0 0 420 170" aria-hidden="true"><defs><filter id="neonSpray"><feGaussianBlur stdDeviation="2.8" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs><g fill="none" stroke="#ffe500" stroke-linecap="round" stroke-linejoin="round" filter="url(#neonSpray)"><path d="M18 112 L66 35 L88 95 L119 50 L142 119 L174 35 L205 107 L238 47 L268 115 L307 39 L340 103 L397 54" stroke-width="8"/><path d="M32 133 Q126 151 210 126 T386 120" stroke-width="5" stroke-dasharray="14 9"/><path d="M56 19 l18 -12 m260 128 l20 8" stroke-width="6"/></g><text x="210" y="96" text-anchor="middle" fill="#fff34a" stroke="#ffe500" stroke-width="1.5" paint-order="stroke" font-family="Impact,Arial Black,sans-serif" font-size="44" font-weight="900" letter-spacing="5" filter="url(#neonSpray)">MAGNAXEON</text></svg><div class="rpg-signal-noise" aria-hidden="true"></div></div><div class="rpg-photo-caption">IDENTIDAD CONFIRMADA · MAGNAXEON / REAL PLAYER</div></section>
 </div>
 <div class="rpg-singularity" id="rpg-singularity" aria-hidden="true"><div class="rpg-pixels"></div><div class="rpg-singularity-label">ENTERING CREATIVE UNIVERSE / MAGNAXEON</div></div>
 <div class="rpg-level" id="rpg-project" role="dialog" aria-modal="true" aria-labelledby="rpg-project-title">
