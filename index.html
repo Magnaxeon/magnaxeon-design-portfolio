@@ -557,8 +557,65 @@ body:before{animation:scanlineTravel 9s linear infinite,consoleFlicker 13s steps
  .footer-grid{height:120px!important}
 }
 </style>
+
+<style id="magnaxeon-services-quote">
+.services-section{padding:105px 0;border-bottom:1px solid var(--line);background:linear-gradient(180deg,#0b0c10 0%,#080808 100%)}
+.services-heading{display:grid;grid-template-columns:1fr .65fr;gap:6vw;align-items:end;margin-bottom:42px}
+.services-heading h2{font-size:clamp(48px,7vw,88px);line-height:.88;letter-spacing:-.09em;margin:18px 0 0}
+.services-heading h2 span{color:var(--yellow)}
+.services-heading>p{max-width:430px;color:#999;font-size:13px;line-height:1.9;margin:0 0 5px}
+.services-tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+.service-tab{border:1px solid #393939;background:#101114;color:#aaa;padding:11px 14px;font:9px var(--mono);letter-spacing:.1em;text-transform:uppercase;cursor:pointer;transition:.2s}
+.service-tab:hover,.service-tab.is-active{border-color:var(--yellow);color:var(--yellow);background:#1a1708}
+.services-layout{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(300px,.65fr);gap:24px;align-items:start}
+.services-list{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.service-item{min-height:190px;padding:20px;border:1px solid #2b2d32;background:linear-gradient(145deg,#111318,#0c0d10);display:flex;flex-direction:column;justify-content:space-between;gap:18px;transition:border-color .2s,transform .2s}
+.service-item:hover{border-color:#76630b;transform:translateY(-2px)}
+.service-item[hidden]{display:none!important}
+.service-index{font:9px var(--mono);letter-spacing:.14em;color:#a99542}
+.service-item h3{font-size:17px;letter-spacing:-.04em;margin:12px 0 8px}
+.service-item p{font-size:11px;line-height:1.7;color:#92949b;margin:0;max-width:360px}
+.service-pick{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.service-pick strong{font:11px var(--mono);color:var(--yellow)}
+.service-add{width:34px;height:34px;border:1px solid #5a4d14;background:#171506;color:var(--yellow);font-size:21px;line-height:1;cursor:pointer;transition:.2s}
+.service-add:hover{background:var(--yellow);color:#080808}
+.service-item.is-selected{border-color:var(--yellow);background:linear-gradient(145deg,#1a180d,#0c0d10)}
+.service-item.is-selected .service-add{background:var(--yellow);color:#080808}
+.quote-panel{position:sticky;top:22px;border:1px solid #5a4d14;background:linear-gradient(155deg,#17160e,#0c0d10 48%);padding:24px}
+.quote-top,.quote-selected-head{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.quote-live{font:8px var(--mono);letter-spacing:.13em;color:#a9a9a9}
+.quote-live i{display:inline-block;width:6px;height:6px;background:var(--yellow);border-radius:50%;margin-right:6px;box-shadow:0 0 10px #ffd00080}
+.quote-panel>h3{font-size:35px;letter-spacing:-.07em;margin:24px 0 5px}
+.quote-intro{font-size:11px;line-height:1.7;color:#999;margin:0 0 22px}
+.quote-label{display:block;font:9px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:#b6a45b;margin:18px 0 8px}
+.quote-panel select,.quote-panel textarea{width:100%;border:1px solid #393939;background:#090a0c;color:#eee;padding:12px;font:11px var(--sans);border-radius:0;outline:none}
+.quote-panel select:focus,.quote-panel textarea:focus{border-color:var(--yellow)}
+.quote-selected-head{font:9px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:#bbb;margin:22px 0 10px}
+.quote-selected-head button{border:0;background:none;color:#999;font:9px var(--mono);text-decoration:underline;cursor:pointer}
+.quote-selected{display:grid;gap:9px;max-height:230px;overflow:auto}
+.quote-empty{color:#777;font-size:11px;line-height:1.6}
+.quote-line{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:7px;align-items:center;border-bottom:1px solid #292929;padding-bottom:9px}
+.quote-line strong{display:block;font-size:10px;line-height:1.5;color:#eee;font-weight:600}
+.quote-line small{font:9px var(--mono);color:#a99542}
+.quote-controls{display:flex;align-items:center;gap:7px}
+.quote-controls button{width:25px;height:25px;border:1px solid #444;background:#101114;color:#eee;cursor:pointer}
+.quote-controls span{font:10px var(--mono);min-width:12px;text-align:center}
+.quote-total{display:flex;justify-content:space-between;align-items:end;gap:12px;margin-top:20px;padding-top:17px;border-top:1px solid #514713}
+.quote-total span{font:9px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:#aaa;max-width:110px;line-height:1.6}
+.quote-total strong{font:600 23px var(--mono);color:var(--yellow)}
+.quote-disclaimer,.quote-payment{font-size:9px;line-height:1.7;color:#888}
+.quote-submit{width:100%;display:flex;justify-content:space-between;align-items:center;margin-top:18px;padding:15px 16px;background:var(--yellow);color:#080808;border:1px solid var(--yellow);font:600 10px var(--mono);letter-spacing:.1em;text-transform:uppercase;cursor:pointer;transition:.2s}
+.quote-submit:hover{background:#fff;border-color:#fff}
+.quote-payment{margin:13px 0 0}
+.services-footnote{margin-top:28px;padding:20px 22px;border:1px solid #292929;background:#0c0d10}
+.services-footnote span{font:9px var(--mono);letter-spacing:.14em;color:var(--yellow)}
+.services-footnote p{font-size:10px;line-height:1.8;color:#92949b;margin:10px 0 0}
+@media(max-width:980px){.services-layout{grid-template-columns:1fr}.quote-panel{position:relative;top:auto}.services-list{grid-template-columns:1fr 1fr}}
+@media(max-width:700px){.services-section{padding:76px 0}.services-heading{grid-template-columns:1fr;gap:20px}.services-heading>p{max-width:560px}.services-list{grid-template-columns:1fr}.service-item{min-height:160px}.quote-panel{padding:19px}.services-tabs{gap:6px}.service-tab{padding:10px 11px;font-size:8px}}
+@media(prefers-reduced-motion:reduce){.service-item,.service-tab,.service-add,.quote-submit{transition:none}}
+</style>
 </head><body>
-<header class="wrap top"><a class="brand" href="#" aria-label="Magnaxeon Design Studio"><img class="brand-symbol" src="/assets/logo-magnaxeon.svg?v=2" alt=""><span>MAGNAXEON<small>DESIGN STUDIO</small></span></a><button class="menu-toggle" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="site-navigation"><span></span><span></span><span></span></button><nav id="site-navigation" aria-label="Navegación principal"><a href="#instagram">Instagram</a><a href="#work">Proyectos</a><a href="#behance">Behance</a><a href="#about">Perfil</a><a href="#contact">Contacto</a></nav></header>
+<header class="wrap top"><a class="brand" href="#" aria-label="Magnaxeon Design Studio"><img class="brand-symbol" src="/assets/logo-magnaxeon.svg?v=2" alt=""><span>MAGNAXEON<small>DESIGN STUDIO</small></span></a><button class="menu-toggle" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="site-navigation"><span></span><span></span><span></span></button><nav id="site-navigation" aria-label="Navegación principal"><a href="#instagram">Instagram</a><a href="#work">Proyectos</a><a href="#behance">Behance</a><a href="#services">Servicios</a><a href="#about">Perfil</a><a href="#contact">Contacto</a></nav></header>
 <aside class="site-update-note" role="status" aria-label="Estado del portafolio"><span class="site-update-dot" aria-hidden="true"></span><span class="site-update-label">EN ACTUALIZACIÓN</span><span class="site-update-copy">Estamos incorporando proyectos, pantallas y contenido real. El portafolio sigue evolucionando.</span></aside>
 <main><section class="wrap hero"><div><div class="eyebrow">Brand & Visual Designer · Chile / Worldwide</div><h1>Ideas que<br>merecen verse<br><span>extraordinarias.</span></h1><p class="intro">Diseño identidades, experiencias digitales y comunicación visual para marcas que quieren <strong>destacar con claridad y personalidad.</strong> Estrategia, dirección de arte y ejecución en un mismo lugar.</p><div class="actions"><a class="cta" href="#work">Explorar proyectos ↗</a><a class="under" href="https://www.behance.net/magnaxeon" target="_blank" rel="noreferrer">Ver Behance ↗</a></div></div><div class="visual"><div class="orbit"></div><img class="hero-symbol" src="/assets/logo-magnaxeon.svg?v=2" alt="Símbolo original de Magnaxeon"><div class="vlabel"><span>Independent creative practice</span><span>Chile · Est. 2014</span></div></div></section>
 <div class="ticker">BRANDING <b>✳</b> VISUAL DESIGN <b>✳</b> PACKAGING <b>✳</b> DIGITAL EXPERIENCES <b>✳</b> ART DIRECTION</div>
@@ -583,6 +640,76 @@ body:before{animation:scanlineTravel 9s linear infinite,consoleFlicker 13s steps
 <p class="feed-note">La integración de proyectos de Behance se habilitará con los enlaces de cada caso o mediante una conexión API compatible.</p>
 </section>
 <section class="wrap section" id="about"><div class="head"><div><div class="eyebrow">05 / About</div><h2>Diseño con<br>dirección.</h2></div></div><div class="about"><p>Soy diseñador gráfico profesional con más de <strong>7 años de experiencia</strong> desarrollando branding, marketing y comunicación visual. Combino pensamiento estratégico con oficio y atención al detalle para construir marcas consistentes, funcionales y memorables.</p><div class="skills"><span class="skill">Brand identity</span><span class="skill">Art direction</span><span class="skill">Packaging</span><span class="skill">Digital design</span><span class="skill">Marketing design</span><span class="skill">Motion & video</span><span class="skill">Adobe Creative Cloud</span><span class="skill">Figma</span><span class="skill">Canva Pro</span><span class="skill">AI-assisted workflow</span></div></div></section>
+
+<section class="services-section" id="services">
+ <div class="wrap">
+  <div class="services-heading">
+   <div><div class="eyebrow">MAGNAXEON / SERVICES 2026</div><h2>Diseño que<br><span>mueve ideas.</span></h2></div>
+   <p>Branding, contenido y diseño digital para empresas, Pymes, emprendedores y creadores. Explora los servicios y arma una primera estimación de tu proyecto.</p>
+  </div>
+  <div class="services-tabs" role="tablist" aria-label="Categorías de servicios">
+   <button class="service-tab is-active" type="button" data-service-filter="all" aria-pressed="true">Todos</button>
+   <button class="service-tab" type="button" data-service-filter="branding" aria-pressed="false">Branding</button>
+   <button class="service-tab" type="button" data-service-filter="content" aria-pressed="false">Contenido</button>
+   <button class="service-tab" type="button" data-service-filter="video" aria-pressed="false">Audiovisual</button>
+   <button class="service-tab" type="button" data-service-filter="streaming" aria-pressed="false">Streaming & Gaming</button>
+  </div>
+  <div class="services-layout">
+   <div class="services-list" id="servicesList">
+    <article class="service-item" data-category="branding" data-name="Diseño de logotipo" data-price="150000"><div><span class="service-index">01 / BRANDING</span><h3>Diseño de logotipo</h3><p>Un identificador visual diseñado para darle personalidad y reconocimiento a tu marca.</p></div><div class="service-pick"><strong>Desde $150.000</strong><button type="button" class="service-add" aria-label="Agregar Diseño de logotipo">+</button></div></article>
+    <article class="service-item" data-category="branding" data-name="Identidad visual esencial" data-price="280000"><div><span class="service-index">02 / BRANDING</span><h3>Identidad visual esencial</h3><p>Logotipo, paleta, tipografías y aplicaciones clave para comenzar a comunicar con coherencia.</p></div><div class="service-pick"><strong>Desde $280.000</strong><button type="button" class="service-add" aria-label="Agregar Identidad visual esencial">+</button></div></article>
+    <article class="service-item" data-category="branding" data-name="Identidad visual completa" data-price="420000"><div><span class="service-index">03 / BRANDING</span><h3>Identidad visual completa</h3><p>Sistema visual, lineamientos y aplicaciones para construir una marca consistente.</p></div><div class="service-pick"><strong>Desde $420.000</strong><button type="button" class="service-add" aria-label="Agregar Identidad visual completa">+</button></div></article>
+    <article class="service-item" data-category="branding" data-name="Rebranding" data-price="220000"><div><span class="service-index">04 / BRANDING</span><h3>Rebranding</h3><p>Actualización estratégica y visual de una identidad existente.</p></div><div class="service-pick"><strong>Desde $220.000</strong><button type="button" class="service-add" aria-label="Agregar Rebranding">+</button></div></article>
+    <article class="service-item" data-category="branding" data-name="Manual de marca" data-price="180000"><div><span class="service-index">05 / BRANDING</span><h3>Manual de marca</h3><p>Reglas de uso, recursos gráficos y criterios para mantener la identidad consistente.</p></div><div class="service-pick"><strong>Desde $180.000</strong><button type="button" class="service-add" aria-label="Agregar Manual de marca">+</button></div></article>
+    <article class="service-item" data-category="branding" data-name="Naming" data-price="120000"><div><span class="service-index">06 / BRANDING</span><h3>Naming</h3><p>Exploración y propuesta de nombres para marcas, productos o proyectos.</p></div><div class="service-pick"><strong>Desde $120.000</strong><button type="button" class="service-add" aria-label="Agregar Naming">+</button></div></article>
+    <article class="service-item" data-category="branding" data-name="Papelería corporativa" data-price="35000"><div><span class="service-index">07 / DISEÑO CORPORATIVO</span><h3>Papelería corporativa</h3><p>Piezas como tarjetas, hojas membretadas, firmas y carpetas institucionales.</p></div><div class="service-pick"><strong>Desde $35.000</strong><button type="button" class="service-add" aria-label="Agregar Papelería corporativa">+</button></div></article>
+    <article class="service-item" data-category="branding" data-name="Presentación corporativa (hasta 20 slides)" data-price="180000"><div><span class="service-index">08 / DISEÑO CORPORATIVO</span><h3>Presentación corporativa</h3><p>Hasta 20 diapositivas. Diseño de narrativa visual, jerarquía y sistema gráfico.</p></div><div class="service-pick"><strong>Desde $180.000</strong><button type="button" class="service-add" aria-label="Agregar Presentación corporativa">+</button></div></article>
+    <article class="service-item" data-category="branding" data-name="Brochure de 10 páginas" data-price="180000"><div><span class="service-index">09 / EDITORIAL</span><h3>Brochure de 10 páginas</h3><p>Diseño editorial y diagramación de material comercial o institucional.</p></div><div class="service-pick"><strong>Desde $180.000</strong><button type="button" class="service-add" aria-label="Agregar Brochure">+</button></div></article>
+    <article class="service-item" data-category="branding" data-name="Packaging baja complejidad" data-price="90000"><div><span class="service-index">10 / PACKAGING</span><h3>Packaging · baja complejidad</h3><p>Diseño gráfico de envases y etiquetas de estructura simple.</p></div><div class="service-pick"><strong>Desde $90.000</strong><button type="button" class="service-add" aria-label="Agregar Packaging baja complejidad">+</button></div></article>
+    <article class="service-item" data-category="branding" data-name="Packaging mediana complejidad" data-price="150000"><div><span class="service-index">11 / PACKAGING</span><h3>Packaging · mediana complejidad</h3><p>Diseño de envases con más componentes, caras o adaptaciones.</p></div><div class="service-pick"><strong>Desde $150.000</strong><button type="button" class="service-add" aria-label="Agregar Packaging mediana complejidad">+</button></div></article>
+    <article class="service-item" data-category="branding" data-name="Packaging alta complejidad" data-price="250000"><div><span class="service-index">12 / PACKAGING</span><h3>Packaging · alta complejidad</h3><p>Proyectos especiales, estructuras complejas o múltiples adaptaciones.</p></div><div class="service-pick"><strong>Desde $250.000</strong><button type="button" class="service-add" aria-label="Agregar Packaging alta complejidad">+</button></div></article>
+    <article class="service-item" data-category="content" data-name="Diseño de publicación individual" data-price="25000"><div><span class="service-index">13 / CONTENIDO</span><h3>Publicación para redes</h3><p>Diseño de una pieza gráfica para redes sociales.</p></div><div class="service-pick"><strong>Desde $25.000</strong><button type="button" class="service-add" aria-label="Agregar Publicación para redes">+</button></div></article>
+    <article class="service-item" data-category="content" data-name="Carrusel para Instagram" data-price="45000"><div><span class="service-index">14 / CONTENIDO</span><h3>Carrusel para Instagram</h3><p>Diseño de carrusel con jerarquía visual y continuidad entre láminas.</p></div><div class="service-pick"><strong>Desde $45.000</strong><button type="button" class="service-add" aria-label="Agregar Carrusel">+</button></div></article>
+    <article class="service-item" data-category="content" data-name="Pack de 5 publicaciones" data-price="110000"><div><span class="service-index">15 / CONTENIDO</span><h3>Pack de 5 publicaciones</h3><p>Set de piezas gráficas coordinadas para mantener consistencia visual.</p></div><div class="service-pick"><strong>Desde $110.000</strong><button type="button" class="service-add" aria-label="Agregar Pack de 5 publicaciones">+</button></div></article>
+    <article class="service-item" data-category="content" data-name="Pack de 10 publicaciones" data-price="200000"><div><span class="service-index">16 / CONTENIDO</span><h3>Pack de 10 publicaciones</h3><p>Contenido gráfico para una campaña o calendario de publicaciones.</p></div><div class="service-pick"><strong>Desde $200.000</strong><button type="button" class="service-add" aria-label="Agregar Pack de 10 publicaciones">+</button></div></article>
+    <article class="service-item" data-category="content" data-name="Campaña gráfica de 5 piezas" data-price="120000"><div><span class="service-index">17 / MARKETING</span><h3>Campaña gráfica · 5 piezas</h3><p>Concepto visual y desarrollo de cinco adaptaciones gráficas.</p></div><div class="service-pick"><strong>Desde $120.000</strong><button type="button" class="service-add" aria-label="Agregar Campaña gráfica">+</button></div></article>
+    <article class="service-item" data-category="content" data-name="Campaña gráfica + video" data-price="220000"><div><span class="service-index">18 / MARKETING</span><h3>Campaña gráfica + video</h3><p>Kit de campaña con piezas gráficas y una pieza audiovisual editada.</p></div><div class="service-pick"><strong>Desde $220.000</strong><button type="button" class="service-add" aria-label="Agregar Campaña gráfica más video">+</button></div></article>
+    <article class="service-item" data-category="content" data-name="Diseño de newsletter" data-price="35000"><div><span class="service-index">19 / CONTENIDO</span><h3>Diseño de newsletter</h3><p>Diseño visual de mailing o newsletter a partir de contenido entregado.</p></div><div class="service-pick"><strong>Desde $35.000</strong><button type="button" class="service-add" aria-label="Agregar Newsletter">+</button></div></article>
+    <article class="service-item" data-category="content" data-name="Plan mensual de contenido" data-price="280000"><div><span class="service-index">20 / PLANES MENSUALES</span><h3>Plan mensual de contenido</h3><p>Planificación visual, diseño gráfico y edición audiovisual. Volumen y formatos se definen en la cotización.</p></div><div class="service-pick"><strong>Desde $280.000</strong><button type="button" class="service-add" aria-label="Agregar Plan mensual de contenido">+</button></div></article>
+    <article class="service-item" data-category="video" data-name="Edición de Reel / Short" data-price="45000"><div><span class="service-index">21 / EDICIÓN</span><h3>Edición de Reel / Short</h3><p>Edición de video vertical a partir de material entregado por el cliente.</p></div><div class="service-pick"><strong>Desde $45.000</strong><button type="button" class="service-add" aria-label="Agregar Edición de Reel">+</button></div></article>
+    <article class="service-item" data-category="video" data-name="Reel con subtítulos y motion graphics" data-price="70000"><div><span class="service-index">22 / EDICIÓN</span><h3>Reel + subtítulos + motion</h3><p>Edición con subtítulos, recursos gráficos y animación ligera.</p></div><div class="service-pick"><strong>Desde $70.000</strong><button type="button" class="service-add" aria-label="Agregar Reel con motion">+</button></div></article>
+    <article class="service-item" data-category="video" data-name="Edición de video YouTube" data-price="100000"><div><span class="service-index">23 / EDICIÓN</span><h3>Edición de video YouTube</h3><p>Montaje, ritmo y limpieza de material audiovisual entregado.</p></div><div class="service-pick"><strong>Desde $100.000</strong><button type="button" class="service-add" aria-label="Agregar Edición YouTube">+</button></div></article>
+    <article class="service-item" data-category="video" data-name="Miniatura YouTube" data-price="30000"><div><span class="service-index">24 / DISEÑO AUDIOVISUAL</span><h3>Miniatura YouTube</h3><p>Diseño de thumbnail para destacar el contenido y mejorar su lectura.</p></div><div class="service-pick"><strong>Desde $30.000</strong><button type="button" class="service-add" aria-label="Agregar Miniatura YouTube">+</button></div></article>
+    <article class="service-item" data-category="video" data-name="Pack de 4 videos cortos" data-price="160000"><div><span class="service-index">25 / EDICIÓN</span><h3>Pack de 4 videos cortos</h3><p>Edición de cuatro piezas verticales con material proporcionado por el cliente.</p></div><div class="service-pick"><strong>Desde $160.000</strong><button type="button" class="service-add" aria-label="Agregar Pack 4 videos">+</button></div></article>
+    <article class="service-item" data-category="video" data-name="Pack de 8 videos cortos" data-price="300000"><div><span class="service-index">26 / EDICIÓN</span><h3>Pack de 8 videos cortos</h3><p>Edición de ocho piezas verticales para redes sociales.</p></div><div class="service-pick"><strong>Desde $300.000</strong><button type="button" class="service-add" aria-label="Agregar Pack 8 videos">+</button></div></article>
+    <article class="service-item" data-category="video" data-name="Adaptación de contenido a formatos" data-price="35000"><div><span class="service-index">27 / EDICIÓN</span><h3>Adaptación a distintos formatos</h3><p>Adaptación de una pieza a otros tamaños y plataformas.</p></div><div class="service-pick"><strong>Desde $35.000</strong><button type="button" class="service-add" aria-label="Agregar Adaptación de formatos">+</button></div></article>
+    <article class="service-item" data-category="streaming" data-name="Overlay para streaming" data-price="65000"><div><span class="service-index">28 / STREAMING</span><h3>Overlay para streaming</h3><p>Diseño de overlay visual para OBS y plataformas de streaming.</p></div><div class="service-pick"><strong>Desde $65.000</strong><button type="button" class="service-add" aria-label="Agregar Overlay">+</button></div></article>
+    <article class="service-item" data-category="streaming" data-name="Pantalla Starting Soon / BRB / Ending" data-price="35000"><div><span class="service-index">29 / STREAMING</span><h3>Pantalla Starting Soon / BRB / Ending</h3><p>Pantalla individual para momentos clave de tu transmisión.</p></div><div class="service-pick"><strong>Desde $35.000</strong><button type="button" class="service-add" aria-label="Agregar Pantalla streaming">+</button></div></article>
+    <article class="service-item" data-category="streaming" data-name="Pack de 3 pantallas streaming" data-price="85000"><div><span class="service-index">30 / STREAMING</span><h3>Pack de 3 pantallas</h3><p>Set visual coordinado para inicio, pausa y cierre del stream.</p></div><div class="service-pick"><strong>Desde $85.000</strong><button type="button" class="service-add" aria-label="Agregar Pack de pantallas">+</button></div></article>
+    <article class="service-item" data-category="streaming" data-name="Paneles para Twitch" data-price="45000"><div><span class="service-index">31 / STREAMING</span><h3>Paneles para Twitch</h3><p>Diseño de paneles informativos adaptados a tu identidad.</p></div><div class="service-pick"><strong>Desde $45.000</strong><button type="button" class="service-add" aria-label="Agregar Paneles Twitch">+</button></div></article>
+    <article class="service-item" data-category="streaming" data-name="Pack visual para streamer" data-price="180000"><div><span class="service-index">32 / STREAMING</span><h3>Pack visual para streamer</h3><p>Conjunto de recursos gráficos para dar coherencia a tu canal.</p></div><div class="service-pick"><strong>Desde $180.000</strong><button type="button" class="service-add" aria-label="Agregar Pack visual streamer">+</button></div></article>
+    <article class="service-item" data-category="streaming" data-name="Identidad visual gamer completa" data-price="280000"><div><span class="service-index">33 / GAMING</span><h3>Identidad visual gamer</h3><p>Identidad y sistema gráfico para creadores de contenido gaming.</p></div><div class="service-pick"><strong>Desde $280.000</strong><button type="button" class="service-add" aria-label="Agregar Identidad gamer">+</button></div></article>
+    <article class="service-item" data-category="streaming" data-name="Miniatura gaming" data-price="30000"><div><span class="service-index">34 / GAMING</span><h3>Miniatura gaming</h3><p>Thumbnail para videos, directos o contenido de videojuegos.</p></div><div class="service-pick"><strong>Desde $30.000</strong><button type="button" class="service-add" aria-label="Agregar Miniatura gaming">+</button></div></article>
+    <article class="service-item" data-category="streaming" data-name="Edición de clips para redes" data-price="45000"><div><span class="service-index">35 / GAMING</span><h3>Edición de clips para redes</h3><p>Edición de clips de stream o gameplay a partir de grabaciones entregadas.</p></div><div class="service-pick"><strong>Desde $45.000</strong><button type="button" class="service-add" aria-label="Agregar Edición de clips">+</button></div></article>
+   </div>
+   <aside class="quote-panel" aria-live="polite">
+    <div class="quote-top"><span class="service-index">PROJECT BUILDER / 01</span><span class="quote-live"><i></i> COTIZADOR</span></div>
+    <h3>Tu proyecto.</h3><p class="quote-intro">Agrega los servicios que te interesan y prepara tu solicitud.</p>
+    <label class="quote-label" for="quoteAudience">Soy</label>
+    <select id="quoteAudience"><option>Empresa</option><option>Pyme</option><option>Emprendedor/a</option><option>Creador/a de contenido</option></select>
+    <div class="quote-selected-head"><span>Servicios seleccionados</span><button type="button" id="quoteClear">Limpiar</button></div>
+    <div id="quoteSelected" class="quote-selected"><p class="quote-empty">Todavía no agregas servicios.</p></div>
+    <div class="quote-total"><span>Estimación referencial</span><strong id="quoteTotal">$0</strong></div>
+    <p class="quote-disclaimer">Valores desde. El presupuesto final se confirma según alcance, complejidad, formatos, material disponible y entregables.</p>
+    <label class="quote-label" for="quoteBrief">Cuéntame brevemente sobre tu proyecto (opcional)</label>
+    <textarea id="quoteBrief" rows="3" placeholder="¿Qué necesitas diseñar o comunicar?"></textarea>
+    <button class="quote-submit" type="button" id="quoteSend">Solicitar cotización <span aria-hidden="true">↗</span></button>
+    <p class="quote-payment">Forma de pago: 50% para iniciar y 50% contra entrega. Proyectos de mayor alcance pueden cotizarse por etapas.</p>
+   </aside>
+  </div>
+  <div class="services-footnote"><span>NOTA / PRODUCCIÓN AUDIOVISUAL</span><p>Los servicios audiovisuales consideran edición de material entregado por el cliente. No incluyen grabación presencial ni producción en terreno.</p><p>Los planes mensuales contemplan diseño, planificación visual y edición audiovisual. La cantidad de piezas, formatos y calendario se acuerdan en cada cotización. No incluyen community management ni inversión publicitaria.</p></div>
+ </div>
+</section>
 <section class="contact" id="contact"><div class="wrap"><div class="eyebrow">Have a project in mind?</div><h2>Hagamos que<br>se vea increíble.</h2><div class="contactrow"><p>Disponible para proyectos freelance, colaboraciones y oportunidades como Brand & Visual Designer.</p><div><a class="whatsapp-cta" href="https://wa.me/56966335809?text=Hola%20Magnaxeon%2C%20quiero%20conversar%20sobre%20un%20proyecto." target="_blank" rel="noopener noreferrer" aria-label="Escríbeme directamente por WhatsApp"><span class="wa-kicker">CANAL DIRECTO · RESPUESTA RÁPIDA</span><span class="wa-label">Hablemos por WhatsApp <span aria-hidden="true">↗</span></span><span class="wa-sub">Cuéntame qué tienes en mente y lo hacemos realidad.</span></a><a class="contact-email" href="mailto:magnaxeon@gmail.com">O si prefieres, escríbeme por correo ↗</a><div class="social"><a href="https://www.behance.net/magnaxeon" target="_blank" rel="noreferrer">Behance ↗</a><a href="https://www.instagram.com/magnaxeondesign/" target="_blank" rel="noreferrer">Instagram ↗</a><a href="https://www.linkedin.com/in/magnaxeon/" target="_blank" rel="noreferrer">LinkedIn ↗</a></div></div></div></div></section></main>
 <footer class="footer">
 <div class="footer-seal" aria-hidden="true"><img src="/assets/logo-magnaxeon.svg?v=2" alt=""></div>
@@ -765,4 +892,50 @@ body.amanda-dialog-open{overflow:hidden}
 @media(max-width:520px){.amanda-more-button{font-size:9px;max-width:100%;line-height:1.7}.amanda-dialog{max-height:90dvh}.amanda-dialog-inner{padding:16px}.amanda-dialog .amanda-info-grid{grid-template-columns:1fr 1fr}.amanda-dialog .amanda-info-item{min-height:110px;padding:10px}.amanda-dialog .amanda-info-item span{font-size:9px}}
 @media(max-width:360px){.amanda-dialog .amanda-info-grid{grid-template-columns:1fr}.amanda-dialog .amanda-info-item{min-height:0}}
 </style>
-<script id="amanda-project-popup-script">(()=>{const dialog=document.getElementById("amandaProjectDialog");if(!dialog)return;const open=()=>{if(!dialog.open){dialog.showModal();document.body.classList.add("amanda-dialog-open")}};const close=()=>{if(dialog.open)dialog.close();document.body.classList.remove("amanda-dialog-open")};document.querySelectorAll("[data-amanda-open]").forEach(b=>b.addEventListener("click",open));dialog.querySelectorAll("[data-amanda-close]").forEach(b=>b.addEventListener("click",close));dialog.addEventListener("click",e=>{if(e.target===dialog)close()});dialog.addEventListener("close",()=>document.body.classList.remove("amanda-dialog-open"))})();</script></body></html>
+<script id="amanda-project-popup-script">(()=>{const dialog=document.getElementById("amandaProjectDialog");if(!dialog)return;const open=()=>{if(!dialog.open){dialog.showModal();document.body.classList.add("amanda-dialog-open")}};const close=()=>{if(dialog.open)dialog.close();document.body.classList.remove("amanda-dialog-open")};document.querySelectorAll("[data-amanda-open]").forEach(b=>b.addEventListener("click",open));dialog.querySelectorAll("[data-amanda-close]").forEach(b=>b.addEventListener("click",close));dialog.addEventListener("click",e=>{if(e.target===dialog)close()});dialog.addEventListener("close",()=>document.body.classList.remove("amanda-dialog-open"))})();</script>
+<script id="magnaxeon-services-quote-script">
+(()=> {
+ const list=document.getElementById('servicesList');if(!list)return;
+ const cards=[...list.querySelectorAll('.service-item')],selected=new Map();
+ const fmt=n=>'</html>+Number(n).toLocaleString('es-CL');
+ const total=document.getElementById('quoteTotal'),holder=document.getElementById('quoteSelected');
+ const render=()=>{
+  holder.replaceChildren();let sum=0;
+  if(!selected.size){const empty=document.createElement('p');empty.className='quote-empty';empty.textContent='Todavía no agregas servicios.';holder.append(empty)}
+  selected.forEach((qty,name)=>{
+   const card=cards.find(c=>c.dataset.name===name);if(!card)return;
+   const price=Number(card.dataset.price);sum+=price*qty;
+   const row=document.createElement('div');row.className='quote-line';
+   const info=document.createElement('div');const title=document.createElement('strong');title.textContent=name;const cost=document.createElement('small');cost.textContent='Desde '+fmt(price*qty);info.append(title,cost);
+   const controls=document.createElement('div');controls.className='quote-controls';
+   const minus=document.createElement('button');minus.type='button';minus.textContent='−';minus.setAttribute('aria-label','Quitar una unidad de '+name);
+   const count=document.createElement('span');count.textContent=qty;
+   const plus=document.createElement('button');plus.type='button';plus.textContent='+';plus.setAttribute('aria-label','Agregar una unidad de '+name);
+   minus.addEventListener('click',()=>{if(qty<=1)selected.delete(name);else selected.set(name,qty-1);sync()});
+   plus.addEventListener('click',()=>{selected.set(name,qty+1);sync()});
+   controls.append(minus,count,plus);row.append(info,controls);holder.append(row);
+  });
+  total.textContent=fmt(sum);
+ };
+ const sync=()=>{
+  cards.forEach(card=>{const active=selected.has(card.dataset.name);card.classList.toggle('is-selected',active);const b=card.querySelector('.service-add');b.textContent=active?'✓':'+';b.setAttribute('aria-label',(active?'Quitar ':'Agregar ')+card.dataset.name);b.setAttribute('aria-pressed',String(active))});
+  render();
+ };
+ cards.forEach(card=>card.querySelector('.service-add').addEventListener('click',()=>{const name=card.dataset.name;if(selected.has(name))selected.delete(name);else selected.set(name,1);sync()}));
+ document.querySelectorAll('[data-service-filter]').forEach(button=>button.addEventListener('click',()=>{
+  const filter=button.dataset.serviceFilter;
+  document.querySelectorAll('[data-service-filter]').forEach(b=>{const active=b===button;b.classList.toggle('is-active',active);b.setAttribute('aria-pressed',String(active))});
+  cards.forEach(card=>card.hidden=filter!=='all'&&card.dataset.category!==filter);
+ }));
+ document.getElementById('quoteClear').addEventListener('click',()=>{selected.clear();sync()});
+ document.getElementById('quoteSend').addEventListener('click',()=>{
+  if(!selected.size){alert('Agrega al menos un servicio para preparar tu solicitud.');return}
+  const audience=document.getElementById('quoteAudience').value,brief=document.getElementById('quoteBrief').value.trim();
+  let sum=0;const lines=[...selected].map(([name,qty])=>{const card=cards.find(c=>c.dataset.name===name),sub=Number(card.dataset.price)*qty;sum+=sub;return '• '+name+' x'+qty+' — desde '+fmt(sub)});
+  const message='Hola Magnaxeon, quiero solicitar una cotización.\n\nTipo de cliente: '+audience+'\nServicios de interés:\n'+lines.join('\n')+'\n\nEstimación referencial: '+fmt(sum)+'\n\n'+(brief?'Detalles del proyecto: '+brief+'\n\n':'')+'Entiendo que el valor final se confirma según el alcance y entregables.\nForma de pago referencial: 50% para iniciar y 50% contra entrega.';
+  window.open('https://wa.me/56966335809?text='+encodeURIComponent(message),'_blank','noopener,noreferrer');
+ });
+ render();
+})();
+</script>
+</body></html>
