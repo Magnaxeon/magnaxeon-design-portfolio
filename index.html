@@ -652,7 +652,96 @@ body:before{animation:scanlineTravel 9s linear infinite,consoleFlicker 13s steps
 .creator-terminal-foot{padding-top:13px;font-size:7px}
 @media(max-width:760px){.creator-inner{width:calc(100% - 36px)}.creator-grid{grid-template-columns:1fr;gap:28px}.creator-terminal{max-width:560px}.creator-kicker{font-size:8px}.creator-copy h2{font-size:clamp(52px,14vw,78px)}}
 @media(max-width:420px){.creator-inner{width:calc(100% - 28px)}.creator-terminal{padding:13px}.creator-stats span{font-size:7px}.creator-terminal-foot{font-size:6px}}
-.creator-dialog,.creator-dialog *{cursor:auto!important}.creator-dialog a,.creator-dialog button{cursor:pointer!important}.creator-dialog{border:0;padding:0;background:transparent;max-width:min(1100px,calc(100vw - 32px));width:100%;max-height:calc(100vh - 32px);overflow:visible}.creator-dialog::backdrop{background:rgba(0,0,0,.82);backdrop-filter:blur(8px)}.creator-dialog[open]{animation:creatorPop .22s ease-out}.creator-dialog .creator-banner{border:1px solid #ffd000;box-shadow:0 24px 90px rgba(0,0,0,.45);max-height:calc(100vh - 32px);overflow:auto;padding:clamp(30px,5vw,60px) 0}.creator-dialog-close{position:absolute;z-index:5;right:12px;top:12px;width:38px;height:38px;border:1px solid #080808;background:#ffd000;color:#080808;font-size:26px;line-height:1;cursor:pointer}.creator-terminal-logo{display:block;width:100%;height:clamp(130px,18vw,210px);object-fit:contain;padding:20px;filter:drop-shadow(5px 5px 0 #3b3100)}@keyframes creatorPop{from{opacity:0;transform:translateY(12px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}@media(prefers-reduced-motion:reduce){.creator-dialog[open]{animation:none}}\n</style></head><body>
+.creator-dialog,.creator-dialog *{cursor:auto!important}.creator-dialog a,.creator-dialog button{cursor:pointer!important}.creator-dialog{border:0;padding:0;background:transparent;max-width:min(1100px,calc(100vw - 32px));width:100%;max-height:calc(100vh - 32px);overflow:visible}.creator-dialog::backdrop{background:rgba(0,0,0,.82);backdrop-filter:blur(8px)}.creator-dialog[open]{animation:creatorPop .22s ease-out}.creator-dialog .creator-banner{border:1px solid #ffd000;box-shadow:0 24px 90px rgba(0,0,0,.45);max-height:calc(100vh - 32px);overflow:auto;padding:clamp(30px,5vw,60px) 0}.creator-dialog-close{position:absolute;z-index:5;right:12px;top:12px;width:38px;height:38px;border:1px solid #080808;background:#ffd000;color:#080808;font-size:26px;line-height:1;cursor:pointer}.creator-terminal-logo{display:block;width:100%;height:clamp(130px,18vw,210px);object-fit:contain;padding:20px;filter:drop-shadow(5px 5px 0 #3b3100)}@keyframes creatorPop{from{opacity:0;transform:translateY(12px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}@media(prefers-reduced-motion:reduce){.creator-dialog[open]{animation:none}}\n</style>
+<style id="magnaxeon-mobile-vertical-optimization">
+/* Mobile-first refinements: recover viewport width and reduce dead vertical space. */
+@media (max-width:760px){
+  html{scroll-padding-top:16px}
+  body{overflow-x:hidden}
+  .wrap{width:calc(100% - 28px)!important;max-width:none}
+  .top{width:100%!important;padding-inline:14px!important}
+  .site-update-note{width:calc(100% - 28px)!important}
+  .hero{min-height:0!important;padding:38px 0 32px!important;gap:26px!important}
+  .hero h1{font-size:clamp(48px,11.8vw,76px)!important;line-height:.88;margin:16px 0 20px}
+  .hero .intro{font-size:13px;line-height:1.72;max-width:unset}
+  .hero .actions{gap:16px;flex-wrap:wrap;margin-top:22px}
+  .hero .visual{width:100%;max-width:none!important;aspect-ratio:1.18!important}
+  .hero .vlabel{left:12px;right:12px;bottom:12px;font-size:8px}
+  .ticker{padding:13px 10px;font-size:8px;line-height:1.9;letter-spacing:.12em}
+  .section{padding:48px 0!important}
+  .head{margin-bottom:25px!important;gap:12px}
+  .head h2{font-size:clamp(36px,9vw,56px);line-height:.91;margin-top:10px}
+  .head p{font-size:12px;line-height:1.65;margin:12px 0 0!important;max-width:none}
+  .case,.case:nth-child(odd){margin:34px 0 0!important;gap:14px!important}
+  .copy h3{font-size:clamp(27px,7vw,38px);margin:9px 0}
+  .copy p{font-size:12px;line-height:1.7}
+  .tags{gap:6px;margin-top:14px}
+  .tag{font-size:8px;padding:7px 8px}
+  .art{min-height:0!important;aspect-ratio:1.32;max-height:300px}
+  .art strong{font-size:clamp(36px,10vw,68px)}
+  .about{gap:20px!important}
+  .about p{font-size:14px;line-height:1.75}
+  .skills{gap:7px}
+  .skill{padding:9px 10px;font-size:8px}
+  .behance-panel{min-height:0!important;padding:20px!important;gap:16px}
+  .behance-copy h3{font-size:clamp(27px,7vw,38px);margin:10px 0}
+  .behance-copy p{font-size:11px;line-height:1.7;margin-bottom:18px}
+  .insta-top,.insta-bottom{padding:12px 14px!important}
+  .insta-empty{min-height:210px!important}
+  .contact{padding:52px 0!important}
+  .contact h2{font-size:clamp(43px,11vw,66px)!important;line-height:.9}
+  .contactrow{display:grid!important;grid-template-columns:1fr;gap:16px}
+  .contactrow>div{margin:0!important;min-width:0!important;width:100%}
+  .contact .whatsapp-cta{width:100%!important;padding:18px!important}
+  .social{margin-top:4px!important}
+  .services-section{padding:52px 0!important}
+  .services-heading{gap:14px!important;margin-bottom:24px!important}
+  .services-heading h2{font-size:clamp(42px,10vw,64px)!important;margin-top:10px}
+  .services-heading>p{font-size:12px;line-height:1.7}
+  .services-tabs{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px!important;margin-bottom:16px!important}
+  .service-tab{min-height:40px;padding:9px 8px!important;font-size:8px!important}
+  .services-list{grid-template-columns:1fr!important;gap:8px!important}
+  .service-item{min-height:0!important;padding:15px!important;gap:12px!important}
+  .service-item h3{font-size:16px;margin:8px 0 6px}
+  .service-item p{font-size:11px;line-height:1.6}
+  .service-pick{margin-top:4px}
+  .service-add{width:40px;height:40px;flex:0 0 40px}
+  .quote-panel{padding:16px!important}
+  .quote-panel>h3{font-size:29px!important;margin:16px 0 5px}
+  .quote-label{margin-top:14px}
+  .footer-inner{width:calc(100% - 28px)!important;padding:28px 0 18px!important;gap:16px!important}
+  .footer-brand{font-size:clamp(30px,8vw,44px)}
+  .footer-brand small{font-size:8px;letter-spacing:.16em}
+  .footer-meta{font-size:8px;gap:8px!important;overflow-wrap:anywhere}
+  .footer-seal{width:54px;height:54px}
+  .footer-seal img{width:38px;height:38px}
+}
+@media (max-width:420px){
+  .wrap{width:calc(100% - 24px)!important}
+  .top{padding-inline:12px!important}
+  .brand-symbol{width:36px!important;height:36px!important;flex-basis:36px!important}
+  .brand span{font-size:12px!important}
+  .brand small{font-size:7px!important}
+  .hero{padding-top:30px!important}
+  .hero h1{font-size:clamp(43px,11.4vw,56px)!important}
+  .hero .visual{aspect-ratio:1.08!important}
+  .hero .actions{align-items:flex-start;gap:12px}
+  .hero .cta{padding:13px 14px}
+  .under{font-size:9px}
+  .section{padding:40px 0!important}
+  .head h2{font-size:clamp(34px,9vw,46px)}
+  .art{aspect-ratio:1.18}
+  .insta-grid,.native-feed{grid-template-columns:1fr!important}
+  .insta-card{aspect-ratio:1.12!important}
+  .services-tabs{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+  .contact h2{font-size:clamp(39px,10.8vw,52px)!important}
+  .footer-inner{width:calc(100% - 24px)!important}
+}
+@media (prefers-reduced-motion:reduce){
+  .hero .visual,.case,.service-item{transform:none!important}
+}
+</style>
+</head><body>
 <header class="wrap top"><a class="brand" href="#" aria-label="Magnaxeon Design Studio"><img class="brand-symbol" src="/assets/logo-magnaxeon.svg?v=2" alt=""><span>MAGNAXEON<small>DESIGN STUDIO</small></span></a><button class="menu-toggle" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="site-navigation"><span></span><span></span><span></span></button><nav id="site-navigation" aria-label="Navegación principal"><a href="#creator">Streamer</a><a href="#instagram">Instagram</a><a href="#work">Proyectos</a><a href="#behance">Behance</a><a href="#services">Servicios</a><a href="#about">Perfil</a><a href="#contact">Contacto</a></nav></header>
 <aside class="site-update-note" role="status" aria-label="Estado del portafolio"><span class="site-update-dot" aria-hidden="true"></span><span class="site-update-label">EN ACTUALIZACIÓN</span><span class="site-update-copy">Estamos incorporando proyectos, pantallas y contenido real. El portafolio sigue evolucionando.</span></aside>
 <main><dialog class="creator-dialog" id="creatorDialog" aria-label="Perfil de streamer Magnaxeon"><button class="creator-dialog-close" type="button" aria-label="Cerrar ventana">×</button><section class="creator-banner" id="creator"><div class="creator-inner"><div class="creator-kicker">MAGNAXEON / CREATOR MODE <span>01—08 YEARS ONLINE</span></div><div class="creator-grid"><div class="creator-copy"><div class="creator-eyebrow">STREAMER · GAMER · CONTENT CREATOR</div><h2>8 años<br>jugando <span>en directo.</span></h2><p>Antes, durante y después del diseño, también hay una comunidad, partidas memorables y muchas horas frente al stream. Ocho años creando contenido en Twitch, compartiendo videojuegos, conversaciones y momentos con la comunidad.</p><div class="creator-actions"><a href="https://twitch.tv/magnaxeon" target="_blank" rel="noopener noreferrer" class="creator-cta">ENTRAR A MI CANAL DE TWITCH ↗</a><span class="creator-note">EN VIVO, VODS Y PRÓXIMAS PARTIDAS</span></div></div><div class="creator-terminal"><div class="creator-terminal-top"><span>PLAYER PROFILE / MAGNAXEON</span><span class="creator-live-dot">● CREATOR</span></div><img class="creator-terminal-logo" src="/assets/logo-magnaxeon.svg?v=2" alt="Logo original de Magnaxeon"><div class="creator-stats"><div><strong>08</strong><span>AÑOS EN TWITCH</span></div><div><strong>∞</strong><span>HORAS DE GAMEPLAY</span></div><div><strong>01</strong><span>COMUNIDAD</span></div></div><div class="creator-terminal-foot"><span>STATUS: ALWAYS READY</span><span>TWITCH.TV/MAGNAXEON</span></div></div></div></div></section></dialog><script id="creator-dialog-script">(()=>{const dialog=document.getElementById("creatorDialog");const trigger=document.querySelector('#site-navigation a[href="#creator"]');if(!dialog||!trigger)return;const close=dialog.querySelector(".creator-dialog-close");trigger.addEventListener("click",e=>{e.preventDefault();dialog.showModal()});close.addEventListener("click",()=>dialog.close());dialog.addEventListener("click",e=>{if(e.target===dialog)dialog.close()})})();</script><section class="wrap hero"><div><div class="eyebrow">Brand & Visual Designer · Chile / Worldwide</div><h1>Ideas que<br>merecen verse<br><span>extraordinarias.</span></h1><p class="intro">Diseño identidades, experiencias digitales y comunicación visual para marcas que quieren <strong>destacar con claridad y personalidad.</strong> Estrategia, dirección de arte y ejecución en un mismo lugar.</p><div class="actions"><a class="cta" href="#work">Explorar proyectos ↗</a><a class="under" href="https://www.behance.net/magnaxeon" target="_blank" rel="noreferrer">Ver Behance ↗</a></div></div><div class="visual"><div class="orbit"></div><img class="hero-symbol" src="/assets/logo-magnaxeon.svg?v=2" alt="Símbolo original de Magnaxeon"><div class="vlabel"><span>Independent creative practice</span><span>Chile · Est. 2014</span></div></div></section>
